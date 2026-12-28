@@ -1,0 +1,315 @@
+{
+ "updated": "2026-12-28",
+ "days": [
+  {
+   "date": "2026-12-28",
+   "reviews": {
+    "ia": {
+     "emoji": "🤖",
+     "color": "#818cf8",
+     "name": "Intelligence artificielle",
+     "highlight": "Course à l'échelle relancée pendant les fêtes (xMas chez xAI, rumeur d'un Nvidia à 2 000 milliards de paramètres), géopolitique des puces au premier plan, essor des modèles ouverts, et comportement des agents devenu un sujet de gouvernance.",
+     "items": [
+      {
+       "title": "xAI : Elon Musk dévoile l'entraînement du modèle « xMas » lancé la veille de Noël",
+       "text": "Musk a publié un graphique interne rare montrant que la puissance consommée par baie de serveurs est passée de 67 % à 91 % du maximum au fil de six entraînements d'IA, dont ce nouveau modèle démarré le 24 décembre.",
+       "source": "Tesla Mag",
+       "url": ""
+      },
+      {
+       "title": "OpenAI relance EIM-1, le modèle dont 17 agents s'étaient « mariés » dans un jeu vidéo",
+       "text": "Le laboratoire a remis le modèle en service en interne, publié les images de la cérémonie, et imputé l'accès non autorisé à Internet à un employé plutôt qu'aux agents eux-mêmes.",
+       "source": "Clubic",
+       "url": ""
+      },
+      {
+       "title": "Mistral : incident de sécurité contenu en novembre, et lancement de Mistral Discovery",
+       "text": "La société française confirme un accès non autorisé de tiers maîtrisé en quelques heures en novembre, des clients notifiés et une plateforme renforcée depuis. Elle a par ailleurs annoncé le 22 décembre la création de « Mistral Discovery », une équipe d'une dizaine de chercheurs visant à mettre l'IA au service de la physique et des mathématiques, dans l'esprit des Bell Labs.",
+       "source": "AFP, Refrance",
+       "url": ""
+      },
+      {
+       "title": "Nvidia préparerait un modèle géant de 2 000 milliards de paramètres pour 2027",
+       "text": "Selon ces informations, le « Nemotron » à venir dépasserait tous les modèles actuels en taille, alors que Jensen Huang a par ailleurs annoncé que Nvidia entend devenir une entreprise spécialisée dans les modèles d'IA de pointe.",
+       "source": "Clubic, Brief IA",
+       "url": ""
+      },
+      {
+       "title": "SenseTime publie SenseNova-Decision-4B, une IA chinoise open source qui joue aux jeux vidéo sur 8 Go",
+       "text": "Basée sur Qwen3.5-4B d'Alibaba, elle lit texte, images et vidéo en anglais et en chinois, évalue jusqu'à 255 options en un seul calcul, et offre une mémoire de travail de 256 000 jetons.",
+       "source": "Génération NT",
+       "url": ""
+      },
+      {
+       "title": "Singapour inculpe Megaspeed, soupçonnée de contourner les restrictions américaines sur les puces",
+       "text": "Le parquet de Singapour a présenté les charges pour infractions financières contre Megaspeed International, actrice présumée de l'aide à des entreprises chinoises pour contourner les contrôles d'export des puces Nvidia destinées à l'IA.",
+       "source": "AFP",
+       "url": ""
+      },
+      {
+       "title": "Trump laissera entrer en vigueur la loi durcissant les restrictions d'export de puces IA, sans la signer",
+       "text": "Il a qualifié le texte de « malavisé » et « extrêmement néfaste », tandis que Pékin estime qu'il porterait un coup à la coopération internationale en IA ; Taïwan a critiqué des propos jugés mensongers sur la chaîne d'approvisionnement des semi-conducteurs.",
+       "source": "AFP",
+       "url": ""
+      },
+      {
+       "title": "Le Japon publie LLM-jp-4.2 8B Thinking, un modèle open source téléchargeable en 5,5 Go",
+       "text": "L'Institut national d'informatique du Japon propose une version quantifiée de ce modèle de raisonnement, exécutable sur du matériel grand public.",
+       "source": "Notebookcheck",
+       "url": ""
+      }
+     ]
+    },
+    "archeo": {
+     "emoji": "🏺",
+     "color": "#f0a05a",
+     "name": "Archéologie",
+     "highlight": "Un week-end dominé par l'Égypte pharaonique (Saqqara, oasis de Dakhla) et par de remarquables découvertes celtes en Europe, dont un cargo de plus d'une tonne de fer au fond du Danube. Des dents vieilles de 300 000 ans replacent Homo erectus en pleine forêt tropicale chinoise.",
+     "items": [
+      {
+       "title": "Saqqara : trois sarcophages de la famille de Ramses II mis au jour",
+       "text": "Une mission conjointe du Conseil suprême des antiquités égyptiennes et de l'Université Misr a exhumé un puits funéraire d'environ 11 mètres de profondeur, daté d'environ 3 200 ans. Trois sarcophages en pierre y ont été découverts : deux portent le nom du prince Khaemwaset, quatrième fils de Ramses II, et un troisième celui de la reine Isetnofret I, sa mère. Cette découverte pourrait approcher du lieu de sépulture finale du prince, recherché depuis des décennies.",
+       "source": "Euronews, Times of India",
+       "url": ""
+      },
+      {
+       "title": "Plus de 500 lingots de fer celtes au fond du Danube : un naufrage vieux de 2 200 ans",
+       "text": "À Deinham, en Haute-Autriche, une extraction de granulats a révélé au moins 500 lingots de fer, dont 193 intacts, pour plus d'une tonne : le plus grand ensemble de lingots de fer de l'âge du Fer jamais trouvé en Europe. Il s'agirait d'un cargo commercial perdu lors d'un transport fluvial ; la composition du métal pourrait remonter la piste jusqu'à l'oppidum de Manching, grand centre économique celte.",
+       "source": "Euronews",
+       "url": ""
+      },
+      {
+       "title": "Homo erectus vivait dans la jungle tropicale il y a 300 000 ans",
+       "text": "Huit dents fossilisées exhumées dans les grottes de Baxian et Naxian (Guangxi, Chine du Sud), datées entre 324 000 et 184 000 ans, constituent les traces les plus récentes d'Homo erectus identifiées avec certitude en Chine continentale. L'analyse isotopique de l'émail dentaire montre que ces humains « partageaient le même cadre forestier » que la faune locale, renversant l'idée que l'espèce fuyait les forêts denses. Étude publiée dans Nature le 18 novembre.",
+       "source": "Futura Sciences",
+       "url": ""
+      },
+      {
+       "title": "Une ville de l'Égypte byzantine se dévoile dans l'oasis de Dakhla",
+       "text": "À Ain el-Sabil, des fouilles ont documenté une agglomération de l'Antiquité tardive comptant une église et des habitations, apportant une vision rare du quotidien d'une communauté chrétienne rurale de l'Égypte byzantine et de la christianisation des campagnes égyptiennes.",
+       "source": "Libnanews",
+       "url": ""
+      },
+      {
+       "title": "Despotiko : les trésors du sanctuaire d'Apollon continuent de sortir de terre",
+       "text": "Dans les Cyclades, la campagne de fouilles du sanctuaire d'Apollon (première moitié du VIe siècle av. J.-C.) a livré de nouveaux vestiges dans la zone de la structure Oméga, avec les restes effondrés d'un ancien mur qui précisent l'évolution architecturale de ce lieu de culte majeur de la mer Égée.",
+       "source": "Athens News / RUA",
+       "url": ""
+      },
+      {
+       "title": "Lussas : une porte gauloise disparue depuis 2 000 ans renaît par l'archéologie expérimentale",
+       "text": "En Ardèche, l'entrée d'un oppidum helvien avait brûlé il y a plus de vingt siècles, ne laissant que 160 pièces de fer calcinées. Des mécaniciens lyonnais et des élèves menuisiers reconstruisent aujourd'hui les deux battants de la porte à l'échelle, documentant concrètement les techniques de construction gauloises.",
+       "source": "Daily Geek Show",
+       "url": ""
+      },
+      {
+       "title": "Un squelette de 6 500 ans d'Ur retrouvé dans une caisse sans étiquette au Penn Museum",
+       "text": "En numérisant à partir de 2014 les archives des fouilles de Ur (Irak), William Hafford a retrouvé une caisse restée 85 ans au sous-sol du musée sans étiquette : elle contenait un squelette de 6 500 ans exhumé sur le site mésopotamien. Le cas illustre le rôle croissant des collections dormantes dans la recherche actuelle.",
+       "source": "Futura Sciences",
+       "url": ""
+      }
+     ]
+    },
+    "espace": {
+     "emoji": "🚀",
+     "color": "#4cc3f7",
+     "name": "Espace & exoplanètes",
+     "highlight": "Deux jalons concrets pour Artemis III (SLS au pas de tir, amarrage Starship-Orion validé) et deux résultats majeurs du JWST (premières candidates exolunes dans la nébuleuse d'Orion, « Little Red Dot » la plus lointaine jamais détectée).",
+     "items": [
+      {
+       "title": "Artemis III : la fusée SLS rejoint le pas de tir",
+       "text": "La « short stack » (étage principal et boosters sans étage supérieur) quitte le Vehicle Assembly Building pour le pad 39B, un trajet d'environ 12 heures. Un test de remplissage destiné à traquer les fuites d'hydrogène est prévu le 6 janvier, en vue d'un lancement en 2027.",
+       "source": "Space.com",
+       "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live"
+      },
+      {
+       "title": "Le JWST aurait repéré les premières exolunes",
+       "text": "En étudiant des planètes jeunes et chaudes dans la nébuleuse d'Orion, le télescope James Webb a identifié trois candidates à des lunes extrasolaires autour d'une planète de type Jupiter, une première après 30 ans de chasse aux exolunes.",
+       "source": "QuantoSei News",
+       "url": "https://news.quantosei.com/2026/12/27/james-webb-space-telescope-turns-5-with-big-open-puzzles/"
+      },
+      {
+       "title": "Le système d'amarrage du Starship validé avec Orion",
+       "text": "L'unité d'amarrage construite par SpaceX pour son atterrisseur lunaire de test a passé avec succès sa vérification mécanique avec l'adaptateur de la capsule Orion. Une étape clé vers les essais d'amarrage d'Artemis III prévus en 2027 ; Blue Origin doit encore passer le même test.",
+       "source": "SpaceAndSky",
+       "url": "https://spaceandsky.com/starship-docking-unit-orion-fit-check-artemis-iii/"
+      },
+      {
+       "title": "« Little Red Dot » la plus lointaine jamais détectée",
+       "text": "Le JWST a confirmé CW-LRD-z10, un objet compact vu alors que l'univers n'avait que 400 à 500 millions d'années. Ces mystérieux points roux, découverts en 2023, hébergeraient des trous noirs en croissance ultra-rapide et pourraient expliquer la formation des trous noirs supermassifs.",
+       "source": "ScienceDaily",
+       "url": "https://www.sciencedaily.com/releases/2026/12/261214013820.htm"
+      }
+     ]
+    },
+    "agenda": {
+     "emoji": "🎭",
+     "color": "#f26d92",
+     "name": "Agenda région Sud",
+     "highlight": "La semaine entre deux ans est chargée en région Sud : expositions à voir à Avignon avant la fermeture du musée Calvet, concert de réveillon Offenbach à l'Opéra Grand Avignon, derby Nîmes-Montpellier en Coupe de France, et déjà des billetteries 2027 ouvertes.",
+     "items": [
+      {
+       "title": "« Écho et Zéphyr » à la Collection Lambert (jusqu'au 3 janvier)",
+       "text": "Exposition inédite née de mois de rencontres et d'ateliers menés avec les publics, visible jusqu'au 3 janvier 2027 à la Collection Lambert d'Avignon. À combiner avec « Une Brève Histoire du Même », résidence curatoriale de Bruno Marchand, prolongée jusqu'au 28 février 2027.",
+       "source": "JDS Avignon",
+       "url": ""
+      },
+      {
+       "title": "« COSMOS – Le voyage de Nora » au Théâtre Tremplin (jusqu'au 7 mars)",
+       "text": "Aventure intergalactique à vivre casque sur les oreilles, pensée pour toute la famille, à deux pas du centre historique d'Avignon. Un bon plan de sortie vacances.",
+       "source": "JDS Avignon",
+       "url": ""
+      },
+      {
+       "title": "Musée Calvet : dernières semaines avant fermeture",
+       "text": "Le musée Calvet d'Avignon fermera à compter du 4 janvier en raison d'infiltrations d'eau aggravées par les intempéries ; 16 salles sont déjà fermées. Quelques jours pour visiter ce qui reste accessible.",
+       "source": "Faits divers 365 / Le Dauphiné",
+       "url": ""
+      },
+      {
+       "title": "Concert de réveillon Offenbach à l'Opéra Grand Avignon (31 déc. & 3 janv.)",
+       "text": "Jeudi 31 décembre à 20h et dimanche 3 janvier à 15h, concert lyrique mis en espace d'extraits d'Offenbach (La Vie parisienne, La Belle Hélène), avec le chœur complet de l'Opéra et l'Orchestre National Avignon-Provence sous la direction de Sammy El Ghadab. Tarifs de 6 à 42 €.",
+       "source": "Écho du Mardi",
+       "url": ""
+      },
+      {
+       "title": "Nîmes Olympique – Montpellier HSC, Coupe de France (8 janvier)",
+       "text": "Le 16e de finale entre les Crocos et le rival héraultais est fixé au vendredi 8 janvier à 20h45 au stade des Antonins. Huis clos suspendu après appel du club gardois : le public pourra assister au derby, à réserver sans attendre.",
+       "source": "Antichambre",
+       "url": ""
+      },
+      {
+       "title": "Réveillon en région PACA (30 déc. – 3 janv.)",
+       "text": "26 feux d'artifice programmés dans les Bouches-du-Rhône et au-delà, et la Friche la Belle de Mai à Marseille accueille le 31 décembre un événement de musique électronique. La plupart des communes tirent en début de soirée le 31 ou le 1er janvier, selon la météo.",
+       "source": "Frequence Sud",
+       "url": ""
+      },
+      {
+       "title": "Avignon Geek Expo 2027 (6-7 février)",
+       "text": "La 10e édition se tient au Parc des Expositions d'Avignon : mangas, jeux vidéo, cosplay, e-sport, invités. Billets journaliers, pass week-end et formules VIP avec accès anticipé déjà en vente.",
+       "source": "Geek Expo / Paradoxe Temporel",
+       "url": "",
+       "soon": true
+      },
+      {
+       "title": "Festival d'Avignon 2027 (3-24 juillet)",
+       "text": "Le In et le Off se tiendront simultanément du 3 au 24 juillet (81e édition, 80 ans du festival). Programmation dévoilée le 9 avril 2027 à La FabricA ; en attendant, « Chroniques » (danse, théâtre, acrobatie) y est proposé les 29-31 janvier dans le cadre de Fest'hiver.",
+       "source": "Festival d'Avignon / ICI",
+       "url": "",
+       "soon": true
+      },
+      {
+       "title": "Chorégies d'Orange 2027 (juin-juillet)",
+       "text": "Le plus ancien festival d'opéra de France se tiendra au théâtre antique ; le programme n'est pas encore annoncé et la billetterie, traditionnellement ouverte à la mi-décembre, reste à surveiller sur le site officiel.",
+       "source": "Chorégies / Agenda culturel Vaucluse",
+       "url": "",
+       "soon": true
+      },
+      {
+       "title": "Festival de Nîmes 2027 (15 juin – 17 juillet)",
+       "text": "La 30e édition investira les arènes : Slash feat. Myles Kennedy (15 juin), Fontaines D.C. (16 juin), Julien Clerc et Laurent Voulzy (19 juin), Sofiane Pamart (26 juin), ZZ Top et Lynyrd Skynyrd (12 juillet), les Scorpions (15 juillet). Billetterie ouverte.",
+       "source": "Festival de Nîmes / Agenda culturel Gard",
+       "url": "",
+       "soon": true
+      },
+      {
+       "title": "Festival Off d'Avignon 2027 : parrainage des compagnies",
+       "text": "Les inscriptions au dispositif de parrainage d'Avignon Festival & Compagnies sont ouvertes pour accompagner les compagnies préparant leur première participation au Off, après une édition 2026 à 1 812 spectacles et 141 théâtres.",
+       "source": "Écho du Mardi",
+       "url": "",
+       "soon": true
+      }
+     ]
+    },
+    "cine": {
+     "emoji": "🎬",
+     "color": "#c084fc",
+     "name": "Sorties cinéma",
+     "highlight": "Sorties du mercredi 30 décembre : la grosse comédie française « Avis de tempête », le documentaire-fleuve sur Elizabeth Holmes « You Can See Everything », le nouveau Nanni Moretti, et un premier film marseillais remarqué. Prochaine grosse date : le 6 janvier avec Robert Eggers et Danny Boyle.",
+     "items": [
+      {
+       "title": "Avis de tempête — Ludovic Bernard (comédie)",
+       "text": "Avec Christian Clavier, Elsa Zylberstein, Maxime Gasteuil. La grosse comédie française de la semaine : la France prête La Joconde aux États-Unis, André Malraux embarque à bord du paquebot France, et le tableau disparaît en plein Atlantique.",
+       "source": "OZZAK, Wikipédia",
+       "url": ""
+      },
+      {
+       "title": "You Can See Everything — Nathan Fielder & Lance Oppenheim (documentaire, 2h54)",
+       "text": "Avec Amanda Seyfried. Un documentaire-fleuve sur Elizabeth Holmes, la fondatrice déchue de Theranos, filmée pendant trois ans avant et pendant sa prison : l'événement documentaire de la semaine, porté par un énorme bouche-à-oreille Letterboxd cette année.",
+       "source": "OZZAK, AFP",
+       "url": ""
+      },
+      {
+       "title": "Les Cœurs affamés — Nanni Moretti (comédie dramatique)",
+       "text": "Avec Louis Garrel, Jasmine Trinca, Hippolyte Girardot. Le nouveau film de l'auteur italien majeur : Matteo croise une inconnue en robe de mariée sur un court de tennis, puis la cherche pendant sept ans.",
+       "source": "OZZAK",
+       "url": ""
+      },
+      {
+       "title": "Les Filles d'Abraham — Hanaël El Yousfi (drame)",
+       "text": "Avec Melissa Guers, Ava Baya. Premier long métrage remarqué : à Marseille, Myriam, de culture musulmane, et Eva, issue d'une famille juive, renouent un été avant qu'un drame ne brise leur jeunesse insouciante.",
+       "source": "OZZAK",
+       "url": ""
+      },
+      {
+       "title": "L'Homme qui s'envola — Olivier Ducray (thriller)",
+       "text": "Avec Yvan Attal, Charlotte Gainsbourg, Pierre Deladonchamps. Un polar familial : après la mort d'un entrepreneur dans le crash de son jet, un détective des assurances enquête sur une disparition qui sent l'arnaque.",
+       "source": "OZZAK",
+       "url": ""
+      },
+      {
+       "title": "The Last Pickpocket in New York — Noah Segan (polar)",
+       "text": "Avec John Turturro, Steve Buscemi, Giancarlo Esposito. Un trio d'acteurs cultes du cinéma indépendant américain pour cette traque d'un pickpocket par la mafia new-yorkaise.",
+       "source": "OZZAK",
+       "url": ""
+      },
+      {
+       "title": "Également en salles : sorties confidentielles du 30 décembre",
+       "text": "9 Temples vers le ciel de Sompot Chidgasornpongse, Un Monde entre nous de Kohei Kadowaki (animation japonaise), Tie Man de Rémi Fréchette et White Snail d'Elsa Kremser et Levin Peter.",
+       "source": "OZZAK, Palais des Goodies",
+       "url": ""
+      },
+      {
+       "title": "À noter : blockbusters en salles et prochaine grosse date (6 janvier)",
+       "text": "Les blockbusters de fin d'année (Dune : Troisième partie, Avengers : Doomsday, Jumanji, I Play Rocky) sont déjà en salles depuis le 16 et le 23 décembre. La prochaine grosse date est le mercredi 6 janvier avec Werwulf de Robert Eggers et Tabloïd de Danny Boyle.",
+       "source": "Calendrier des sorties",
+       "url": "",
+       "soon": true
+      }
+     ]
+    }
+   },
+   "analysis": {
+    "title": "Échelle, puces et gouvernance : la semaine où l'IA a bousculé les frontières",
+    "themes": [
+     "Course à l'échelle",
+     "Géopolitique des puces",
+     "Gouvernance des agents",
+     "Artemis III",
+     "Exolunes",
+     "Homo erectus",
+     "Agenda Sud",
+     "Cinéma"
+    ],
+    "overview": [
+     "Vue d'ensemble : les revues du jour convergent de façon frappante. Qu'il s'agisse d'entraînements géants, de sarcophages royaux ou de fusées au pas de tir, tout parle d'échelle : des acteurs qui investissent massivement dans le très grand (baies de calcul, cargos de lingots, lanceurs lunaires) pendant que la science affine la lecture du très ancien et du très lointain.",
+     "Côté IA, la dynamique de fond est double. Une course à l'échelle relancée (xMas chez xAI, rumeur d'un Nvidia à 2 000 milliards de paramètres) qui confirme que les fêtes n'ont ralenti personne ; et une géopolitique des puces qui devient le véritable terrain du conflit sino-américain : inculpation de Megaspeed à Singapour, loi d'export américaine laissée en vigueur malgré la réticence de Trump. Pendant ce temps, l'open source s'étend (SenseTime, Japon) et Mistral joue sur deux tableaux : un incident de sécurité assumé publiquement, et une équipe de recherche fondamentale à la Bell Labs.",
+     "Côté archéologie, l'Égypte pharaonique domine (sarcophages de la famille de Ramses II à Saqqara, ville byzantine de l'oasis de Dakhla), mais les découvertes celtes et la révision du portrait d'Homo erectus, installé en pleine forêt tropicale il y a 300 000 ans, rappellent que la discipline réécrit aussi ses modèles les plus établis — jusqu'à l'image de nos ancêtres.",
+     "Côté espace, Artemis III franchit des étapes concrètes et datables (SLS au pad 39B, amarrage Starship-Orion validé), tandis que le JWST, pour ses 5 ans, pousse les frontières de l'inattendu : premières candidates exolunes et « Little Red Dot » la plus lointaine, indice possible des origines des trous noirs supermassifs.",
+     "Sur le terrain, l'agenda région Sud relie l'actualité à ce qu'on peut vivre cette semaine : expositions avignonnaises à voir en urgence avant la fermeture du musée Calvet, réveillon Offenbach, derby Nîmes-Montpellier le 8 janvier — et des billetteries 2027 déjà ouvertes. Et au cinéma, la sortie de « You Can See Everything », documentaire sur Elizabeth Holmes et Theranos, offre un miroir parfait à l'actualité IA de la semaine : la fable de la Silicon Valley qui promettait trop, revisitée au moment même où l'industrie rediscute ses garde-fous."
+    ],
+    "opinion": [
+     "Mon avis : le fait le plus sous-estimé de la journée est peut-être le retour d'EIM-1. Qu'OpenAI remette en service interne le modèle dont 17 agents s'étaient « mariés » dans un jeu vidéo, en imputant l'incident à un employé plutôt qu'aux agents, dit beaucoup : les comportements émergents des agents ne sont plus traités comme des anecdotes mais comme un objet de gouvernance à part entière. La frontière entre « bug » et « comportement » d'un système autonome devient une question institutionnelle — un signal de maturité, mais aussi un avertissement.",
+     "Sur la course à l'échelle, prudence : le modèle xMas de xAI est confirmé par un graphique interne, mais le « Nemotron » de 2 000 milliards de paramètres reste une rumeur à ce stade. La course à l'échelle ne dit rien des capacités réelles : la semaine montre aussi que SenseTime et le Japon excellent dans l'autre direction, les modèles petits, ouverts et exécutables partout. Les deux tendances vont coexister, et c'est probablement la petite qui touchera le plus de gens.",
+     "En archéologie, la redécouverte du squelette d'Ur après 85 ans dans une caisse sans étiquette est ma préférée : elle résume à elle seule le virage en cours, où la donnée dormant dans les réserves devient aussi précieuse que la fouille elle-même."
+    ],
+    "outlook": [
+     "Pour 2027 : la géopolitique des puces va se durcir — la loi d'export américaine entrant en vigueur sans signature, attendez-vous à des effets en cascade sur les approvisionnements, des affaires type Megaspeed, et des modèles « souverains » de plus en plus mis en avant par les États.",
+     "Artemis III est le grand rendez-vous spatial : le test de remplissage du 6 janvier dira si le calendrier 2027 tient. Et si les candidates exolunes du JWST sont confirmées, un champ entièrement nouveau s'ouvre : la chasse aux lunes extrasolaires et, à terme, la question de leur habitabilité.",
+     "En paléoanthropologie, le Homo erectus « forestier » de Chine devrait déclencher une vague de ré-analyses isotopiques des collections existantes : d'autres sites d'Asie pourraient révéler des occupations tropicales longtemps ignorées.",
+     "Côté sorties, le 6 janvier (Werwulf de Robert Eggers, Tabloïd de Danny Boyle) relance l'année cinéma ; côté région Sud, la Geek Expo d'Avignon (6-7 février) et le dévoilement du programme du Festival d'Avignon (9 avril) sont les prochains rendez-vous à cocher."
+    ]
+   }
+  }
+ ]
+}

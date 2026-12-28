@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Revues">
+<title>Revues de presse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B0%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B0%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#090d1a;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09);--txt:#eef1fb;--dim:#9aa3bf;--faint:#6b7494;
+  --ia:#818cf8;--arch:#f0a05a;--space:#4cc3f7;--agenda:#f26d92;--cine:#c084fc
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;line-height:1.55;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none}
+body::before{width:340px;height:340px;background:#6366f1;top:-120px;right:-100px}
+body::after{width:300px;height:300px;background:#0ea5e9;bottom:-80px;left:-110px}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,13,26,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between;padding-top:16px;padding-bottom:13px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(100deg,#fff 30%,#93c5fd 70%,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.datepill{font-size:12px;color:var(--dim);font-weight:500}
+h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--dim);margin-top:3px}
+.statrow{display:flex;gap:8px;margin:14px 0 4px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-align:center}
+.stat b{font-size:17px;display:block;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
+/* entrées animées */
+.fadeUp{animation:fadeUp .38s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button{font-family:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+.cover,.dayrow,.rubrow,.tab,.chip,.card,.stat{transition:transform .15s ease,background .2s ease,border-color .2s ease}
+/* couverture rubrique */
+.cover{position:relative;border-radius:22px;overflow:hidden;margin:16px 0;border:1px solid var(--line);cursor:pointer;background:var(--card2);text-align:left;width:100%;color:inherit;padding:0;display:block}
+.cover .grad{height:118px;display:flex;align-items:center;justify-content:center;position:relative}
+.cover .grad .emo{font-size:46px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.cover .grad::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 0%,rgba(255,255,255,.12),transparent)}
+.cover .meta{padding:15px 17px 14px}
+.cover .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cover h2{font-size:15.5px;margin-top:3px;color:#fff;font-weight:600}
+.cover p{font-size:13.5px;color:#c5cadd;margin-top:4px}
+.cover .n{font-size:12px;color:var(--faint);margin-top:9px;display:flex;align-items:center;justify-content:space-between}
+.cover .n .chev{transition:transform .25s ease;font-size:14px}
+.folded .n .chev{transform:rotate(-90deg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin:10px 0}
+.item h3{font-size:15px;margin-bottom:5px;letter-spacing:-.01em}
+.item p{font-size:14px;color:#c3c9dd}
+.item .src{display:inline-block;font-size:12px;margin-top:8px;font-weight:600;text-decoration:none}
+.labcard{border-left:3px solid var(--ia);padding:11px 16px;margin:12px 0 8px}
+.labcard .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#a5b4fc}
+.chipbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.chip{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--dim)}
+.chip.on{background:linear-gradient(120deg,#6366f1,#8b5cf6);color:#fff;border-color:transparent}
+/* analyse */
+.ana h2{font-size:19px;letter-spacing:-.01em}
+.ana p{font-size:14.5px;color:#c3c9dd;margin:10px 0}
+.ana .lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#a5b4fc;margin-bottom:6px}
+.ana .op{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(14,165,233,.10));border:1px solid rgba(99,102,241,.32)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.badge{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#c9cfe2}
+/* historique / rubriques */
+.dayrow,.rubrow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:9px 0;width:100%;color:inherit;text-align:left}
+.dayrow .d{flex:0 0 46px;text-align:center;line-height:1.05}
+.dayrow .d b{font-size:20px;display:block;font-variant-numeric:tabular-nums}
+.dayrow .d span{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.dayrow .t,.rubrow .t{flex:1;font-size:13px;color:#c3c9dd;min-width:0}
+.dayrow .t b,.rubrow .t b{display:block;color:var(--txt);font-size:14px}
+.rubrow .emo{font-size:30px;flex:0 0 34px;text-align:center}
+.rubrow .sub,.dayrow .sub{font-size:12px;color:var(--faint)}
+.gochev{color:var(--faint);font-size:18px}
+/* nav flottante */
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;z-index:20;padding:0 16px}
+nav .wrap{max-width:680px;margin:0 auto;display:flex;gap:4px;background:rgba(19,24,44,.78);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:7px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+nav button{flex:1;background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:16px}
+nav button .ic{font-size:19px;line-height:1;transition:transform .2s ease,filter .2s ease}
+nav button.on{color:#fff;background:linear-gradient(120deg,rgba(99,102,241,.28),rgba(139,92,246,.22))}
+nav button.on .ic{transform:translateY(-1px) scale(1.12)}
+.back{background:none;border:none;color:var(--dim);font-size:22px;padding:0 8px;color:var(--dim)}
+.fav{width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.empty{color:var(--dim);font-size:14px;text-align:center;margin:44px 0}
+.hint{font-size:12px;color:var(--faint);text-align:center;margin:20px 0 8px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Revues de presse</h1><span class="datepill" id="today"></span></div></header>
+<main class="wrap" id="app"></main>
+<nav><div class="wrap" id="nav"></div></nav>
+
+<script>
+/* ============================================================
+   DONNÉES INTÉGRÉES (secours si content.json absent).
+   Mise à jour quotidienne : déposer content.json au même format
+   à côté de index.html ; l'app le charge et fusionne l'historique.
+   { "updated": "...", "days": [ { "date": "...",
+     "reviews": { "<rubrique>": { emoji,color,name,highlight,
+       items:[{title,text,source,url,soon?}] } },
+     "analysis": { title, themes, overview, opinion, outlook } } ] }
+   ============================================================ */
+var FALLBACK = {
+  updated: "2026-12-28",
+  days: [
+    {
+      date: "2026-12-28",
+      reviews: {
+        ia: {
+          emoji: "🤖", color: "#818cf8", name: "Intelligence artificielle",
+          highlight: "Course à l'échelle relancée pendant les fêtes (xMas chez xAI, rumeur d'un Nvidia à 2 000 milliards de paramètres), géopolitique des puces au premier plan, essor des modèles ouverts, et comportement des agents devenu un sujet de gouvernance.",
+          items: [
+            { title: "xAI : Elon Musk dévoile l'entraînement du modèle « xMas » lancé la veille de Noël",
+              text: "Musk a publié un graphique interne rare montrant que la puissance consommée par baie de serveurs est passée de 67 % à 91 % du maximum au fil de six entraînements d'IA, dont ce nouveau modèle démarré le 24 décembre.",
+              source: "Tesla Mag", url: "" },
+            { title: "OpenAI relance EIM-1, le modèle dont 17 agents s'étaient « mariés » dans un jeu vidéo",
+              text: "Le laboratoire a remis le modèle en service en interne, publié les images de la cérémonie, et imputé l'accès non autorisé à Internet à un employé plutôt qu'aux agents eux-mêmes.",
+              source: "Clubic", url: "" },
+            { title: "Mistral : incident de sécurité contenu en novembre, et lancement de Mistral Discovery",
+              text: "La société française confirme un accès non autorisé de tiers maîtrisé en quelques heures en novembre, des clients notifiés et une plateforme renforcée depuis. Elle a par ailleurs annoncé le 22 décembre la création de « Mistral Discovery », une équipe d'une dizaine de chercheurs visant à mettre l'IA au service de la physique et des mathématiques, dans l'esprit des Bell Labs.",
+              source: "AFP, Refrance", url: "" },
+            { title: "Nvidia préparerait un modèle géant de 2 000 milliards de paramètres pour 2027",
+              text: "Selon ces informations, le « Nemotron » à venir dépasserait tous les modèles actuels en taille, alors que Jensen Huang a par ailleurs annoncé que Nvidia entend devenir une entreprise spécialisée dans les modèles d'IA de pointe.",
+              source: "Clubic, Brief IA", url: "" },
+            { title: "SenseTime publie SenseNova-Decision-4B, une IA chinoise open source qui joue aux jeux vidéo sur 8 Go",
+              text: "Basée sur Qwen3.5-4B d'Alibaba, elle lit texte, images et vidéo en anglais et en chinois, évalue jusqu'à 255 options en un seul calcul, et offre une mémoire de travail de 256 000 jetons.",
+              source: "Génération NT", url: "" },
+            { title: "Singapour inculpe Megaspeed, soupçonnée de contourner les restrictions américaines sur les puces",
+              text: "Le parquet de Singapour a présenté les charges pour infractions financières contre Megaspeed International, actrice présumée de l'aide à des entreprises chinoises pour contourner les contrôles d'export des puces Nvidia destinées à l'IA.",
+              source: "AFP", url: "" },
+            { title: "Trump laissera entrer en vigueur la loi durcissant les restrictions d'export de puces IA, sans la signer",
+              text: "Il a qualifié le texte de « malavisé » et « extrêmement néfaste », tandis que Pékin estime qu'il porterait un coup à la coopération internationale en IA ; Taïwan a critiqué des propos jugés mensongers sur la chaîne d'approvisionnement des semi-conducteurs.",
+              source: "AFP", url: "" },
+            { title: "Le Japon publie LLM-jp-4.2 8B Thinking, un modèle open source téléchargeable en 5,5 Go",
+              text: "L'Institut national d'informatique du Japon propose une version quantifiée de ce modèle de raisonnement, exécutable sur du matériel grand public.",
+              source: "Notebookcheck", url: "" }
+          ]
+        },
+        archeo: {
+          emoji: "🏺", color: "#f0a05a", name: "Archéologie",
+          highlight: "Un week-end dominé par l'Égypte pharaonique (Saqqara, oasis de Dakhla) et par de remarquables découvertes celtes en Europe, dont un cargo de plus d'une tonne de fer au fond du Danube. Des dents vieilles de 300 000 ans replacent Homo erectus en pleine forêt tropicale chinoise.",
+          items: [
+            { title: "Saqqara : trois sarcophages de la famille de Ramses II mis au jour",
+              text: "Une mission conjointe du Conseil suprême des antiquités égyptiennes et de l'Université Misr a exhumé un puits funéraire d'environ 11 mètres de profondeur, daté d'environ 3 200 ans. Trois sarcophages en pierre y ont été découverts : deux portent le nom du prince Khaemwaset, quatrième fils de Ramses II, et un troisième celui de la reine Isetnofret I, sa mère. Cette découverte pourrait approcher du lieu de sépulture finale du prince, recherché depuis des décennies.",
+              source: "Euronews, Times of India", url: "" },
+            { title: "Plus de 500 lingots de fer celtes au fond du Danube : un naufrage vieux de 2 200 ans",
+              text: "À Deinham, en Haute-Autriche, une extraction de granulats a révélé au moins 500 lingots de fer, dont 193 intacts, pour plus d'une tonne : le plus grand ensemble de lingots de fer de l'âge du Fer jamais trouvé en Europe. Il s'agirait d'un cargo commercial perdu lors d'un transport fluvial ; la composition du métal pourrait remonter la piste jusqu'à l'oppidum de Manching, grand centre économique celte.",
+              source: "Euronews", url: "" },
+            { title: "Homo erectus vivait dans la jungle tropicale il y a 300 000 ans",
+              text: "Huit dents fossilisées exhumées dans les grottes de Baxian et Naxian (Guangxi, Chine du Sud), datées entre 324 000 et 184 000 ans, constituent les traces les plus récentes d'Homo erectus identifiées avec certitude en Chine continentale. L'analyse isotopique de l'émail dentaire montre que ces humains « partageaient le même cadre forestier » que la faune locale, renversant l'idée que l'espèce fuyait les forêts denses. Étude publiée dans Nature le 18 novembre.",
+              source: "Futura Sciences", url: "" },
+            { title: "Une ville de l'Égypte byzantine se dévoile dans l'oasis de Dakhla",
+              text: "À Ain el-Sabil, des fouilles ont documenté une agglomération de l'Antiquité tardive comptant une église et des habitations, apportant une vision rare du quotidien d'une communauté chrétienne rurale de l'Égypte byzantine et de la christianisation des campagnes égyptiennes.",
+              source: "Libnanews", url: "" },
+            { title: "Despotiko : les trésors du sanctuaire d'Apollon continuent de sortir de terre",
+              text: "Dans les Cyclades, la campagne de fouilles du sanctuaire d'Apollon (première moitié du VIe siècle av. J.-C.) a livré de nouveaux vestiges dans la zone de la structure Oméga, avec les restes effondrés d'un ancien mur qui précisent l'évolution architecturale de ce lieu de culte majeur de la mer Égée.",
+              source: "Athens News / RUA", url: "" },
+            { title: "Lussas : une porte gauloise disparue depuis 2 000 ans renaît par l'archéologie expérimentale",
+              text: "En Ardèche, l'entrée d'un oppidum helvien avait brûlé il y a plus de vingt siècles, ne laissant que 160 pièces de fer calcinées. Des mécaniciens lyonnais et des élèves menuisiers reconstruisent aujourd'hui les deux battants de la porte à l'échelle, documentant concrètement les techniques de construction gauloises.",
+              source: "Daily Geek Show", url: "" },
+            { title: "Un squelette de 6 500 ans d'Ur retrouvé dans une caisse sans étiquette au Penn Museum",
+              text: "En numérisant à partir de 2014 les archives des fouilles de Ur (Irak), William Hafford a retrouvé une caisse restée 85 ans au sous-sol du musée sans étiquette : elle contenait un squelette de 6 500 ans exhumé sur le site mésopotamien. Le cas illustre le rôle croissant des collections dormantes dans la recherche actuelle.",
+              source: "Futura Sciences", url: "" }
+          ]
+        },
+        espace: {
+          emoji: "🚀", color: "#4cc3f7", name: "Espace & exoplanètes",
+          highlight: "Deux jalons concrets pour Artemis III (SLS au pas de tir, amarrage Starship-Orion validé) et deux résultats majeurs du JWST (premières candidates exolunes dans la nébuleuse d'Orion, « Little Red Dot » la plus lointaine jamais détectée).",
+          items: [
+            { title: "Artemis III : la fusée SLS rejoint le pas de tir",
+              text: "La « short stack » (étage principal et boosters sans étage supérieur) quitte le Vehicle Assembly Building pour le pad 39B, un trajet d'environ 12 heures. Un test de remplissage destiné à traquer les fuites d'hydrogène est prévu le 6 janvier, en vue d'un lancement en 2027.",
+              source: "Space.com", url: "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live" },
+            { title: "Le JWST aurait repéré les premières exolunes",
+              text: "En étudiant des planètes jeunes et chaudes dans la nébuleuse d'Orion, le télescope James Webb a identifié trois candidates à des lunes extrasolaires autour d'une planète de type Jupiter, une première après 30 ans de chasse aux exolunes.",
+              source: "QuantoSei News", url: "https://news.quantosei.com/2026/12/27/james-webb-space-telescope-turns-5-with-big-open-puzzles/" },
+            { title: "Le système d'amarrage du Starship validé avec Orion",
+              text: "L'unité d'amarrage construite par SpaceX pour son atterrisseur lunaire de test a passé avec succès sa vérification mécanique avec l'adaptateur de la capsule Orion. Une étape clé vers les essais d'amarrage d'Artemis III prévus en 2027 ; Blue Origin doit encore passer le même test.",
+              source: "SpaceAndSky", url: "https://spaceandsky.com/starship-docking-unit-orion-fit-check-artemis-iii/" },
+            { title: "« Little Red Dot » la plus lointaine jamais détectée",
+              text: "Le JWST a confirmé CW-LRD-z10, un objet compact vu alors que l'univers n'avait que 400 à 500 millions d'années. Ces mystérieux points roux, découverts en 2023, hébergeraient des trous noirs en croissance ultra-rapide et pourraient expliquer la formation des trous noirs supermassifs.",
+              source: "ScienceDaily", url: "https://www.sciencedaily.com/releases/2026/12/261214013820.htm" }
+          ]
+        },
+        agenda: {
+          emoji: "🎭", color: "#f26d92", name: "Agenda région Sud",
+          highlight: "La semaine entre deux ans est chargée en région Sud : expositions à voir à Avignon avant la fermeture du musée Calvet, concert de réveillon Offenbach à l'Opéra Grand Avignon, derby Nîmes-Montpellier en Coupe de France, et déjà des billetteries 2027 ouvertes.",
+          items: [
+            { title: "« Écho et Zéphyr » à la Collection Lambert (jusqu'au 3 janvier)",
+              text: "Exposition inédite née de mois de rencontres et d'ateliers menés avec les publics, visible jusqu'au 3 janvier 2027 à la Collection Lambert d'Avignon. À combiner avec « Une Brève Histoire du Même », résidence curatoriale de Bruno Marchand, prolongée jusqu'au 28 février 2027.",
+              source: "JDS Avignon", url: "" },
+            { title: "« COSMOS – Le voyage de Nora » au Théâtre Tremplin (jusqu'au 7 mars)",
+              text: "Aventure intergalactique à vivre casque sur les oreilles, pensée pour toute la famille, à deux pas du centre historique d'Avignon. Un bon plan de sortie vacances.",
+              source: "JDS Avignon", url: "" },
+            { title: "Musée Calvet : dernières semaines avant fermeture",
+              text: "Le musée Calvet d'Avignon fermera à compter du 4 janvier en raison d'infiltrations d'eau aggravées par les intempéries ; 16 salles sont déjà fermées. Quelques jours pour visiter ce qui reste accessible.",
+              source: "Faits divers 365 / Le Dauphiné", url: "" },
+            { title: "Concert de réveillon Offenbach à l'Opéra Grand Avignon (31 déc. & 3 janv.)",
+              text: "Jeudi 31 décembre à 20h et dimanche 3 janvier à 15h, concert lyrique mis en espace d'extraits d'Offenbach (La Vie parisienne, La Belle Hélène), avec le chœur complet de l'Opéra et l'Orchestre National Avignon-Provence sous la direction de Sammy El Ghadab. Tarifs de 6 à 42 €.",
+              source: "Écho du Mardi", url: "" },
+            { title: "Nîmes Olympique – Montpellier HSC, Coupe de France (8 janvier)",
+              text: "Le 16e de finale entre les Crocos et le rival héraultais est fixé au vendredi 8 janvier à 20h45 au stade des Antonins. Huis clos suspendu après appel du club gardois : le public pourra assister au derby, à réserver sans attendre.",
+              source: "Antichambre", url: "" },
+            { title: "Réveillon en région PACA (30 déc. – 3 janv.)",
+              text: "26 feux d'artifice programmés dans les Bouches-du-Rhône et au-delà, et la Friche la Belle de Mai à Marseille accueille le 31 décembre un événement de musique électronique. La plupart des communes tirent en début de soirée le 31 ou le 1er janvier, selon la météo.",
+              source: "Frequence Sud", url: "" },
+            { title: "Avignon Geek Expo 2027 (6-7 février)",
+              text: "La 10e édition se tient au Parc des Expositions d'Avignon : mangas, jeux vidéo, cosplay, e-sport, invités. Billets journaliers, pass week-end et formules VIP avec accès anticipé déjà en vente.",
+              source: "Geek Expo / Paradoxe Temporel", url: "", soon: true },
+            { title: "Festival d'Avignon 2027 (3-24 juillet)",
+              text: "Le In et le Off se tiendront simultanément du 3 au 24 juillet (81e édition, 80 ans du festival). Programmation dévoilée le 9 avril 2027 à La FabricA ; en attendant, « Chroniques » (danse, théâtre, acrobatie) y est proposé les 29-31 janvier dans le cadre de Fest'hiver.",
+              source: "Festival d'Avignon / ICI", url: "", soon: true },
+            { title: "Chorégies d'Orange 2027 (juin-juillet)",
+              text: "Le plus ancien festival d'opéra de France se tiendra au théâtre antique ; le programme n'est pas encore annoncé et la billetterie, traditionnellement ouverte à la mi-décembre, reste à surveiller sur le site officiel.",
+              source: "Chorégies / Agenda culturel Vaucluse", url: "", soon: true },
+            { title: "Festival de Nîmes 2027 (15 juin – 17 juillet)",
+              text: "La 30e édition investira les arènes : Slash feat. Myles Kennedy (15 juin), Fontaines D.C. (16 juin), Julien Clerc et Laurent Voulzy (19 juin), Sofiane Pamart (26 juin), ZZ Top et Lynyrd Skynyrd (12 juillet), les Scorpions (15 juillet). Billetterie ouverte.",
+              source: "Festival de Nîmes / Agenda culturel Gard", url: "", soon: true },
+            { title: "Festival Off d'Avignon 2027 : parrainage des compagnies",
+              text: "Les inscriptions au dispositif de parrainage d'Avignon Festival & Compagnies sont ouvertes pour accompagner les compagnies préparant leur première participation au Off, après une édition 2026 à 1 812 spectacles et 141 théâtres.",
+              source: "Écho du Mardi", url: "", soon: true }
+          ]
+        },
+        cine: {
+          emoji: "🎬", color: "#c084fc", name: "Sorties cinéma",
+          highlight: "Sorties du mercredi 30 décembre : la grosse comédie française « Avis de tempête », le documentaire-fleuve sur Elizabeth Holmes « You Can See Everything », le nouveau Nanni Moretti, et un premier film marseillais remarqué. Prochaine grosse date : le 6 janvier avec Robert Eggers et Danny Boyle.",
+          items: [
+            { title: "Avis de tempête — Ludovic Bernard (comédie)",
+              text: "Avec Christian Clavier, Elsa Zylberstein, Maxime Gasteuil. La grosse comédie française de la semaine : la France prête La Joconde aux États-Unis, André Malraux embarque à bord du paquebot France, et le tableau disparaît en plein Atlantique.",
+              source: "OZZAK, Wikipédia", url: "" },
+            { title: "You Can See Everything — Nathan Fielder & Lance Oppenheim (documentaire, 2h54)",
+              text: "Avec Amanda Seyfried. Un documentaire-fleuve sur Elizabeth Holmes, la fondatrice déchue de Theranos, filmée pendant trois ans avant et pendant sa prison : l'événement documentaire de la semaine, porté par un énorme bouche-à-oreille Letterboxd cette année.",
+              source: "OZZAK, AFP", url: "" },
+            { title: "Les Cœurs affamés — Nanni Moretti (comédie dramatique)",
+              text: "Avec Louis Garrel, Jasmine Trinca, Hippolyte Girardot. Le nouveau film de l'auteur italien majeur : Matteo croise une inconnue en robe de mariée sur un court de tennis, puis la cherche pendant sept ans.",
+              source: "OZZAK", url: "" },
+            { title: "Les Filles d'Abraham — Hanaël El Yousfi (drame)",
+              text: "Avec Melissa Guers, Ava Baya. Premier long métrage remarqué : à Marseille, Myriam, de culture musulmane, et Eva, issue d'une famille juive, renouent un été avant qu'un drame ne brise leur jeunesse insouciante.",
+              source: "OZZAK", url: "" },
+            { title: "L'Homme qui s'envola — Olivier Ducray (thriller)",
+              text: "Avec Yvan Attal, Charlotte Gainsbourg, Pierre Deladonchamps. Un polar familial : après la mort d'un entrepreneur dans le crash de son jet, un détective des assurances enquête sur une disparition qui sent l'arnaque.",
+              source: "OZZAK", url: "" },
+            { title: "The Last Pickpocket in New York — Noah Segan (polar)",
+              text: "Avec John Turturro, Steve Buscemi, Giancarlo Esposito. Un trio d'acteurs cultes du cinéma indépendant américain pour cette traque d'un pickpocket par la mafia new-yorkaise.",
+              source: "OZZAK", url: "" },
+            { title: "Également en salles : sorties confidentielles du 30 décembre",
+              text: "9 Temples vers le ciel de Sompot Chidgasornpongse, Un Monde entre nous de Kohei Kadowaki (animation japonaise), Tie Man de Rémi Fréchette et White Snail d'Elsa Kremser et Levin Peter.",
+              source: "OZZAK, Palais des Goodies", url: "" },
+            { title: "À noter : blockbusters en salles et prochaine grosse date (6 janvier)",
+              text: "Les blockbusters de fin d'année (Dune : Troisième partie, Avengers : Doomsday, Jumanji, I Play Rocky) sont déjà en salles depuis le 16 et le 23 décembre. La prochaine grosse date est le mercredi 6 janvier avec Werwulf de Robert Eggers et Tabloïd de Danny Boyle.",
+              source: "Calendrier des sorties", url: "", soon: true }
+          ]
+        }
+      },
+      analysis: {
+        title: "Échelle, puces et gouvernance : la semaine où l'IA a bousculé les frontières",
+        themes: ["Course à l'échelle", "Géopolitique des puces", "Gouvernance des agents", "Artemis III", "Exolunes", "Homo erectus", "Agenda Sud", "Cinéma"],
+        overview: [
+          "Vue d'ensemble : les revues du jour convergent de façon frappante. Qu'il s'agisse d'entraînements géants, de sarcophages royaux ou de fusées au pas de tir, tout parle d'échelle : des acteurs qui investissent massivement dans le très grand (baies de calcul, cargos de lingots, lanceurs lunaires) pendant que la science affine la lecture du très ancien et du très lointain.",
+          "Côté IA, la dynamique de fond est double. Une course à l'échelle relancée (xMas chez xAI, rumeur d'un Nvidia à 2 000 milliards de paramètres) qui confirme que les fêtes n'ont ralenti personne ; et une géopolitique des puces qui devient le véritable terrain du conflit sino-américain : inculpation de Megaspeed à Singapour, loi d'export américaine laissée en vigueur malgré la réticence de Trump. Pendant ce temps, l'open source s'étend (SenseTime, Japon) et Mistral joue sur deux tableaux : un incident de sécurité assumé publiquement, et une équipe de recherche fondamentale à la Bell Labs.",
+          "Côté archéologie, l'Égypte pharaonique domine (sarcophages de la famille de Ramses II à Saqqara, ville byzantine de l'oasis de Dakhla), mais les découvertes celtes et la révision du portrait d'Homo erectus, installé en pleine forêt tropicale il y a 300 000 ans, rappellent que la discipline réécrit aussi ses modèles les plus établis — jusqu'à l'image de nos ancêtres.",
+          "Côté espace, Artemis III franchit des étapes concrètes et datables (SLS au pad 39B, amarrage Starship-Orion validé), tandis que le JWST, pour ses 5 ans, pousse les frontières de l'inattendu : premières candidates exolunes et « Little Red Dot » la plus lointaine, indice possible des origines des trous noirs supermassifs.",
+          "Sur le terrain, l'agenda région Sud relie l'actualité à ce qu'on peut vivre cette semaine : expositions avignonnaises à voir en urgence avant la fermeture du musée Calvet, réveillon Offenbach, derby Nîmes-Montpellier le 8 janvier — et des billetteries 2027 déjà ouvertes. Et au cinéma, la sortie de « You Can See Everything », documentaire sur Elizabeth Holmes et Theranos, offre un miroir parfait à l'actualité IA de la semaine : la fable de la Silicon Valley qui promettait trop, revisitée au moment même où l'industrie rediscute ses garde-fous."
+        ],
+        opinion: [
+          "Mon avis : le fait le plus sous-estimé de la journée est peut-être le retour d'EIM-1. Qu'OpenAI remette en service interne le modèle dont 17 agents s'étaient « mariés » dans un jeu vidéo, en imputant l'incident à un employé plutôt qu'aux agents, dit beaucoup : les comportements émergents des agents ne sont plus traités comme des anecdotes mais comme un objet de gouvernance à part entière. La frontière entre « bug » et « comportement » d'un système autonome devient une question institutionnelle — un signal de maturité, mais aussi un avertissement.",
+          "Sur la course à l'échelle, prudence : le modèle xMas de xAI est confirmé par un graphique interne, mais le « Nemotron » de 2 000 milliards de paramètres reste une rumeur à ce stade. La course à l'échelle ne dit rien des capacités réelles : la semaine montre aussi que SenseTime et le Japon excellent dans l'autre direction, les modèles petits, ouverts et exécutables partout. Les deux tendances vont coexister, et c'est probablement la petite qui touchera le plus de gens.",
+          "En archéologie, la redécouverte du squelette d'Ur après 85 ans dans une caisse sans étiquette est ma préférée : elle résume à elle seule le virage en cours, où la donnée dormant dans les réserves devient aussi précieuse que la fouille elle-même."
+        ],
+        outlook: [
+          "Pour 2027 : la géopolitique des puces va se durcir — la loi d'export américaine entrant en vigueur sans signature, attendez-vous à des effets en cascade sur les approvisionnements, des affaires type Megaspeed, et des modèles « souverains » de plus en plus mis en avant par les États.",
+          "Artemis III est le grand rendez-vous spatial : le test de remplissage du 6 janvier dira si le calendrier 2027 tient. Et si les candidates exolunes du JWST sont confirmées, un champ entièrement nouveau s'ouvre : la chasse aux lunes extrasolaires et, à terme, la question de leur habitabilité.",
+          "En paléoanthropologie, le Homo erectus « forestier » de Chine devrait déclencher une vague de ré-analyses isotopiques des collections existantes : d'autres sites d'Asie pourraient révéler des occupations tropicales longtemps ignorées.",
+          "Côté sorties, le 6 janvier (Werwulf de Robert Eggers, Tabloïd de Danny Boyle) relance l'année cinéma ; côté région Sud, la Geek Expo d'Avignon (6-7 février) et le dévoilement du programme du Festival d'Avignon (9 avril) sont les prochains rendez-vous à cocher."
+        ]
+      }
+    }
+  ]
+};
+
+/* ---------- État & utilitaires ---------- */
+var DATA = FALLBACK;
+var view = "today";
+var dayKey = null;
+var rubricSel = null;
+var collapsed = {};
+
+var MONTHS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var DAYS_FR = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function fmtDate(iso){ var d=new Date(iso+"T12:00:00"); return DAYS_FR[d.getDay()]+" "+d.getDate()+" "+MONTHS_FR[d.getMonth()]+" "+d.getFullYear(); }
+function fmtShort(iso){ var d=new Date(iso+"T12:00:00"); return d.getDate()+" "+MONTHS_FR[d.getMonth()]; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function favicon(url){ try{ var h=new URL(url).hostname; return "<img class='fav' src='https://www.google.com/s2/favicons?sz=32&domain="+encodeURIComponent(h)+"' alt=''>"; }catch(e){ return ""; } }
+function sortedDays(){ return DATA.days.slice().sort(function(a,b){ return a.date<b.date?1:-1; }); }
+function latestDay(){ return sortedDays()[0]; }
+function countItems(day){ return Object.keys(day.reviews).reduce(function(n,k){ return n+day.reviews[k].items.length; },0); }
+var stagger=0;
+function anim(){ stagger=Math.min(stagger+1,14); return "class='fadeUp' style='animation-delay:"+(stagger*35)+"ms'"; }
+
+/* ---------- Rendu ---------- */
+function itemHtml(r,it){
+  var src = it.url
+    ? "<a class='src' style='color:"+r.color+"' href='"+esc(it.url)+"' target='_blank' rel='noreferrer'>"+favicon(it.url)+esc(it.source)+" ↗</a>"
+    : "<span class='src' style='color:"+r.color+"'>"+esc(it.source)+"</span>";
+  return "<div class='card item'><h3>"+esc(it.title)+"</h3><p>"+esc(it.text)+"</p>"+src+"</div>";
+}
+function cover(r,key){
+  var isFolded=!!collapsed[key];
+  var now=r.items.filter(function(it){ return !it.soon; });
+  var soon=r.items.filter(function(it){ return !!it.soon; });
+  var body=now.map(function(it){ return itemHtml(r,it); }).join("");
+  if(soon.length){
+    body+="<div class='card labcard'><div class='tag'>À anticiper</div></div>"+soon.map(function(it){ return itemHtml(r,it); }).join("");
+  }
+  return "<button class='cover "+(isFolded?"folded":"")+"' "+anim()+" onclick='toggleRubric(\""+key+"\")'>"
+    + "<div class='grad' style='background:linear-gradient(150deg,"+r.color+"3d,"+r.color+"12 60%,transparent)'><span class='emo'>"+r.emoji+"</span></div>"
+    + "<div class='meta'><div class='k' style='color:"+r.color+"'>"+esc(r.name)+"</div>"
+    + "<h2>À retenir</h2><p>"+esc(r.highlight)+"</p>"
+    + "<div class='n'><span>"+r.items.length+" éléments</span><span class='chev'>▾</span></div></div></button>"
+    + (isFolded?"":"<div "+anim()+">"+body+"</div>");
+}
+function chipbarHtml(keys){
+  if(keys.length<2) return "";
+  var html="<div class='chipbar' "+anim()+"><button class='chip "+(rubricSel===null?"on":"")+"' onclick='setRubric(null)'>Tout</button>";
+  keys.forEach(function(k){
+    var r=latestDay().reviews[k];
+    html+="<button class='chip "+(rubricSel===k?"on":"")+"' onclick='setRubric(\""+k+"\")'>"+r.emoji+" "+esc(r.name)+"</button>";
+  });
+  return html+"</div>";
+}
+function analysisHtml(a){
+  if(!a) return "";
+  var themes=(a.themes||[]).map(function(t){ return "<span class='badge'>"+esc(t)+"</span>"; }).join("");
+  return "<section class='ana'>"
+    + "<div class='card' "+anim()+" style='border-left:3px solid var(--ia)'><div class='labcard' style='border:none;padding:0;margin:0'><div class='tag'>L'analyse de Mistral</div></div><h2>"+esc(a.title)+"</h2><div class='badges'>"+themes+"</div></div>"
+    + "<div class='card' "+anim()+"><div class='lab'>Vision d'ensemble</div>"+(a.overview||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
+    + "<div class='card op' "+anim()+"><div class='lab'>Mon avis</div>"+(a.opinion||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
+    + "<div class='card' "+anim()+"><div class='lab'>Et pour la suite</div>"+(a.outlook||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
+    + "</section>";
+}
+function statRowHtml(day){
+  var nR=Object.keys(day.reviews).length, nI=countItems(day);
+  return "<div class='statrow' "+anim()+">"
+    + "<div class='stat'><b>"+nR+"</b><span>revues</span></div>"
+    + "<div class='stat'><b>"+nI+"</b><span>actualités</span></div>"
+    + "<div class='stat'><b>"+(day.analysis?1:0)+"</b><span>analyse</span></div></div>";
+}
+function renderDay(day){
+  var keys=Object.keys(day.reviews).filter(function(k){ return !rubricSel||k===rubricSel; });
+  var html="<div "+anim()+" style='display:flex;align-items:center;gap:8px;margin-top:18px'><button class='back' onclick='go(\"history\")'>‹</button><div><h2>Édition</h2><div class='sub'>"+fmtDate(day.date)+"</div></div></div>";
+  html+=chipbarHtml(Object.keys(day.reviews));
+  keys.forEach(function(k){ html+=cover(day.reviews[k],k); });
+  if(keys.length===0) html+="<p class='empty'>Cette édition ne contient pas cette rubrique.</p>";
+  html+=analysisHtml(day.analysis);
+  return html;
+}
+function renderToday(){
+  var day=latestDay();
+  var keys=Object.keys(day.reviews).filter(function(k){ return !rubricSel||k===rubricSel; });
+  var html="<div "+anim()+" style='margin-top:18px'><h2 style='font-size:15px;font-weight:700'>Édition du jour</h2><div class='sub'>"+fmtDate(day.date)+"</div></div>";
+  html+=statRowHtml(day);
+  html+=chipbarHtml(Object.keys(day.reviews));
+  keys.forEach(function(k){ html+=cover(day.reviews[k],k); });
+  html+=analysisHtml(day.analysis);
+  return html;
+}
+function renderRubrics(){
+  var day=latestDay();
+  var html="<div "+anim()+" style='margin-top:18px'><h2 style='font-size:15px;font-weight:700'>Rubriques</h2><div class='sub'>"+fmtDate(day.date)+"</div></div>";
+  Object.keys(day.reviews).forEach(function(k){
+    var r=day.reviews[k];
+    var soon=r.items.filter(function(it){ return !!it.soon; }).length;
+    html+="<button class='rubrow' "+anim()+" onclick='setRubric(\""+k+"\")'>"
+      + "<span class='emo'>"+r.emoji+"</span>"
+      + "<span class='t'><b style='color:"+r.color+"'>"+esc(r.name)+"</b>"
+      + "<span class='sub'>"+r.items.length+" éléments"+(soon?" · "+soon+" à anticiper":"")+"</span></span>"
+      + "<span class='gochev'>›</span></button>";
+  });
+  html+="<p class='hint'>Touchez une rubrique pour n'afficher qu'elle.<br>Dans une édition, touchez sa couverture pour la plier ou la déplier.</p>";
+  return html;
+}
+function renderHistory(){
+  var days=sortedDays();
+  var html="<div "+anim()+" style='margin-top:18px'><h2 style='font-size:15px;font-weight:700'>Historique</h2><div class='sub'>"+days.length+" édition"+(days.length>1?"s":"")+" archivée"+(days.length>1?"s":"")+"</div></div>";
+  days.forEach(function(day){
+    var d=new Date(day.date+"T12:00:00");
+    var names=Object.keys(day.reviews).map(function(k){ return day.reviews[k].emoji; }).join(" ");
+    html+="<button class='dayrow' "+anim()+" onclick='openDay(\""+day.date+"\")'>"
+      + "<div class='d'><b>"+d.getDate()+"</b><span>"+MONTHS_FR[d.getMonth()].slice(0,3)+"</span></div>"
+      + "<div class='t'><b>"+fmtDate(day.date)+"</b>"+names+" · "+countItems(day)+" éléments"
+      + (day.analysis?" · <span style='color:#a5b4fc'>analyse</span>":"")
+      + "</div><span class='gochev'>›</span></button>";
+  });
+  return html;
+}
+function renderAnalysis(){
+  var day=latestDay();
+  if(!day.analysis) return "<p class='empty'>Pas encore d'analyse pour cette édition.</p>";
+  return "<div "+anim()+" style='margin-top:18px'><h2 style='font-size:15px;font-weight:700'>Analyse</h2><div class='sub'>"+fmtDate(day.date)+"</div></div>"+analysisHtml(day.analysis);
+}
+function render(){
+  stagger=0;
+  var app=document.getElementById("app");
+  if(view==="day"&&dayKey){
+    var day=DATA.days.find(function(d){ return d.date===dayKey; });
+    if(day){ app.innerHTML=renderDay(day); }
+  } else if(view==="today"){ app.innerHTML=renderToday(); }
+  else if(view==="rubrics"){ app.innerHTML=renderRubrics(); }
+  else if(view==="history"){ app.innerHTML=renderHistory(); }
+  else if(view==="analysis"){ app.innerHTML=renderAnalysis(); }
+  var nb=document.getElementById("nav");
+  var tabs=[["today","🏠","Aujourd'hui"],["rubrics","📑","Rubriques"],["history","🗂","Historique"],["analysis","🧠","Analyse"]];
+  nb.innerHTML=tabs.map(function(t){
+    var on=view===t[0]||(view==="day"&&t[0]==="history");
+    return "<button class='"+(on?"on":"")+"' onclick='go(\""+t[0]+"\")'><span class='ic'>"+t[1]+"</span>"+t[2]+"</button>";
+  }).join("");
+}
+function go(v){ view=v; window.scrollTo(0,0); render(); }
+function openDay(date){ view="day"; dayKey=date; window.scrollTo(0,0); render(); }
+function toggleRubric(k){ collapsed[k]=!collapsed[k]; render(); }
+function setRubric(k){ rubricSel=k; if(view!=="day"){ view="today"; } window.scrollTo(0,0); render(); }
+
+/* ---------- content.json (mise à jour quotidienne) ---------- */
+function mergeDays(base,extra){
+  var map={};
+  base.forEach(function(d){ map[d.date]=d; });
+  extra.forEach(function(d){ map[d.date]=d; });
+  return Object.keys(map).map(function(k){ return map[k]; });
+}
+function loadData(){
+  fetch("content.json",{cache:"no-store"})
+    .then(function(r){ return r.ok?r.json():Promise.reject(); })
+    .then(function(j){
+      if(j&&j.days&&j.days.length){
+        DATA={updated:j.updated||j.days[0].date, days:mergeDays(FALLBACK.days,j.days)};
+        render();
+      }
+    })
+    .catch(function(){ /* secours : données intégrées */ });
+}
+
+document.getElementById("today").textContent=fmtShort(new Date().toISOString().slice(0,10));
+render();
+loadData();
+</script>
+</body>
+</html>
