@@ -6,7 +6,7 @@
    "reviews": {
     "ia": {
      "emoji": "🤖",
-     "color": "#818cf8",
+     "color": "#5457c9",
      "name": "Intelligence artificielle",
      "highlight": "Course à l'échelle relancée pendant les fêtes (xMas chez xAI, rumeur d'un Nvidia à 2 000 milliards de paramètres), géopolitique des puces au premier plan, essor des modèles ouverts, et comportement des agents devenu un sujet de gouvernance.",
      "items": [
@@ -62,7 +62,7 @@
     },
     "archeo": {
      "emoji": "🏺",
-     "color": "#f0a05a",
+     "color": "#a86a2e",
      "name": "Archéologie",
      "highlight": "Un week-end dominé par l'Égypte pharaonique (Saqqara, oasis de Dakhla) et par de remarquables découvertes celtes en Europe, dont un cargo de plus d'une tonne de fer au fond du Danube. Des dents vieilles de 300 000 ans replacent Homo erectus en pleine forêt tropicale chinoise.",
      "items": [
@@ -112,7 +112,7 @@
     },
     "espace": {
      "emoji": "🚀",
-     "color": "#4cc3f7",
+     "color": "#2a7fb8",
      "name": "Espace & exoplanètes",
      "highlight": "Deux jalons concrets pour Artemis III (SLS au pas de tir, amarrage Starship-Orion validé) et deux résultats majeurs du JWST (premières candidates exolunes dans la nébuleuse d'Orion, « Little Red Dot » la plus lointaine jamais détectée).",
      "items": [
@@ -144,7 +144,7 @@
     },
     "agenda": {
      "emoji": "🎭",
-     "color": "#f26d92",
+     "color": "#c25e7e",
      "name": "Agenda région Sud",
      "highlight": "La semaine entre deux ans est chargée en région Sud : expositions à voir à Avignon avant la fermeture du musée Calvet, concert de réveillon Offenbach à l'Opéra Grand Avignon, derby Nîmes-Montpellier en Coupe de France, et déjà des billetteries 2027 ouvertes.",
      "items": [
@@ -223,7 +223,7 @@
     },
     "cine": {
      "emoji": "🎬",
-     "color": "#c084fc",
+     "color": "#8e5bc0",
      "name": "Sorties cinéma",
      "highlight": "Sorties du mercredi 30 décembre : la grosse comédie française « Avis de tempête », le documentaire-fleuve sur Elizabeth Holmes « You Can See Everything », le nouveau Nanni Moretti, et un premier film marseillais remarqué. Prochaine grosse date : le 6 janvier avec Robert Eggers et Danny Boyle.",
      "items": [

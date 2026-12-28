@@ -4,89 +4,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090d1a">
+<meta name="theme-color" content="#f5f2ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Revues">
 <title>Revues de presse</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B0%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B0%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#090d1a;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);
-  --line:rgba(255,255,255,.09);--txt:#eef1fb;--dim:#9aa3bf;--faint:#6b7494;
-  --ia:#818cf8;--arch:#f0a05a;--space:#4cc3f7;--agenda:#f26d92;--cine:#c084fc
+  --bg:#f5f2ed;--card:#ffffff;--card2:#fdfbf7;
+  --line:#e7e0d4;--txt:#2b241a;--dim:#8a7c66;--faint:#a89a83;
+  --gold:#b08d57;--gold-l:#d5b98c;--gold-bg:#faf6ee;--brown:#6b4f3a;
+  --serif:Georgia,'Times New Roman','Iowan Old Style',serif
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--txt);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;line-height:1.55;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden}
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none}
-body::before{width:340px;height:340px;background:#6366f1;top:-120px;right:-100px}
-body::after{width:300px;height:300px;background:#0ea5e9;bottom:-80px;left:-110px}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(100px);opacity:.5;pointer-events:none}
+body::before{width:360px;height:360px;background:#eadfc9;top:-140px;right:-120px}
+body::after{width:320px;height:320px;background:#e9dccb;bottom:-100px;left:-120px}
 a{color:inherit}
 .wrap{max-width:680px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:10;background:rgba(9,13,26,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header{position:sticky;top:0;z-index:10;background:rgba(245,242,237,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 header .wrap{display:flex;align-items:baseline;justify-content:space-between;padding-top:16px;padding-bottom:13px}
-h1{font-size:24px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(100deg,#fff 30%,#93c5fd 70%,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:-.01em;color:var(--brown)}
+h1::first-letter{color:var(--gold)}
 .datepill{font-size:12px;color:var(--dim);font-weight:500}
 h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
 .sub{font-size:12.5px;color:var(--dim);margin-top:3px}
 .statrow{display:flex;gap:8px;margin:14px 0 4px}
-.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-align:center}
-.stat b{font-size:17px;display:block;font-variant-numeric:tabular-nums}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-align:center;box-shadow:0 2px 10px rgba(107,79,58,.05)}
+.stat b{font-size:17px;display:block;font-variant-numeric:tabular-nums;color:var(--gold);font-family:var(--serif)}
 .stat span{font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
 /* entrées animées */
 .fadeUp{animation:fadeUp .38s cubic-bezier(.2,.7,.3,1) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 button{font-family:inherit;cursor:pointer}
 button:active{transform:scale(.97)}
-.cover,.dayrow,.rubrow,.tab,.chip,.card,.stat{transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.cover,.dayrow,.rubrow,.tab,.chip,.card,.stat{transition:transform .15s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
 /* couverture rubrique */
-.cover{position:relative;border-radius:22px;overflow:hidden;margin:16px 0;border:1px solid var(--line);cursor:pointer;background:var(--card2);text-align:left;width:100%;color:inherit;padding:0;display:block}
-.cover .grad{height:118px;display:flex;align-items:center;justify-content:center;position:relative}
-.cover .grad .emo{font-size:46px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
-.cover .grad::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 0%,rgba(255,255,255,.12),transparent)}
+.cover{position:relative;border-radius:22px;overflow:hidden;margin:16px 0;border:1px solid var(--line);cursor:pointer;background:var(--card);text-align:left;width:100%;color:inherit;padding:0;display:block;box-shadow:0 4px 18px rgba(107,79,58,.06)}
+.cover .grad{height:118px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line)}
+.cover .grad .emo{font-size:44px;filter:drop-shadow(0 4px 10px rgba(107,79,58,.25))}
+.cover .grad::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 110% at 50% 0%,rgba(255,255,255,.55),transparent)}
 .cover .meta{padding:15px 17px 14px}
-.cover .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.cover h2{font-size:15.5px;margin-top:3px;color:#fff;font-weight:600}
-.cover p{font-size:13.5px;color:#c5cadd;margin-top:4px}
+.cover .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:var(--serif)}
+.cover h2{font-size:15.5px;margin-top:3px;color:var(--brown);font-weight:700}
+.cover p{font-size:13.5px;color:#5c5244;margin-top:4px}
 .cover .n{font-size:12px;color:var(--faint);margin-top:9px;display:flex;align-items:center;justify-content:space-between}
 .cover .n .chev{transition:transform .25s ease;font-size:14px}
 .folded .n .chev{transform:rotate(-90deg)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin:10px 0}
-.item h3{font-size:15px;margin-bottom:5px;letter-spacing:-.01em}
-.item p{font-size:14px;color:#c3c9dd}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin:10px 0;box-shadow:0 2px 10px rgba(107,79,58,.04)}
+.item h3{font-size:15px;margin-bottom:5px;letter-spacing:-.01em;color:var(--txt)}
+.item p{font-size:14px;color:#5c5244}
 .item .src{display:inline-block;font-size:12px;margin-top:8px;font-weight:600;text-decoration:none}
-.labcard{border-left:3px solid var(--ia);padding:11px 16px;margin:12px 0 8px}
-.labcard .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#a5b4fc}
+.labcard{border-left:3px solid var(--gold);padding:11px 16px;margin:12px 0 8px;background:var(--gold-bg)}
+.labcard .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-family:var(--serif)}
 .chipbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
 .chip{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--dim)}
-.chip.on{background:linear-gradient(120deg,#6366f1,#8b5cf6);color:#fff;border-color:transparent}
+.chip.on{background:linear-gradient(120deg,var(--gold),var(--gold-l));color:#fff;border-color:transparent;box-shadow:0 3px 12px rgba(176,141,87,.35)}
 /* analyse */
-.ana h2{font-size:19px;letter-spacing:-.01em}
-.ana p{font-size:14.5px;color:#c3c9dd;margin:10px 0}
-.ana .lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#a5b4fc;margin-bottom:6px}
-.ana .op{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(14,165,233,.10));border:1px solid rgba(99,102,241,.32)}
+.ana h2{font-size:19px;letter-spacing:-.01em;font-family:var(--serif);color:var(--brown)}
+.ana p{font-size:14.5px;color:#4d4436;margin:10px 0}
+.ana .lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:6px;font-family:var(--serif)}
+.ana .op{background:linear-gradient(135deg,#faf5ea,#f4ecdd);border:1px solid #e2d4bc}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-.badge{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#c9cfe2}
+.badge{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--gold-bg);border:1px solid #eadfc9;color:#7a6543}
 /* historique / rubriques */
-.dayrow,.rubrow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:9px 0;width:100%;color:inherit;text-align:left}
-.dayrow .d{flex:0 0 46px;text-align:center;line-height:1.05}
-.dayrow .d b{font-size:20px;display:block;font-variant-numeric:tabular-nums}
+.dayrow,.rubrow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:9px 0;width:100%;color:inherit;text-align:left;box-shadow:0 2px 10px rgba(107,79,58,.04)}
+.dayrow .d{flex:0 0 46px;text-align:center;line-height:1.05;border-right:1px solid var(--line);padding-right:10px}
+.dayrow .d b{font-size:20px;display:block;font-variant-numeric:tabular-nums;font-family:var(--serif);color:var(--brown)}
 .dayrow .d span{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
-.dayrow .t,.rubrow .t{flex:1;font-size:13px;color:#c3c9dd;min-width:0}
+.dayrow .t,.rubrow .t{flex:1;font-size:13px;color:#5c5244;min-width:0}
 .dayrow .t b,.rubrow .t b{display:block;color:var(--txt);font-size:14px}
 .rubrow .emo{font-size:30px;flex:0 0 34px;text-align:center}
 .rubrow .sub,.dayrow .sub{font-size:12px;color:var(--faint)}
-.gochev{color:var(--faint);font-size:18px}
+.gochev{color:var(--gold);font-size:18px}
 /* nav flottante */
 nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;z-index:20;padding:0 16px}
-nav .wrap{max-width:680px;margin:0 auto;display:flex;gap:4px;background:rgba(19,24,44,.78);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:7px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+nav .wrap{max-width:680px;margin:0 auto;display:flex;gap:4px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:24px;padding:7px;box-shadow:0 12px 36px rgba(107,79,58,.16)}
 nav button{flex:1;background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:16px}
 nav button .ic{font-size:19px;line-height:1;transition:transform .2s ease,filter .2s ease}
-nav button.on{color:#fff;background:linear-gradient(120deg,rgba(99,102,241,.28),rgba(139,92,246,.22))}
+nav button.on{color:var(--brown);background:linear-gradient(120deg,#f3e9d7,#eee0c8)}
 nav button.on .ic{transform:translateY(-1px) scale(1.12)}
-.back{background:none;border:none;color:var(--dim);font-size:22px;padding:0 8px;color:var(--dim)}
+.back{background:none;border:none;color:var(--dim);font-size:22px;padding:0 8px}
 .fav{width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
 .empty{color:var(--dim);font-size:14px;text-align:center;margin:44px 0}
 .hint{font-size:12px;color:var(--faint);text-align:center;margin:20px 0 8px;line-height:1.6}
@@ -114,7 +116,7 @@ var FALLBACK = {
       date: "2026-12-28",
       reviews: {
         ia: {
-          emoji: "🤖", color: "#818cf8", name: "Intelligence artificielle",
+          emoji: "🤖", color: "#5457c9", name: "Intelligence artificielle",
           highlight: "Course à l'échelle relancée pendant les fêtes (xMas chez xAI, rumeur d'un Nvidia à 2 000 milliards de paramètres), géopolitique des puces au premier plan, essor des modèles ouverts, et comportement des agents devenu un sujet de gouvernance.",
           items: [
             { title: "xAI : Elon Musk dévoile l'entraînement du modèle « xMas » lancé la veille de Noël",
@@ -144,7 +146,7 @@ var FALLBACK = {
           ]
         },
         archeo: {
-          emoji: "🏺", color: "#f0a05a", name: "Archéologie",
+          emoji: "🏺", color: "#a86a2e", name: "Archéologie",
           highlight: "Un week-end dominé par l'Égypte pharaonique (Saqqara, oasis de Dakhla) et par de remarquables découvertes celtes en Europe, dont un cargo de plus d'une tonne de fer au fond du Danube. Des dents vieilles de 300 000 ans replacent Homo erectus en pleine forêt tropicale chinoise.",
           items: [
             { title: "Saqqara : trois sarcophages de la famille de Ramses II mis au jour",
@@ -171,7 +173,7 @@ var FALLBACK = {
           ]
         },
         espace: {
-          emoji: "🚀", color: "#4cc3f7", name: "Espace & exoplanètes",
+          emoji: "🚀", color: "#2a7fb8", name: "Espace & exoplanètes",
           highlight: "Deux jalons concrets pour Artemis III (SLS au pas de tir, amarrage Starship-Orion validé) et deux résultats majeurs du JWST (premières candidates exolunes dans la nébuleuse d'Orion, « Little Red Dot » la plus lointaine jamais détectée).",
           items: [
             { title: "Artemis III : la fusée SLS rejoint le pas de tir",
@@ -189,7 +191,7 @@ var FALLBACK = {
           ]
         },
         agenda: {
-          emoji: "🎭", color: "#f26d92", name: "Agenda région Sud",
+          emoji: "🎭", color: "#c25e7e", name: "Agenda région Sud",
           highlight: "La semaine entre deux ans est chargée en région Sud : expositions à voir à Avignon avant la fermeture du musée Calvet, concert de réveillon Offenbach à l'Opéra Grand Avignon, derby Nîmes-Montpellier en Coupe de France, et déjà des billetteries 2027 ouvertes.",
           items: [
             { title: "« Écho et Zéphyr » à la Collection Lambert (jusqu'au 3 janvier)",
@@ -228,7 +230,7 @@ var FALLBACK = {
           ]
         },
         cine: {
-          emoji: "🎬", color: "#c084fc", name: "Sorties cinéma",
+          emoji: "🎬", color: "#8e5bc0", name: "Sorties cinéma",
           highlight: "Sorties du mercredi 30 décembre : la grosse comédie française « Avis de tempête », le documentaire-fleuve sur Elizabeth Holmes « You Can See Everything », le nouveau Nanni Moretti, et un premier film marseillais remarqué. Prochaine grosse date : le 6 janvier avec Robert Eggers et Danny Boyle.",
           items: [
             { title: "Avis de tempête — Ludovic Bernard (comédie)",
@@ -338,7 +340,7 @@ function analysisHtml(a){
   if(!a) return "";
   var themes=(a.themes||[]).map(function(t){ return "<span class='badge'>"+esc(t)+"</span>"; }).join("");
   return "<section class='ana'>"
-    + "<div class='card' "+anim()+" style='border-left:3px solid var(--ia)'><div class='labcard' style='border:none;padding:0;margin:0'><div class='tag'>L'analyse de Mistral</div></div><h2>"+esc(a.title)+"</h2><div class='badges'>"+themes+"</div></div>"
+    + "<div class='card' "+anim()+" style='border-left:3px solid var(--gold)'><div class='labcard' style='border:none;padding:0;margin:0;background:none'><div class='tag'>L'analyse de Mistral</div></div><h2>"+esc(a.title)+"</h2><div class='badges'>"+themes+"</div></div>"
     + "<div class='card' "+anim()+"><div class='lab'>Vision d'ensemble</div>"+(a.overview||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
     + "<div class='card op' "+anim()+"><div class='lab'>Mon avis</div>"+(a.opinion||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
     + "<div class='card' "+anim()+"><div class='lab'>Et pour la suite</div>"+(a.outlook||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
@@ -394,7 +396,7 @@ function renderHistory(){
     html+="<button class='dayrow' "+anim()+" onclick='openDay(\""+day.date+"\")'>"
       + "<div class='d'><b>"+d.getDate()+"</b><span>"+MONTHS_FR[d.getMonth()].slice(0,3)+"</span></div>"
       + "<div class='t'><b>"+fmtDate(day.date)+"</b>"+names+" · "+countItems(day)+" éléments"
-      + (day.analysis?" · <span style='color:#a5b4fc'>analyse</span>":"")
+      + (day.analysis?" · <span style='color:#b08d57'>analyse</span>":"")
       + "</div><span class='gochev'>›</span></button>";
   });
   return html;
