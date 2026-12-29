@@ -343,14 +343,15 @@ function chipbarHtml(keys){
   });
   return html+"</div>";
 }
+function asArr(v){ if(Array.isArray(v)) return v; if(typeof v==="string"&&v.trim()) return [v]; return []; }
 function analysisHtml(a){
   if(!a) return "";
-  var themes=(a.themes||[]).map(function(t){ return "<span class='badge'>"+esc(t)+"</span>"; }).join("");
+  var themes=asArr(a.themes).map(function(t){ return "<span class='badge'>"+esc(t)+"</span>"; }).join("");
   return "<section class='ana'>"
     + "<div class='card' "+anim()+" style='border-left:3px solid var(--gold)'><div class='labcard' style='border:none;padding:0;margin:0;background:none'><div class='tag'>L'analyse de Mistral</div></div><h2>"+esc(a.title)+"</h2><div class='badges'>"+themes+"</div></div>"
-    + "<div class='card' "+anim()+"><div class='lab'>Vision d'ensemble</div>"+(a.overview||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
-    + "<div class='card op' "+anim()+"><div class='lab'>Mon avis</div>"+(a.opinion||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
-    + "<div class='card' "+anim()+"><div class='lab'>Et pour la suite</div>"+(a.outlook||[]).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
+    + "<div class='card' "+anim()+"><div class='lab'>Vision d'ensemble</div>"+asArr(a.overview).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
+    + "<div class='card op' "+anim()+"><div class='lab'>Mon avis</div>"+asArr(a.opinion).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
+    + "<div class='card' "+anim()+"><div class='lab'>Et pour la suite</div>"+asArr(a.outlook).map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("")+"</div>"
     + "</section>";
 }
 function statRowHtml(day){
@@ -442,14 +443,16 @@ function mergeDays(base,extra){
   extra.forEach(function(d){ map[d.date]=d; });
   return Object.keys(map).map(function(k){ return map[k]; });
 }
+function applyData(j){
+  DATA={updated:j.updated||j.days[0].date, days:mergeDays(FALLBACK.days,j.days)};
+  try{ render(); return true; }
+  catch(e){ DATA=FALLBACK; try{ render(); }catch(e2){} return false; }
+}
 function loadData(){
   fetch("content.json?t="+Date.now(),{cache:"no-store"})
     .then(function(r){ return r.ok?r.json():Promise.reject(); })
     .then(function(j){
-      if(j&&j.days&&j.days.length){
-        DATA={updated:j.updated||j.days[0].date, days:mergeDays(FALLBACK.days,j.days)};
-        render();
-      }
+      if(j&&j.days&&j.days.length){ applyData(j); }
     })
     .catch(function(){ /* secours : données intégrées */ });
 }
@@ -462,16 +465,14 @@ function refresh(){
   var b=document.getElementById("refreshBtn");
   b.classList.add("spin");
   fetch("content.json?t="+Date.now(),{cache:"no-store"})
-    .then(function(r){ return r.ok?r.json():Promise.reject(); })
+    .then(function(r){ return r.ok?r.json():Promise.reject(new Error("offline")); })
     .then(function(j){
       if(j&&j.days&&j.days.length){
-        var before=(DATA.days||[]).length;
-        DATA={updated:j.updated||j.days[0].date, days:mergeDays(FALLBACK.days,j.days)};
-        render();
-        showToast("Mis à jour ("+fmtShort(DATA.updated)+")");
+        if(applyData(j)) showToast("Mis à jour ("+fmtShort(DATA.updated)+")");
+        else showToast("Données du jour illisibles, affichage local");
       } else showToast("Aucune donnée reçue");
     })
-    .catch(function(){ showToast("Connexion impossible, données locales"); })
+    .catch(function(e){ showToast(e&&e.message==="offline"?"Connexion impossible, données locales":"Erreur inattendue"); })
     .finally(function(){ setTimeout(function(){ b.classList.remove("spin"); },500); });
 }
 
