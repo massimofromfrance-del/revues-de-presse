@@ -32,6 +32,11 @@ header .wrap{display:flex;align-items:baseline;justify-content:space-between;pad
 h1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:-.01em;color:var(--brown)}
 h1::first-letter{color:var(--gold)}
 .datepill{font-size:12px;color:var(--dim);font-weight:500}
+.refreshbtn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brown);cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 1px 3px rgba(80,60,30,.08)}
+.refreshbtn:active{transform:scale(.92)}
+.refreshbtn.spin svg{animation:spin .8s linear}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--brown);color:#fff;font-size:12.5px;font-weight:600;padding:9px 18px;border-radius:20px;box-shadow:0 6px 20px rgba(60,40,20,.25);opacity:0;transition:opacity .3s;pointer-events:none;z-index:99}
 h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
 .sub{font-size:12.5px;color:var(--dim);margin-top:3px}
 .statrow{display:flex;gap:8px;margin:14px 0 4px}
@@ -96,7 +101,8 @@ nav button.on .ic{transform:translateY(-1px) scale(1.12)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Revues de presse</h1><span class="datepill" id="today"></span></div></header>
+<header><div class="wrap"><h1>Revues de presse</h1><div style="display:flex;align-items:center;gap:8px"><span class="datepill" id="today"></span><button class="refreshbtn" id="refreshBtn" onclick="refresh()" aria-label="Rafraîchir" title="Rafraîchir"><svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div></div></header>
+<div class="toast" id="toast"></div>
 <main class="wrap" id="app"></main>
 <nav><div class="wrap" id="nav"></div></nav>
 
@@ -437,7 +443,7 @@ function mergeDays(base,extra){
   return Object.keys(map).map(function(k){ return map[k]; });
 }
 function loadData(){
-  fetch("content.json",{cache:"no-store"})
+  fetch("content.json?t="+Date.now(),{cache:"no-store"})
     .then(function(r){ return r.ok?r.json():Promise.reject(); })
     .then(function(j){
       if(j&&j.days&&j.days.length){
@@ -446,6 +452,27 @@ function loadData(){
       }
     })
     .catch(function(){ /* secours : données intégrées */ });
+}
+function showToast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg; t.style.opacity=1;
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.style.opacity=0; },1800);
+}
+function refresh(){
+  var b=document.getElementById("refreshBtn");
+  b.classList.add("spin");
+  fetch("content.json?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){ return r.ok?r.json():Promise.reject(); })
+    .then(function(j){
+      if(j&&j.days&&j.days.length){
+        var before=(DATA.days||[]).length;
+        DATA={updated:j.updated||j.days[0].date, days:mergeDays(FALLBACK.days,j.days)};
+        render();
+        showToast("Mis à jour ("+fmtShort(DATA.updated)+")");
+      } else showToast("Aucune donnée reçue");
+    })
+    .catch(function(){ showToast("Connexion impossible, données locales"); })
+    .finally(function(){ setTimeout(function(){ b.classList.remove("spin"); },500); });
 }
 
 document.getElementById("today").textContent=fmtShort(new Date().toISOString().slice(0,10));
