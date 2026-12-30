@@ -334,11 +334,12 @@ function cover(r,key){
     + "<div class='n'><span>"+r.items.length+" éléments</span><span class='chev'>▾</span></div></div></button>"
     + (isFolded?"":"<div "+anim()+">"+body+"</div>");
 }
-function chipbarHtml(keys){
+function chipbarHtml(day){
+  var keys=Object.keys(day.reviews);
   if(keys.length<2) return "";
   var html="<div class='chipbar' "+anim()+"><button class='chip "+(rubricSel===null?"on":"")+"' onclick='setRubric(null)'>Tout</button>";
   keys.forEach(function(k){
-    var r=latestDay().reviews[k];
+    var r=day.reviews[k];
     html+="<button class='chip "+(rubricSel===k?"on":"")+"' onclick='setRubric(\""+k+"\")'>"+r.emoji+" "+esc(r.name)+"</button>";
   });
   return html+"</div>";
@@ -364,7 +365,7 @@ function statRowHtml(day){
 function renderDay(day){
   var keys=Object.keys(day.reviews).filter(function(k){ return !rubricSel||k===rubricSel; });
   var html="<div "+anim()+" style='display:flex;align-items:center;gap:8px;margin-top:18px'><button class='back' onclick='go(\"history\")'>‹</button><div><h2>Édition</h2><div class='sub'>"+fmtDate(day.date)+"</div></div></div>";
-  html+=chipbarHtml(Object.keys(day.reviews));
+  html+=chipbarHtml(day);
   keys.forEach(function(k){ html+=cover(day.reviews[k],k); });
   if(keys.length===0) html+="<p class='empty'>Cette édition ne contient pas cette rubrique.</p>";
   html+=analysisHtml(day.analysis);
@@ -375,7 +376,7 @@ function renderToday(){
   var keys=Object.keys(day.reviews).filter(function(k){ return !rubricSel||k===rubricSel; });
   var html="<div "+anim()+" style='margin-top:18px'><h2 style='font-size:15px;font-weight:700'>Édition du jour</h2><div class='sub'>"+fmtDate(day.date)+"</div></div>";
   html+=statRowHtml(day);
-  html+=chipbarHtml(Object.keys(day.reviews));
+  html+=chipbarHtml(day);
   keys.forEach(function(k){ html+=cover(day.reviews[k],k); });
   html+=analysisHtml(day.analysis);
   return html;
@@ -432,7 +433,7 @@ function render(){
   }).join("");
 }
 function go(v){ view=v; window.scrollTo(0,0); render(); }
-function openDay(date){ view="day"; dayKey=date; window.scrollTo(0,0); render(); }
+function openDay(date){ view="day"; dayKey=date; rubricSel=null; window.scrollTo(0,0); render(); }
 function toggleRubric(k){ collapsed[k]=!collapsed[k]; render(); }
 function setRubric(k){ rubricSel=k; if(view!=="day"){ view="today"; } window.scrollTo(0,0); render(); }
 
