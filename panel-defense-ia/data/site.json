@@ -284,27 +284,27 @@
         {
           "before": "Multiplier les barrières suffit.",
           "after": "Leur indépendance doit être démontrée contre les causes communes.",
-          "trigger": "Objection du Contradicteur, révisions d’Ada, Noether et Tesla."
+          "trigger": "Objection du Contradicteur, révisions d’Ada Jr, Noether Jr et Tesla Jr."
         },
         {
           "before": "L’énergie peut freiner la prolifération.",
           "after": "L’énergie est un facteur d’échelle, pas une barrière suffisante.",
-          "trigger": "Concession de Curie, H2 maintenue à confiance faible."
+          "trigger": "Concession de Curie Jr, H2 maintenue à confiance faible."
         },
         {
           "before": "Un bon score d’alignement rassure.",
           "after": "Il faut évaluer le système déployé et ses procédures d’arrêt.",
-          "trigger": "Turing et Sherlock imposent des preuves contextuelles."
+          "trigger": "Turing Jr et Sherlock Jr imposent des preuves contextuelles."
         },
         {
           "before": "La surveillance est toujours bénéfique.",
           "after": "Elle doit être proportionnée, journalisée et contestable.",
-          "trigger": "Athéna signale l’abus possible, Hypatie fixe les conditions."
+          "trigger": "Athéna Jr signale l’abus possible, Hypatie Jr fixe les conditions."
         },
         {
           "before": "Le panel pourrait conclure à l’unanimité.",
           "after": "L’accord porte sur la méthode ; l’efficacité future et la gouvernance internationale restent contestées.",
-          "trigger": "Position finale du Contradicteur et désaccord entre Athéna et Hypatie."
+          "trigger": "Position finale du Contradicteur et désaccord entre Athéna Jr et Hypatie Jr."
         }
       ],
       "vote": {
