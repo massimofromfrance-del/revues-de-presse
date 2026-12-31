@@ -16,9 +16,9 @@ Site éditorial autonome du panel simulé Défense IA. Il ne reprend ni la navig
 
 1. Modifier `data/site.json`, qui contient les profils, les sources et les rapports structurés.
 2. Ajouter les versions Markdown complète et grand public à la racine du dossier.
-3. Exécuter `node generate.mjs .` pour régénérer les pages à la racine.
-4. Exécuter `node validate.mjs .` pour contrôler les données, les doubles niveaux de lecture, les fiches techniques, les copies Markdown, les liens et l’ordre du rapport.
-5. Relire les faits, les citations, les votes et le rapport minoritaire avant publication.
+3. Exécuter `node generate.mjs dist` pour régénérer les pages dans le dossier de contrôle. Le générateur refuse d’écraser le dossier source.
+4. Exécuter `node validate.mjs dist` pour contrôler les données, les doubles niveaux de lecture, les fiches techniques, les copies Markdown, les liens et l’ordre du rapport.
+5. Relire les faits, les citations, les votes et le rapport minoritaire, puis copier manuellement le contenu validé de `dist/` vers la racine avant publication.
 
 Le générateur utilise uniquement les modules standard de Node.js. Le site publié ne nécessite ni JavaScript, ni police externe, ni framework.
 

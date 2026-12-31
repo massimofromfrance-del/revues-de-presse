@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'site.json'), 'utf8'));
 const outDir = path.resolve(root, process.argv[2] || 'dist');
+if (outDir === root) throw new Error('Refus d’écraser le dossier source. Utilisez node generate.mjs dist.');
 const { site, team, sources, reports } = data;
 const teamById = Object.fromEntries(team.map((member) => [member.id, member]));
 const sourceById = Object.fromEntries(sources.map((source) => [source.id, source]));
