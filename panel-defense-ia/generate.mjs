@@ -193,7 +193,7 @@ function renderHome() {
     <section class="section">
       <div class="latest-card">
         <div>
-          <p class="eyebrow">Dernier rapport · ${escapeHtml(formatDate(latest.date))}</p>
+          <p class="eyebrow">Dernier rapport · version ${latest.version} · ${escapeHtml(formatDate(latest.date))}</p>
           <h2>${escapeHtml(latest.title)}</h2>
           <p>${escapeHtml(latest.summary)}</p>
           <a class="text-link" href="dernier-rapport.html">Commencer par les échanges du panel →</a>
@@ -256,7 +256,14 @@ function renderRound(round, base) {
           const member = teamById[entry.profile];
           return `<article class="message">
             ${avatar(member, base, true)}
-            <div><header><strong>${escapeHtml(member.name)}</strong><span>${escapeHtml(member.role)}</span></header><p>« ${escapeHtml(entry.text)} »</p></div>
+            <div class="message-body">
+              <header><strong>${escapeHtml(member.name)}</strong><span>${escapeHtml(member.role)}</span></header>
+              <p class="plain-box"><strong>En clair :</strong> ${escapeHtml(entry.plain)}</p>
+              <details class="expert-detail">
+                <summary>Raisonnement d’expert</summary>
+                <p>« ${escapeHtml(entry.text)} »</p>
+              </details>
+            </div>
           </article>`;
         }).join('\n        ')}
       </div>
@@ -265,14 +272,33 @@ function renderRound(round, base) {
 
 function renderReport(report, base = '', permalink = false) {
   const ranked = rankedRecommendations(report);
+  const versionSuffix = report.version >= 2 ? `-v${report.version}` : '';
+  const fullMarkdown = `rapport-${report.date}${versionSuffix}.md`;
+  const shortMarkdown = `grand-public-${report.date}${versionSuffix}.md`;
+  const technicalFields = (recommendation) => [
+    ['Mécanisme', recommendation.mechanism],
+    ['Menace visée', recommendation.threat],
+    ['Hypothèse critique', recommendation.assumption],
+    ['Mode d’échec', recommendation.failure],
+    ['Adaptation adverse', recommendation.adaptation],
+    ['Épreuve falsifiable', recommendation.test],
+    ['Contreparties', recommendation.tradeoff]
+  ];
   const content = `
     <article class="report">
       <header class="report-header">
-        <p class="eyebrow">Rapport du ${escapeHtml(formatDate(report.date))} · panel simulé</p>
+        <p class="eyebrow">Rapport du ${escapeHtml(formatDate(report.date))} · version ${report.version} · panel simulé</p>
         <h1>${escapeHtml(report.title)}</h1>
         <p class="lead">${escapeHtml(report.angle)}</p>
-        <div class="notice"><strong>À lire d’abord :</strong> les échanges, les révisions et le vote précèdent la synthèse. ${escapeHtml(report.nature)}</div>
+        <div class="notice"><strong>Nature simulée :</strong> ${escapeHtml(report.nature)}</div>
+        <p class="reading-guide"><strong>Guide de lecture :</strong> ${escapeHtml(report.readingGuide)}</p>
+        <p class="report-links"><a class="text-link" href="${base}${fullMarkdown}">Dossier complet en Markdown</a>${report.version >= 2 ? ` · <a class="text-link" href="${base}${shortMarkdown}">Version grand public</a>` : ''}</p>
       </header>
+
+      <section class="report-section quick-summary">
+        <div class="section-heading"><p class="eyebrow">Par où commencer</p><h2>L’essentiel en deux minutes</h2></div>
+        <ul class="key-points">${report.quickSummary.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ul>
+      </section>
 
       ${report.rounds.map((round) => renderRound(round, base)).join('\n      ')}
 
@@ -299,7 +325,7 @@ function renderReport(report, base = '', permalink = false) {
       </section>
 
       <section class="report-section synthesis">
-        <div class="section-heading"><p class="eyebrow">Synthèse</p><h2>Ce que le panel retient</h2></div>
+        <div class="section-heading"><p class="eyebrow">Synthèse après le vote</p><h2>Ce que le panel retient</h2></div>
         <ul class="key-points">${report.synthesis.keyPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ul>
         <h3>Faits sourcés</h3>
         ${report.synthesis.facts.map((fact) => `<p>${escapeHtml(fact.text)}${fact.sources ? ` (<span class="source-inline">${sourceLinksHtml(fact.sources)}</span>)` : ''}</p>`).join('\n        ')}
@@ -315,7 +341,7 @@ function renderReport(report, base = '', permalink = false) {
       </section>
 
       <section class="report-section">
-        <div class="section-heading"><p class="eyebrow">Priorités estimées</p><h2>Recommandations après vote</h2><p>Score pondéré sur 5, indicatif et non probabiliste. En cas d’égalité, la couverture des menaces documentées départage.</p></div>
+        <div class="section-heading"><p class="eyebrow">Priorités estimées</p><h2>Recommandations après vote</h2><p>Score pondéré sur 5, indicatif et non probabiliste. En cas d’égalité, la testabilité départage, puis la réduction du rayon d’action.</p></div>
         <div class="table-wrap"><table class="ranking-table">
           <thead><tr><th>Priorité</th><th>Recommandation</th><th>Score</th><th>Vote</th><th>Horizon</th></tr></thead>
           <tbody>${ranked.map((recommendation, index) => `<tr><td><span class="rank">${index + 1}</span></td><td><strong>${recommendation.id} · ${escapeHtml(recommendation.title)}</strong></td><td>${scoreOf(recommendation, report.vote).toFixed(2).replace('.', ',')} / 5</td><td>${escapeHtml(voteText(recommendation))}</td><td>${escapeHtml(recommendation.horizon)}</td></tr>`).join('')}</tbody>
@@ -324,8 +350,13 @@ function renderReport(report, base = '', permalink = false) {
           ${ranked.map((recommendation, index) => `
             <article class="card recommendation-card">
               <div class="recommendation-top"><span class="rank large">${index + 1}</span><div><p class="eyebrow">${recommendation.id} · ${escapeHtml(recommendation.horizon)}</p><h3>${escapeHtml(recommendation.title)}</h3></div><strong class="score">${scoreOf(recommendation, report.vote).toFixed(2).replace('.', ',')}<small> / 5</small></strong></div>
+              <p class="plain-box"><strong>En clair :</strong> ${escapeHtml(recommendation.plain)}</p>
               <p>${escapeHtml(recommendation.description)}</p>
               <p><strong>Pourquoi :</strong> ${escapeHtml(recommendation.rationale)}</p>
+              <details class="technical-detail">
+                <summary>Fiche technique : mécanisme, hypothèses et épreuves</summary>
+                <div class="technical-grid">${technicalFields(recommendation).map(([label, value]) => `<div class="technical-item"><h4>${label}</h4><p>${escapeHtml(value)}</p></div>`).join('')}</div>
+              </details>
               <p class="residual"><strong>Risque résiduel :</strong> ${escapeHtml(recommendation.residual)}</p>
               <p class="vote-summary">${escapeHtml(voteText(recommendation))}</p>
             </article>`).join('\n          ')}
@@ -335,8 +366,18 @@ function renderReport(report, base = '', permalink = false) {
       <section class="report-section">
         <div class="two-col">
           <div><h2>Signaux à surveiller</h2><ul class="check-list">${report.synthesis.signals.map((signal) => `<li>${escapeHtml(signal)}</li>`).join('')}</ul></div>
-          <div><h2>Inconnues et désaccords</h2><ul class="check-list">${report.synthesis.unknowns.map((unknown) => `<li>${escapeHtml(unknown)}</li>`).join('')}</ul><p><strong>Désaccord maintenu :</strong> portée de la coopération internationale et efficacité future contre une super IA.</p></div>
+          <div><h2>Inconnues</h2><ul class="check-list">${report.synthesis.unknowns.map((unknown) => `<li>${escapeHtml(unknown)}</li>`).join('')}</ul></div>
         </div>
+      </section>
+
+      <section class="report-section">
+        <div class="section-heading"><p class="eyebrow">Désaccord conservé</p><h2>Rapport minoritaire</h2></div>
+        <div class="minority-report"><p>${escapeHtml(report.synthesis.minority)}</p><p><strong>Désaccord maintenu :</strong> ${escapeHtml(report.synthesis.disagreement)}</p></div>
+      </section>
+
+      <section class="report-section">
+        <div class="section-heading"><p class="eyebrow">Vocabulaire</p><h2>Glossaire</h2></div>
+        <div class="glossary-grid">${report.synthesis.glossary.map((item) => `<article class="card glossary-item"><h3>${escapeHtml(item.term)}</h3><p>${escapeHtml(item.definition)}</p></article>`).join('')}</div>
       </section>
 
       <section class="report-section">
@@ -345,7 +386,7 @@ function renderReport(report, base = '', permalink = false) {
           <thead><tr><th>Source</th><th>Date</th><th>Crédibilité</th><th>Limite</th></tr></thead>
           <tbody>${sources.map((source) => `<tr><td><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)}</a></td><td>${escapeHtml(source.date)}</td><td>${escapeHtml(source.credibility)}</td><td>${escapeHtml(source.note)}</td></tr>`).join('')}</tbody>
         </table></div>
-        <p class="warning-box">Les communiqués d’entreprises décrivent leur propre incident. Les projections de l’AIE sont des scénarios. Les votes et scores sont simulés et ne constituent pas des mesures empiriques.</p>
+        <p class="warning-box">Les faits sourcés décrivent des déclarations et des travaux datés, pas une preuve que les recommandations fonctionneront. Les votes et scores sont simulés, non probabilistes et sans garantie de sécurité. Validation humaine indépendante indispensable.</p>
       </section>
     </article>`;
   return page({
@@ -370,7 +411,7 @@ function renderHistory() {
       <div class="history-list">
         ${ordered.map((report, index) => `
           <article class="card history-card">
-            <div class="history-date"><strong>${escapeHtml(formatDate(report.date))}</strong><span>Rapport ${String(reports.length - index).padStart(2, '0')}</span></div>
+            <div class="history-date"><strong>${escapeHtml(formatDate(report.date))}</strong><span>Rapport ${String(reports.length - index).padStart(2, '0')} · version ${report.version}</span></div>
             <div><h2>${escapeHtml(report.title)}</h2><p class="member-role">${escapeHtml(report.angle)}</p><p>${escapeHtml(report.summary)}</p><a class="text-link" href="rapports/${report.date}.html">Lire le rapport et sa délibération →</a></div>
             ${index === 0 ? '<span class="tag">Dernier</span>' : ''}
           </article>`).join('\n        ')}
@@ -441,6 +482,11 @@ function renderMarkdown(report) {
 }
 
 const css = `
+/* Lecture à deux vitesses, version 2 */
+.reading-guide{max-width:850px;color:var(--muted)}.report-links{margin:18px 0}.quick-summary .key-points{margin-top:0}.message-body{min-width:0;flex:1}.plain-box{background:#ecfeff;border-left:4px solid var(--accent);padding:12px 14px;border-radius:9px}.expert-detail,.technical-detail{margin-top:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.expert-detail summary,.technical-detail summary{cursor:pointer;font-weight:800;color:var(--accent)}.expert-detail p{margin-bottom:0}.technical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.technical-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.technical-item h4{margin:0 0 6px;color:var(--accent)}.technical-item p{margin:0;font-size:.9rem}.minority-report{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid #c2410c;border-radius:12px;padding:18px 20px}.glossary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.glossary-item{box-shadow:none;padding:18px}.glossary-item h3{font-size:1.05rem;color:var(--accent)}.glossary-item p{margin:0}.criteria-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+@media(max-width:640px){.technical-grid,.glossary-grid{grid-template-columns:1fr}.message{grid-template-columns:40px 1fr;padding:14px}.message .avatar{width:40px;height:40px}}
+@media print{.expert-detail,.technical-detail{border:0;padding:8px 0}.technical-grid,.glossary-grid{grid-template-columns:1fr}}
+
 :root{--bg:#f4f7fb;--surface:#fff;--ink:#102033;--muted:#5b6b7f;--navy:#07111f;--navy2:#0e2138;--accent:#0e7490;--cyan:#67e8f9;--line:#d8e1eb;--warn:#92400e;--warnbg:#fff7ed;--radius:18px;--shadow:0 16px 45px rgba(15,35,55,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:4px}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px;z-index:10}.skip-link:focus{left:8px}.site-header{background:var(--navy);color:#fff;border-bottom:1px solid #24364d;position:sticky;top:0;z-index:5}.nav-wrap{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.brand-mark{display:grid;place-items:center;width:44px;height:44px;border:1px solid #36506b;border-radius:12px;color:var(--cyan);background:#0e2138}.brand-mark svg{display:block;width:31px;height:31px}.brand strong,.brand small{display:block}.brand small{color:#a9b8ca;font-size:.75rem}.site-header nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}.site-header nav a{display:block;color:#c8d5e3;text-decoration:none;padding:8px 11px;border-radius:9px;font-size:.9rem}.site-header nav a:hover,.site-header nav a[aria-current="page"]{background:#17324d;color:var(--cyan)}main{min-height:70vh}.hero{background:radial-gradient(circle at 85% 15%,#164e63 0,transparent 38%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:76px 24px}.hero-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.6fr .8fr;gap:48px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:800;color:var(--accent);margin:0 0 10px}.hero .eyebrow,.report-header .eyebrow,.page-hero .eyebrow{color:var(--cyan)}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(2.25rem,5vw,4.4rem);max-width:850px;margin:0 0 22px}h2{font-size:clamp(1.55rem,3vw,2.15rem);margin:0 0 14px}h3{margin:0 0 10px}.lead{font-size:1.15rem;color:var(--muted);max-width:760px}.hero .lead{color:#c8d5e3}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.button{display:inline-block;text-decoration:none;padding:11px 17px;border-radius:11px;font-weight:750;border:1px solid transparent}.button.primary{background:var(--cyan);color:var(--navy)}.button.secondary{border-color:currentColor;color:inherit}.hero .button.secondary{color:#fff}.status-card{background:rgba(255,255,255,.07);border:1px solid #36506b;border-radius:var(--radius);padding:26px;backdrop-filter:blur(8px)}.status-card>strong{font-size:1.25rem}.status-card dl{margin:20px 0 0}.status-card dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #36506b;padding:10px 0}.status-card dt{color:#a9b8ca}.status-card dd{margin:0;font-weight:800;text-align:right}.section{max-width:1180px;margin:auto;padding:64px 24px}.alt-section{max-width:none;background:#eaf0f6;padding-left:max(24px,calc((100% - 1132px)/2));padding-right:max(24px,calc((100% - 1132px)/2))}.section-heading{max-width:780px;margin-bottom:28px}.section-heading p:not(.eyebrow){color:var(--muted)}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}.horizon{border-top:5px solid var(--accent)}.horizon.future{border-top-color:#7c3aed}.tag{display:inline-block;background:#e6fffa;color:#115e59;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:800}.future .tag{background:#f3e8ff;color:#6b21a8}.check-list{padding-left:1.2rem}.check-list li{margin:.45rem 0}.method-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:step}.method-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.method-list li>span{color:var(--accent);font-weight:900;font-size:1.4rem}.method-list h3{margin-top:8px}.method-list p{color:var(--muted);font-size:.9rem}.latest-card{display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:34px}.latest-card p:not(.eyebrow){color:#c8d5e3}.latest-card .eyebrow{color:var(--cyan)}.latest-card .button{flex-shrink:0}.text-link{font-weight:800}.warning-box,.notice{background:var(--warnbg);color:#713f12;border-left:4px solid #f59e0b;padding:16px 18px;border-radius:10px;margin:22px 0}.page-hero{padding:58px 24px 30px;max-width:1180px;margin:auto}.page-hero.compact h1{font-size:clamp(2.1rem,4vw,3.5rem)}.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.member-card{display:grid;grid-template-columns:96px 1fr;gap:8px 20px}.member-card .avatar{grid-row:1/3}.member-heading{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.member-heading h2{font-size:1.35rem;margin:0}.member-role{color:var(--accent);font-weight:750;margin:0 0 12px}.member-card>p,.member-card>blockquote{grid-column:2}.member-card blockquote{margin:8px 0;color:var(--muted);font-style:italic}.vote-role{font-size:.9rem}.avatar{border-radius:24px;background:#0e2138;border:1px solid var(--line)}.avatar-small{border-radius:14px;flex-shrink:0}.report{max-width:1080px;margin:auto;padding:0 24px 70px}.report-header{padding:58px 0 20px}.report-header h1{font-size:clamp(2.2rem,5vw,3.8rem)}.report-section{padding:34px 0;border-top:1px solid var(--line)}.thread{display:grid;gap:12px}.message{display:grid;grid-template-columns:48px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.message header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}.message header span{color:var(--muted);font-size:.82rem}.message p{margin:6px 0 0}.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:13px 15px;border-bottom:1px solid var(--line)}th{background:#eaf0f6;color:#29445e}tr:last-child td{border-bottom:0}.criteria-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.criterion{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.criterion strong,.criterion span{display:block}.criterion strong{color:var(--accent);font-size:1.4rem}.criterion span{font-size:.85rem;color:var(--muted)}.ballots{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}.ballots summary{cursor:pointer;font-weight:800}.ballots .table-wrap{margin-top:14px}.vote{display:inline-block;border-radius:999px;padding:3px 8px;font-size:.75rem;font-weight:800;white-space:nowrap}.vote-pour{background:#dcfce7;color:#166534}.vote-conditions{background:#fef3c7;color:#92400e}.vote-contre{background:#fee2e2;color:#991b1b}.vote-abstention{background:#e2e8f0;color:#475569}.key-points{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px 24px 24px 44px}.key-points li{margin:.6rem 0}.synthesis h3{margin-top:30px}.source-inline{font-size:.88rem}.analysis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.analysis-grid .card{box-shadow:none;padding:20px}.analysis-grid h4{color:var(--accent);margin:0 0 10px}.rank{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--cyan);font-weight:900}.rank.large{width:44px;height:44px;font-size:1.2rem;flex-shrink:0}.recommendation-list{display:grid;gap:18px;margin-top:22px}.recommendation-card{box-shadow:none}.recommendation-top{display:flex;align-items:center;gap:16px}.recommendation-top>div{flex:1}.recommendation-top h3{margin:0}.score{font-size:1.8rem;color:var(--accent);white-space:nowrap}.score small{font-size:.8rem;color:var(--muted)}.residual{background:var(--warnbg);padding:12px 14px;border-radius:10px}.vote-summary{color:var(--muted);font-size:.88rem;margin-bottom:0}.history-list{display:grid;gap:18px}.history-card{display:grid;grid-template-columns:190px 1fr auto;gap:24px;align-items:start}.history-date strong,.history-date span{display:block}.history-date span{color:var(--muted);font-size:.85rem}.site-footer{background:var(--navy);color:#a9b8ca;padding:34px 24px}.site-footer>div{max-width:1180px;margin:auto}.site-footer strong{color:#fff}.site-footer p{max-width:850px}.footer-note{font-size:.85rem;color:var(--cyan)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.method-list{grid-template-columns:repeat(2,minmax(0,1fr))}.criteria-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.history-card{grid-template-columns:1fr}.nav-wrap{align-items:flex-start;flex-direction:column}.site-header{position:static}}
@@ -464,7 +510,13 @@ write('assets/style.css', css);
 write('data/site.json', JSON.stringify(data, null, 2) + '\n');
 reports.forEach((report) => {
   write(`rapports/${report.date}.html`, renderReport(report, '../', true));
-  write(`rapport-${report.date}.md`, renderMarkdown(report));
+  if (report.version >= 2) {
+    const suffix = `-v${report.version}`;
+    write(`rapport-${report.date}${suffix}.md`, fs.readFileSync(path.join(root, `rapport-${report.date}${suffix}.md`), 'utf8'));
+    write(`grand-public-${report.date}${suffix}.md`, fs.readFileSync(path.join(root, `grand-public-${report.date}${suffix}.md`), 'utf8'));
+  } else {
+    write(`rapport-${report.date}.md`, renderMarkdown(report));
+  }
 });
 write('assets/logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">Emblème du Panel Défense IA</title>
