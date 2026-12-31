@@ -46,7 +46,7 @@ for (const report of reports) {
   summary.push({ date: report.date, ranking: ranked.map((recommendation, index) => ({ priority: index + 1, id: recommendation.id, score: Number(scoreOf(recommendation, report.vote).toFixed(2)) })) });
 }
 
-const required = ['index.html', 'equipe.html', 'dernier-rapport.html', 'historique.html', 'assets/style.css'];
+const required = ['index.html', 'equipe.html', 'dernier-rapport.html', 'historique.html', 'assets/style.css', 'assets/logo.svg'];
 for (const file of required) assert(fs.existsSync(path.join(outDir, file)), `Fichier manquant : ${file}`);
 assert(fs.readdirSync(path.join(outDir, 'assets', 'avatars')).filter((file) => file.endsWith('.svg')).length === team.length, 'Nombre d’avatars incorrect');
 
@@ -63,6 +63,8 @@ let linkCount = 0;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   assert(html.includes('<html lang="fr">'), `Langue absente : ${file}`);
+  assert(!html.includes('>PD</span>'), `Ancienne icône PD dans ${file}`);
+  assert(html.includes('assets/logo.svg'), `Favicon absent : ${file}`);
   assert((html.match(/<h1[ >]/g) || []).length === 1, `Nombre de H1 incorrect : ${file}`);
   assert(!html.includes('—'), `Tiret cadratin dans ${file}`);
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {

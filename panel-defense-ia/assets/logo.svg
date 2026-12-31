@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Emblème du Panel Défense IA</title>
+  <rect width="64" height="64" rx="14" fill="#07111f"/>
+  <g transform="translate(8 8)" color="#67e8f9">
+  <path d="M24 4 40 10v12c0 10-6.8 17.4-16 22C14.8 39.4 8 32 8 22V10l16-6Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M17 18h14M17 18l7 13 7-13M24 31V18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="17" cy="18" r="3" fill="currentColor"/>
+  <circle cx="31" cy="18" r="3" fill="currentColor"/>
+  <circle cx="24" cy="31" r="3" fill="currentColor"/></g>
+</svg>
