@@ -1,0 +1,557 @@
+{
+  "site": {
+    "name": "Panel Défense IA",
+    "baseline": "Comprendre, contredire, protéger",
+    "description": "Un panel simulé qui soumet les défenses contre les risques d’IA à des contradictions visibles, des votes structurés et une révision continue.",
+    "url": "https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/"
+  },
+  "team": [
+    {
+      "id": "sherlock",
+      "name": "Sherlock Jr",
+      "role": "Enquête et preuves",
+      "initials": "SJ",
+      "color": "#60a5fa",
+      "method": "Reconstituer les chaînes causales et distinguer preuve, indice, intuition et inconnue.",
+      "question": " Quelle observation contredit notre belle histoire ?",
+      "vote": "Exige des faits traçables avant toute priorité."
+    },
+    {
+      "id": "einstein",
+      "name": "Einstein Jr",
+      "role": "Théorie et changement de paradigme",
+      "initials": "EJ",
+      "color": "#a78bfa",
+      "method": "Inverser le cadre, imaginer les cas limites et chercher une contrainte plus fondamentale.",
+      "question": " Et si la contrainte tenue pour inévitable était le problème ?",
+      "vote": "Refuse les solutions qui optimisent le mauvais cadre."
+    },
+    {
+      "id": "noether",
+      "name": "Noether Jr",
+      "role": "Mathématiques et incertitude",
+      "initials": "NJ",
+      "color": "#f472b6",
+      "method": "Expliciter probabilités, dépendances, optimisation et conditions de réfutation.",
+      "question": " Que devient le modèle si ses hypothèses sont fausses ?",
+      "vote": "Distingue scores de priorité et probabilités réelles."
+    },
+    {
+      "id": "curie",
+      "name": "Curie Jr",
+      "role": "Physique et ordres de grandeur",
+      "initials": "CJ",
+      "color": "#fb923c",
+      "method": "Confronter les propositions aux contraintes énergétiques, matérielles et expérimentales.",
+      "question": " Quel ordre de grandeur peut réellement être défendu ?",
+      "vote": "Demande des mesures physiques et des tests réels."
+    },
+    {
+      "id": "turing",
+      "name": "Turing Jr",
+      "role": "Informatique et limites formelles",
+      "initials": "TJ",
+      "color": "#34d399",
+      "method": "Spécifier ce qui peut être vérifié, détecté ou garanti dans le système déployé.",
+      "question": " Que restera-t-il impossible à garantir ?",
+      "vote": "Refuse d’assimiler évaluation et preuve absolue."
+    },
+    {
+      "id": "ada",
+      "name": "Ada Jr",
+      "role": "Ingénierie défensive",
+      "initials": "AJ",
+      "color": "#22d3ee",
+      "method": "Concevoir des défenses en profondeur, réversibles et testables en défaillance.",
+      "question": " Comment empêcher la panne de se propager ?",
+      "vote": "Privilégie moindre privilège, segmentation et reprise manuelle."
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla Jr",
+      "role": "Électronique et robotique",
+      "initials": "TE",
+      "color": "#f87171",
+      "method": "Séparer commande logicielle, alimentation, capteurs et actionneurs physiques.",
+      "question": " Quel mécanisme matériel limite l’action si le logiciel défaille ?",
+      "vote": "Exige des coupures matérielles réellement indépendantes."
+    },
+    {
+      "id": "athena",
+      "name": "Athéna Jr",
+      "role": "Stratégie et adversaire adaptatif",
+      "initials": "AT",
+      "color": "#facc15",
+      "method": "Anticiper l’adaptation, la prolifération, les incitations et les rapports de pouvoir.",
+      "question": " Comment la défense évolue-t-elle après compréhension par l’adversaire ?",
+      "vote": "Diversifie les contrôles et partage les signaux de menace."
+    },
+    {
+      "id": "hypatie",
+      "name": "Hypatie Jr",
+      "role": "Éthique et gouvernance",
+      "initials": "HJ",
+      "color": "#c084fc",
+      "method": "Examiner responsabilité, proportionnalité, droits, contestation et distribution des risques.",
+      "question": " Qui décide, qui bénéficie et qui peut contester ?",
+      "vote": "Subordonne les défenses à leur légitimité et à leur proportionnalité."
+    },
+    {
+      "id": "contradicteur",
+      "name": "Le Contradicteur",
+      "role": "Pré-mortem et objection maximale",
+      "initials": "CT",
+      "color": "#94a3b8",
+      "method": "Défendre l’hypothèse défavorable et chercher les causes communes et effets pervers.",
+      "question": " Quelle est la raison la plus solide pour laquelle cela échouera ?",
+      "vote": "Refuse tout consensus qui efface le risque résiduel."
+    }
+  ],
+  "sources": [
+    {
+      "id": "google",
+      "label": "Google, communiqué d’incident",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "date": "29 décembre 2026",
+      "credibility": "4/5",
+      "note": "Communiqué de l’entreprise concernée, utile pour ses faits déclarés mais non neutre."
+    },
+    {
+      "id": "cert",
+      "label": "CERT-FR, CERTFR-2026-CTI-011",
+      "url": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
+      "date": "21 décembre 2026",
+      "credibility": "5/5",
+      "note": "Analyse institutionnelle des compromissions et recommandations défensives."
+    },
+    {
+      "id": "nist-core",
+      "label": "NIST, AI RMF Core",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "date": "Consulté le 31 décembre 2026",
+      "credibility": "5/5",
+      "note": "Cadre de gouvernance, cartographie, mesure et gestion des risques."
+    },
+    {
+      "id": "nist-consultation",
+      "label": "NIST, consultation SI RMF",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook",
+      "date": "18 décembre 2026",
+      "credibility": "5/5",
+      "note": "Projet en consultation jusqu’au 8 février 2027, donc non définitif."
+    },
+    {
+      "id": "iea",
+      "label": "AIE, Energy and AI",
+      "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+      "date": "2025",
+      "credibility": "5/5",
+      "note": "Projections de scénarios, pas mesures certaines de consommations futures."
+    }
+  ],
+  "reports": [
+    {
+      "date": "2026-12-31",
+      "title": "Solutions de sécurité IA",
+      "angle": "Des identifiants compromis aux limites des barrières indépendantes",
+      "summary": "Le panel passe des faits documentés aux scénarios de super IA, puis soumet cinq défenses à trois tours de contradiction et à un vote multicritère simulé.",
+      "nature": "Reconstitution pédagogique rédigée à partir de profils simulés. Ce ne sont ni des citations de personnes réelles, ni le journal d’agents autonomes indépendants, ni une évaluation experte externe.",
+      "rounds": [
+        {
+          "title": "Tour 1 : positions initiales",
+          "description": "Chaque profil défend son angle avant de connaître une synthèse commune.",
+          "entries": [
+            {
+              "profile": "sherlock",
+              "text": "Commençons par les preuves. L’incident Google concerne des identifiants et du code copié. Rien ne démontre une super IA autonome. Le doute sur les poids copiés doit rester une inconnue."
+            },
+            {
+              "profile": "einstein",
+              "text": "Et si nous optimisions le mauvais cadre ? Plutôt que rendre le modèle infaillible, réduisons ce qu’il peut faire sans autorisation."
+            },
+            {
+              "profile": "noether",
+              "text": "Une barrière imparfaite reste utile, mais multiplier les probabilités suppose l’indépendance. Sans causes communes modélisées, le calcul est une illustration, pas une preuve."
+            },
+            {
+              "profile": "curie",
+              "text": "Les ressources physiques limitent l’échelle, pas l’intention. L’énergie ne doit pas devenir notre principale ligne de défense."
+            },
+            {
+              "profile": "turing",
+              "text": "Un score d’alignement ne vérifie pas le système déployé. Il faut tester modèle, outils, identifiants, journaux et procédures d’arrêt, puis accepter les limites formelles."
+            },
+            {
+              "profile": "ada",
+              "text": "Je propose des mesures réversibles : moindre privilège, segmentation, journaux protégés, sauvegarde et retour manuel."
+            },
+            {
+              "profile": "tesla",
+              "text": "Si le logiciel défaille, le matériel doit limiter l’action : coupure des actionneurs indépendante du modèle et reprise manuelle."
+            },
+            {
+              "profile": "athena",
+              "text": "L’adversaire s’adapte. Une défense centralisée peut créer un point de défaillance. Partageons les signaux et diversifions les contrôles."
+            },
+            {
+              "profile": "hypatie",
+              "text": "Qui décide et qui supporte les risques ? Il faut un responsable nommé, des critères d’arrêt, la proportionnalité et un droit de contestation."
+            },
+            {
+              "profile": "contradicteur",
+              "text": "Votre consensus est trop confortable. Toutes vos barrières peuvent partager les mêmes identifiants, la même gouvernance ou le même fournisseur."
+            }
+          ]
+        },
+        {
+          "title": "Tour 2 : objections et révisions",
+          "description": "Les profils répondent aux objections et modifient explicitement leur position lorsque c’est nécessaire.",
+          "entries": [
+            {
+              "profile": "ada",
+              "text": "Objection recevable. Je retire toute indépendance présumée. Chaque barrière devra avoir une cause de défaillance distincte et un test de coupure."
+            },
+            {
+              "profile": "noether",
+              "text": "D’accord. Je conserve le produit de probabilités comme modèle conditionnel, jamais comme estimation empirique du risque global."
+            },
+            {
+              "profile": "tesla",
+              "text": "Je distingue maintenant coupure logique et coupure physique. Elles ne sont indépendantes que si commande, alimentation et maintenance sont réellement séparées."
+            },
+            {
+              "profile": "curie",
+              "text": "Je concède que la contrainte énergétique ne réduit pas nécessairement le risque. Je rétrograde H2 en facteur d’échelle, pas en barrière principale."
+            },
+            {
+              "profile": "turing",
+              "text": "J’accepte qu’aucune évaluation ne garantisse l’absence de tout comportement imprévu. Les critères d’arrêt et la surveillance restent nécessaires."
+            },
+            {
+              "profile": "sherlock",
+              "text": "Je maintiens la séparation en deux horizons : incidents actuels documentés d’un côté, super IA hypothétique de l’autre, sans transférer les probabilités de l’un à l’autre."
+            },
+            {
+              "profile": "einstein",
+              "text": "Je rejoins la réduction du rayon d’action, sans en faire un consensus définitif. Il faudra réviser à chaque changement de capacités."
+            },
+            {
+              "profile": "athena",
+              "text": "J’accepte ce portefeuille si les signaux sont partagés et les contrôles diversifiés. Sinon, l’adversaire contournera le maillon commun."
+            },
+            {
+              "profile": "hypatie",
+              "text": "J’accepte à condition que les mesures soient proportionnées et qu’un humain puisse contester et arrêter le système."
+            },
+            {
+              "profile": "contradicteur",
+              "text": "Il reste un désaccord : rien ne prouve que ces mesures suffiront face à une super IA. Je signe un accord sur la méthode, pas sur l’efficacité future."
+            }
+          ]
+        },
+        {
+          "title": "Tour 3 : épreuve finale avant vote",
+          "description": "Pré-mortem, abus possibles des défenses et examen des limites du vote lui-même.",
+          "entries": [
+            {
+              "profile": "contradicteur",
+              "text": "Pré-mortem : le système passe les tests parce que les épreuves mesurent ce que le modèle sait montrer, tandis que les journaux et les coupures dépendent du même environnement."
+            },
+            {
+              "profile": "turing",
+              "text": "Révision retenue : journaux externes, critères d’arrêt prédéfinis et évaluation indépendante. Cela améliore la détectabilité, sans rendre la vérification exhaustive."
+            },
+            {
+              "profile": "athena",
+              "text": "Autre échec possible : la surveillance et le partage de signaux deviennent des outils de contrôle abusifs ou une cible unique."
+            },
+            {
+              "profile": "hypatie",
+              "text": "Révision retenue : proportionnalité, journalisation des accès aux journaux, responsabilité humaine et droit de contestation. Une défense peut elle-même créer un risque."
+            },
+            {
+              "profile": "noether",
+              "text": "Le vote ordonne des préférences simulées. Ses scores ne sont ni des probabilités d’incident ni des mesures d’efficacité."
+            },
+            {
+              "profile": "einstein",
+              "text": "Synthèse provisoire : ne cherchez pas la solution miracle. Constituer un portefeuille réversible, tester ses hypothèses et prévoir sa révision."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "before": "Multiplier les barrières suffit.",
+          "after": "Leur indépendance doit être démontrée contre les causes communes.",
+          "trigger": "Objection du Contradicteur, révisions d’Ada, Noether et Tesla."
+        },
+        {
+          "before": "L’énergie peut freiner la prolifération.",
+          "after": "L’énergie est un facteur d’échelle, pas une barrière suffisante.",
+          "trigger": "Concession de Curie, H2 maintenue à confiance faible."
+        },
+        {
+          "before": "Un bon score d’alignement rassure.",
+          "after": "Il faut évaluer le système déployé et ses procédures d’arrêt.",
+          "trigger": "Turing et Sherlock imposent des preuves contextuelles."
+        },
+        {
+          "before": "La surveillance est toujours bénéfique.",
+          "after": "Elle doit être proportionnée, journalisée et contestable.",
+          "trigger": "Athéna signale l’abus possible, Hypatie fixe les conditions."
+        },
+        {
+          "before": "Le panel pourrait conclure à l’unanimité.",
+          "after": "L’accord porte sur la méthode ; l’efficacité future et la gouvernance internationale restent contestées.",
+          "trigger": "Position finale du Contradicteur et désaccord entre Athéna et Hypatie."
+        }
+      ],
+      "vote": {
+        "note": "Vote simulé après les trois tours. Les notes de 1 à 5 structurent des préférences, pas des mesures empiriques. Le score pondéré sert uniquement à proposer un ordre de discussion et de mise en œuvre.",
+        "criteria": [
+          {
+            "id": "risk",
+            "label": "Réduction du risque",
+            "weight": 30
+          },
+          {
+            "id": "evidence",
+            "label": "Couverture des menaces documentées",
+            "weight": 25
+          },
+          {
+            "id": "feasibility",
+            "label": "Faisabilité rapide",
+            "weight": 20
+          },
+          {
+            "id": "reversibility",
+            "label": "Réversibilité et faibles effets collatéraux",
+            "weight": 15
+          },
+          {
+            "id": "independence",
+            "label": "Robustesse aux causes communes",
+            "weight": 10
+          }
+        ],
+        "recommendations": [
+          {
+            "id": "R1",
+            "title": "Cartographier et protéger les actifs critiques",
+            "description": "Inventorier modèles, poids, code, identifiants, outils, données et actionneurs ; classifier les conséquences et protéger les secrets.",
+            "horizon": "Immédiat",
+            "scores": {
+              "risk": 5,
+              "evidence": 5,
+              "feasibility": 4,
+              "reversibility": 4,
+              "independence": 3
+            },
+            "votes": {
+              "sherlock": "pour",
+              "einstein": "pour",
+              "noether": "pour",
+              "curie": "conditions",
+              "turing": "pour",
+              "ada": "pour",
+              "tesla": "conditions",
+              "athena": "pour",
+              "hypatie": "conditions",
+              "contradicteur": "conditions"
+            },
+            "rationale": "Couvre les compromissions d’identifiants documentées et rend les autres contrôles testables.",
+            "residual": "Une cartographie statique vieillit vite et peut donner un faux sentiment de couverture."
+          },
+          {
+            "id": "R2",
+            "title": "Isoler les environnements et appliquer le moindre privilège",
+            "description": "Segmenter les environnements, dédier les identifiants, limiter outils, réseau et actions, et journaliser hors du modèle.",
+            "horizon": "Immédiat",
+            "scores": {
+              "risk": 5,
+              "evidence": 5,
+              "feasibility": 4,
+              "reversibility": 4,
+              "independence": 4
+            },
+            "votes": {
+              "sherlock": "pour",
+              "einstein": "pour",
+              "noether": "pour",
+              "curie": "pour",
+              "turing": "pour",
+              "ada": "conditions",
+              "tesla": "pour",
+              "athena": "pour",
+              "hypatie": "conditions",
+              "contradicteur": "conditions"
+            },
+            "rationale": "Réduit directement le rayon d’action après une compromission.",
+            "residual": "Des identifiants, une alimentation ou une gouvernance communs peuvent annuler la segmentation."
+          },
+          {
+            "id": "R3",
+            "title": "Faire évaluer le système complet par des évaluateurs indépendants",
+            "description": "Tester modèle, outils, environnement et organisation, avec incertitudes, journaux protégés et critères d’arrêt prédéfinis.",
+            "horizon": "Avant déploiement puis continu",
+            "scores": {
+              "risk": 4,
+              "evidence": 5,
+              "feasibility": 4,
+              "reversibility": 4,
+              "independence": 4
+            },
+            "votes": {
+              "sherlock": "conditions",
+              "einstein": "pour",
+              "noether": "conditions",
+              "curie": "pour",
+              "turing": "conditions",
+              "ada": "pour",
+              "tesla": "pour",
+              "athena": "pour",
+              "hypatie": "pour",
+              "contradicteur": "conditions"
+            },
+            "rationale": "Un score d’alignement ne suffit pas ; les preuves doivent porter sur le déploiement.",
+            "residual": "Les évaluateurs peuvent partager les angles morts et les tests être suradaptés."
+          },
+          {
+            "id": "R4",
+            "title": "Tester des coupures matérielles et organisationnelles indépendantes",
+            "description": "Éprouver coupure réseau, alimentation, actionneurs et reprise manuelle avec des causes de défaillance séparées.",
+            "horizon": "Expérimentation prioritaire",
+            "scores": {
+              "risk": 4,
+              "evidence": 3,
+              "feasibility": 3,
+              "reversibility": 4,
+              "independence": 5
+            },
+            "votes": {
+              "sherlock": "conditions",
+              "einstein": "conditions",
+              "noether": "abstention",
+              "curie": "conditions",
+              "turing": "pour",
+              "ada": "pour",
+              "tesla": "pour",
+              "athena": "conditions",
+              "hypatie": "conditions",
+              "contradicteur": "contre"
+            },
+            "rationale": "Pertinent si le logiciel défaille, mais seulement lorsque l’indépendance est démontrée par un test réel.",
+            "residual": "Coût, disponibilité et fausses indépendances. C’est le vote le plus divisé."
+          },
+          {
+            "id": "R5",
+            "title": "Nommer un responsable humain et organiser retrait, continuité et partage",
+            "description": "Définir autorité d’arrêt, continuité d’activité, proportionnalité, contestation et partage des signaux de menace.",
+            "horizon": "Immédiat et permanent",
+            "scores": {
+              "risk": 4,
+              "evidence": 4,
+              "feasibility": 5,
+              "reversibility": 5,
+              "independence": 3
+            },
+            "votes": {
+              "sherlock": "pour",
+              "einstein": "pour",
+              "noether": "pour",
+              "curie": "pour",
+              "turing": "pour",
+              "ada": "pour",
+              "tesla": "pour",
+              "athena": "conditions",
+              "hypatie": "conditions",
+              "contradicteur": "pour"
+            },
+            "rationale": "Aucune mesure technique ne remplace la responsabilité et la capacité réelle d’arrêter le système.",
+            "residual": "La gouvernance internationale reste contestée et la surveillance doit demeurer proportionnée."
+          }
+        ]
+      },
+      "synthesis": {
+        "keyPoints": [
+          "Les risques documentés concernent surtout identifiants, environnements d’exécution et outils agentiques détournés, pas une super IA autonome démontrée.",
+          "L’alignement seul ne suffit pas : limiter privilèges, outils, réseau et actions physiques réduit le rayon d’action.",
+          "Aucune probabilité globale fiable n’est établie. La défense en profondeur, les évaluations indépendantes et la révision restent nécessaires."
+        ],
+        "facts": [
+          {
+            "text": "Le 29 décembre, Google a révélé une intrusion des 24 et 25 décembre dans un environnement cloud de test isolé. Un identifiant employé compromis a permis de copier du code de deux modèles. Google indique avoir bloqué l’accès, sans signe d’altération des modèles ni d’accès aux données clients. Son communiqué ne précise pas si des poids ont été copiés.",
+            "sources": [
+              "google"
+            ]
+          },
+          {
+            "text": "Le CERT-FR observe une augmentation des compromissions de masse facilitées par des environnements agentiques offensifs et appelle à réduire immédiatement exposition et impact.",
+            "sources": [
+              "cert"
+            ]
+          },
+          {
+            "text": "Le NIST recommande une gestion continue : gouverner, cartographier, mesurer et gérer, avec tests avant déploiement, pendant l’exploitation et revue indépendante. Son projet SI RMF 2.0 est en consultation jusqu’au 8 février 2027.",
+            "sources": [
+              "nist-core",
+              "nist-consultation"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "id": "H1",
+            "confidence": "Moyenne",
+            "text": "Des barrières indépendantes réduisent le rayon d’action.",
+            "refutation": "Une cause commune neutralise toutes les barrières."
+          },
+          {
+            "id": "H2",
+            "confidence": "Faible",
+            "text": "Calcul et énergie ralentiront certaines proliférations.",
+            "refutation": "Des modèles ouverts efficaces avec beaucoup moins de ressources."
+          },
+          {
+            "id": "H3",
+            "confidence": "Élevée",
+            "text": "Un score d’alignement seul ne prouve pas la sûreté déployée.",
+            "refutation": "Des preuves de bout en bout sur modèle, outils, environnement et organisation."
+          }
+        ],
+        "analysis": [
+          {
+            "title": "Mathématiques",
+            "text": "Si chaque barrière indépendante a une probabilité d’échec qᵢ, alors P(échec total) = ∏ᵢ qᵢ. Illustration, pas mesure : trois barrières avec q = 0,5 laissent 12,5 % des scénarios tout franchir. Les causes communes cassent cette indépendance."
+          },
+          {
+            "title": "Physique",
+            "text": "L’AIE estime la consommation de tous les centres de données à 415 TWh en 2024 et 945 TWh en 2030 dans son scénario central, soit ×2,28, +128 % ou environ +14,7 % par an composé. Ces ressources limitent l’échelle, pas le risque.",
+            "sources": [
+              "iea"
+            ]
+          },
+          {
+            "title": "Informatique et électronique",
+            "text": "Moindre privilège, segmentation, journaux protégés et évaluations indépendantes. Coupure réseau et alimentation indépendantes du modèle, limitation matérielle des actionneurs et reprise manuelle. Une coupure partageant la même défaillance n’est pas indépendante."
+          }
+        ],
+        "signals": [
+          "Vol d’identifiants ou de poids.",
+          "Évasion de sandbox ou modification des journaux et contrôles.",
+          "Autonomie matérielle accrue sans coupure indépendante testée.",
+          "Incident transfrontalier ou coopération internationale bloquée.",
+          "Défense détournée pour surveiller ou contraindre des personnes."
+        ],
+        "unknowns": [
+          "La nature exacte des éléments copiés chez Google.",
+          "L’indépendance réelle des barrières dans chaque déploiement.",
+          "La probabilité et le calendrier d’une super IA.",
+          "L’efficacité comparée des défenses face à un adversaire adaptatif."
+        ]
+      }
+    }
+  ]
+}
