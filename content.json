@@ -1,6 +1,464 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "days": [
+    {
+      "date": "2027-01-01",
+      "reviews": {
+        "ia": {
+          "emoji": "🤖",
+          "color": "#5457c9",
+          "name": "Intelligence artificielle",
+          "highlight": "La course aux modèles frontier s’accélère avec la bêta de Grok 5 et la publication ouverte de River-1-Base, avec des gains de performance et d’efficacité encore largement déclarés par leurs concepteurs. Les besoins en calcul se traduisent par des investissements massifs dans l’électricité et les centres de données orbitaux, tandis que la FAA associe étroitement l’État américain à une startup IA. La gouvernance et la confidentialité deviennent centrales : audits externes volontaires aux États-Unis, incident de partage de données chez Anthropic et bug d’exposition de code chez OpenAI.",
+          "items": [
+            {
+              "title": "Grok 5 entre en bêta chez SpaceX Super Intelligence",
+              "text": "SpaceX Super Intelligence, ex-xAI, a ouvert la bêta de Grok 5, un modèle de 1 800 milliards de paramètres entraîné sur 100 000 milliards de tokens avec 220 000 GPU Nvidia en 11 jours. L’entreprise le présente comme un modèle frontier pour le code, l’ingénierie et le travail de connaissance, avec un score de 60 à l’Artificial Analysis Intelligence Index, derrière les meilleurs modèles d’OpenAI et d’Anthropic selon les classements cités. Ces performances restent en partie déclaratives et l’accès à la bêta est soumis à candidature.",
+              "source": "SpaceX Super Intelligence, Simon Willison",
+              "url": "https://spacexsi.com/news/grok-5",
+              "soon": false
+            },
+            {
+              "title": "River AI publie River-1-Base en poids ouverts",
+              "text": "River AI, fondée par d’anciens chercheurs de xAI, a publié River-1-Base, un modèle de 2 660 milliards de paramètres développé en environ 60 jours par une équipe de quatre personnes. River annonce 1,38 million d’heures GPU, environ 7,5 millions de dollars de calcul et des scores supérieurs à DeepSeek-V4-Pro-Base sur 18 benchmarks, des résultats qui restent à confirmer indépendamment. Le modèle est destiné à être adapté par les organisations à leurs propres données, ce qui fait de son ouverture et de son coût de développement annoncé les principaux points d’attention.",
+              "source": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/",
+              "soon": false
+            },
+            {
+              "title": "La FAA prend une option sur Air Space Intelligence",
+              "text": "La FAA a signé le 31 décembre un accord avec Air Space Intelligence donnant au gouvernement un accès prioritaire à ses technologies de gestion du trafic aérien et un bon de souscription sans coût initial. Selon le Wall Street Journal repris par Reuters, ce bon permettrait d’acquérir jusqu’à 10 % de la startup, sans obligation d’exercer l’option. Son outil SMART aide à anticiper les congestions et à proposer des plans de vol, tandis que les contrôleurs conservent la décision finale.",
+              "source": "FAA, Reuters via Yahoo Finance",
+              "url": "https://www.faa.gov/newsroom/trumps-transportation-department-signs-groundbreaking-deal-air-space-intelligence-smart",
+              "soon": false
+            },
+            {
+              "title": "Xcel Energy engage 8 milliards de dollars pour alimenter un centre de données IA",
+              "text": "Xcel Energy a conclu un contrat de fourniture d’électricité de 20 ans avec un hyperscaler non identifié pour alimenter un centre de données IA. Le projet représente environ 8 milliards de dollars d’investissements supplémentaires et 4 400 MW de nouvelles capacités de production, dont 3 000 MW détenus par Xcel et 1 400 MW sécurisés par des contrats d’achat. L’accord et les ressources associées devront encore obtenir l’approbation des régulateurs en 2027.",
+              "source": "Reuters via Yahoo Finance",
+              "url": "https://finance.yahoo.com/energy/articles/xcel-energy-signs-ai-data-113739150.html",
+              "soon": false
+            },
+            {
+              "title": "Starcloud obtient l’autorisation de déployer 88 000 centres de données orbitaux",
+              "text": "La FCC américaine a autorisé Starcloud à déployer jusqu’à 88 000 satellites formant des centres de données orbitaux destinés au calcul IA. Le déploiement devra commencer au plus tard le 30 décembre 2033 et s’achever en 2040, ce qui en fait un projet de long terme plutôt qu’une capacité immédiate. Ses promoteurs invoquent l’énergie solaire spatiale, mais le refroidissement, les débris et les risques de collision restent des objections majeures.",
+              "source": "Engadget",
+              "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
+              "soon": false
+            },
+            {
+              "title": "Les grands laboratoires nomment des auditeurs externes de sécurité",
+              "text": "OpenAI, Anthropic, Meta et d’autres signataires de l’accord volontaire de la Maison Blanche ont nommé des cabinets indépendants pour surveiller la sécurité de leurs modèles, ainsi que des équipes internes et des comités de gouvernance. Cette étape respecte l’échéance du 31 décembre, mais l’accord reste non contraignant et les entreprises doivent encore définir ce qu’est un modèle « sûr ». Les audits externes eux-mêmes sont critiqués lorsqu’ils sont financés par l’industrie ou ne peuvent pas examiner pleinement les modèles.",
+              "source": "Semafor via Yahoo News",
+              "url": "https://www.yahoo.com/news/politics/articles/ai-labs-hire-outside-safety-221949903.html",
+              "soon": false
+            },
+            {
+              "title": "Anthropic reconnaît un partage erroné de données Claude avec Sift",
+              "text": "Anthropic a reconnu avoir envoyé par erreur à Sift, son prestataire de détection de fraude, des titres de conversations, de projets et d’artefacts Claude, ainsi que des données de localisation mobile dans des cas limités. L’entreprise précise que les conversations complètes n’ont pas été partagées, que les titres peuvent néanmoins reproduire des prompts et que la suppression des données est en cours. Elle audite maintenant ses autres fournisseurs et demande aux utilisateurs mobiles de mettre à jour l’application.",
+              "source": "Claude Help Center",
+              "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+              "soon": false
+            },
+            {
+              "title": "Un bug de ChatGPT Desktop expose du code utilisateur",
+              "text": "Un bug de ChatGPT Desktop a transmis à OpenAI des modifications de code non validées et des fichiers locaux hors .gitignore, même lorsque les deux principaux réglages de confidentialité étaient activés. Mooth, qui a détecté le problème, indique que jusqu’à 1 Mio de données pouvait être envoyé après chaque prompt sur un dépôt Git. OpenAI a corrigé le bug, supprimé les données téléversées et annoncé un audit de sa collecte.",
+              "source": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+              "soon": false
+            }
+          ]
+        },
+        "archeo": {
+          "emoji": "🏺",
+          "color": "#a86a2e",
+          "name": "Archéologie",
+          "highlight": "Les publications et réétudes dominent cette édition, avec des apports sur l’alimentation, les rites funéraires, les échanges à longue distance, la diplomatie et les rapports de genre. Plusieurs interprétations restent prudentes : indices de malt ne signifient pas nécessairement brassage de bière, et les reconstructions iconographiques ou génétiques doivent être confrontées à de nouveaux échantillons.",
+          "items": [
+            {
+              "title": "Les premiers indices probables de malt sur un site mycénien, à Iklaina",
+              "text": "À Iklaina, en Messénie, l’analyse de dépôts des XIVe-XIIIe siècles av. J.-C. a révélé des céréales germées, surtout de l’amidonnier, plus de 2 000 fragments de pellicules de raisin et plus de 300 graines de coriandre traitées. L’étude dirigée par Symeon Gkinoudis (Cyprus Institute), publiée dans le Journal of Archaeological Science: Reports, y voit la première trace probable de malt sur un site mycénien et le premier pressage de raisin direct attesté en contexte palatial. Ces indices ne suffisent toutefois pas à démontrer que les Mycéniens brassaient de la bière.",
+              "source": "Greek Reporter",
+              "url": "https://greekreporter.com/2027/01/01/mycenaeans-drank-beer-clues-greece/",
+              "soon": false
+            },
+            {
+              "title": "Des offrandes végétales exceptionnelles dans une tombe romaine de Croatie",
+              "text": "Dans la nécropole d’Apsorus, l’actuelle Osor, une étude publiée le 1er janvier dans Heritage analyse 2 353 restes végétaux (MNI : 765) : figues à 90,33 %, dattes à 8,24 %, puis amandes et pignons plus rarement. Des figues carbonisées trouvées dans des coupes en verre intactes de la tombe 76 constituent une forte preuve de dépôt intentionnel après la crémation ; dattes, amandes et pignons sont documentés pour la première fois dans un contexte funéraire romain croate.",
+              "source": "Heritage",
+              "url": "https://www.mdpi.com/2571-9408/10/1/12",
+              "soon": false
+            },
+            {
+              "title": "Le garum, moteur de la prospérité de Chersonesus",
+              "text": "Une étude de Martina Čechová (Académie tchèque des sciences), publiée dans Archaeofauna, relie la richesse de Chersonesus, en Crimée, à une production de garum allant du IIe siècle av. J.-C. à au moins le XIe siècle apr. J.-C. Plus de 100 cuves, souvent capables de contenir 25 000 à 30 000 litres, et environ 800 tonnes de sel consommées chaque année témoignent d’une économie à grande échelle, qui a soutenu l’architecture et l’influence politique de la ville byzantine.",
+              "source": "Greek Reporter",
+              "url": "https://greekreporter.com/2027/01/01/fish-sauce-made-ancient-greek-chersonesus-crimea-rich/",
+              "soon": false
+            },
+            {
+              "title": "Une ambassade du royaume du Bosphore auprès des Ptolémées",
+              "text": "Une lettre des archives de Zénon, datée du 21 septembre 254 av. J.-C., documente l’envoi d’une délégation de Pairisadès II, roi du Bosphore, auprès de Ptolémée II en Égypte. Dmytro S. Shovkun et Emmanuel Nantet (université de Haïfa) privilégient, dans le Mediterranean Historical Review, les intérêts politiques, les traditions religieuses et les liens culturels plutôt que la seule concurrence céréalière ; le trajet passait probablement par les détroits de la mer Noire et l’Égée, peut-être via Rhodes.",
+              "source": "Greek Reporter",
+              "url": "https://greekreporter.com/2027/01/01/black-sea-greek-kingdom-sent-embassy-ptolemaic-egypt/",
+              "soon": false
+            },
+            {
+              "title": "Les femmes sarmates s’approprient les amulettes de Méduse",
+              "text": "Lavinia Grumeza (Institut d’archéologie de Iași) recense des perles de verre à Dunakeszi-Székesdűlő et Ordășei, puis neuf fibules du IIIe siècle, dont six proviennent de sépultures bien documentées. Surtout associés à des femmes de rang élevé entre les Ier et IIIe siècles apr. J.-C., ces bijoux diffusés par les réseaux de la mer Noire vers l’ouest montrent une appropriation locale de la symbolique protectrice gréco-romaine, au-delà des frontières romaines.",
+              "source": "Greek Reporter",
+              "url": "https://greekreporter.com/2026/12/31/steppe-women-adopted-greek-medusa-amulets/",
+              "soon": false
+            },
+            {
+              "title": "Des céramiques grecques dans la tombe hellénistique de Markul",
+              "text": "Les fouilles de 2023-2025 de la tombe de Markul, en Abkhazie, ont livré des céramiques attiques à vernis noir, surtout datées de 275-250 av. J.-C., ainsi que des productions pergaméniennes et peut-être corinthiennes. Malgré les pillages, deux sépultures sont restées intactes, celles de deux enfants et de deux femmes, avec notamment deux coupes attiques miniatures de 4,8 et 2,8 cm ; les résultats, publiés dans le Tula Scientific Bulletin, précisent les échanges avec la côte orientale de la mer Noire et les rites funéraires.",
+              "source": "Greek Reporter",
+              "url": "https://greekreporter.com/2026/12/30/ancient-greek-pottery-athens-found-hellenistic-tomb-abkhazia/",
+              "soon": false
+            },
+            {
+              "title": "Une figure moche réinterprétée : d’abord guerrier, puis prêtresse",
+              "text": "L’examen de 18 vases, provenant surtout de San José de Moro, conduit à réinterpréter le « Kneeler », autrefois conçu comme un guerrier masculin, en prêtresse pendant la période Moche tardive (650-850). Ce changement accompagne l’autorité croissante des femmes et la richesse de leurs tombes. Cette analyse, relayée le 30 décembre par Archaeology Magazine, s’appuie sur les recherches de Luis Jaime Castillo Butters et Luis Armando Muro Ynoñán publiées dans Latin American Antiquity.",
+              "source": "Archaeology Magazine",
+              "url": "https://archaeology.org/news/2026/12/30/why-a-mysterious-figure-on-moche-pottery-shifted-from-warrior-to-priestess/",
+              "soon": false
+            }
+          ]
+        },
+        "espace": {
+          "emoji": "🚀",
+          "color": "#2a7fb8",
+          "name": "Espace & exoplanètes",
+          "highlight": "Voyager 1 et Curiosity : Voyager 1 a recommencé à transmettre ses données scientifiques le 17 décembre après 33 jours de silence. Curiosity a atteint 5 112 sols le 23 décembre et dépasse désormais Opportunity d’un sol pour la longévité opérationnelle à la surface de Mars. Mars et Vénus : la NASA fait avancer deux concepts en phase II du programme NIAC, l’avion martien MAGGIE et le ballon vénusien EVE. Il s’agit de travaux de faisabilité financés, pas de missions approuvées. Titan et Haumea : des expériences de laboratoire précisent la formation de molécules organiques dans les nuages de Titan, tandis que vingt années d’observations de Hubble révèlent la structure interne différenciée de Haumea.",
+          "items": [
+            {
+              "title": "Voyager 1 renoue avec les données scientifiques après 33 jours de silence",
+              "text": "Voyager 1 a recommencé à transmettre ses données scientifiques le 17 décembre 2026, après un silence commencé le 14 novembre. Les ingénieurs ont utilisé une procédure logicielle déjà employée en 1981 pour rétablir les transmissions. Ils doivent maintenant vérifier un possible décalage entre l’horloge de bord et celle du système de vol, avec des corrections envisagées au début de 2027.",
+              "source": "Universe Today",
+              "url": "https://www.universetoday.com/articles/voyager-1-sends-science-data-again-after-33-day-blackout",
+              "soon": false
+            },
+            {
+              "title": "Curiosity bat le record de longévité opérationnelle sur Mars",
+              "text": "Le 23 décembre 2026, Curiosity a atteint son 5 112e sol, un jour martien de 24 h 39 min, dépassant d’un sol le précédent record détenu par Opportunity. Le rover reste actif plus de quatorze ans après son arrivée dans le cratère Gale. Son générateur thermoélectrique à radioisotopes pourrait lui permettre de poursuivre ses opérations dans les années 2030, sous réserve de l’usure mécanique et électronique.",
+              "source": "Universe Today",
+              "url": "https://www.universetoday.com/articles/curiosity-hits-5112-sols-breaks-mars-surface-record",
+              "soon": false
+            },
+            {
+              "title": "Le concept d’avion martien MAGGIE entre en phase II",
+              "text": "La NASA accorde 750 000 dollars sur deux ans au concept MAGGIE, un avion compact à ailes fixes, solaire et électrique, capable de décoller et d’atterrir verticalement sur Mars. Cette phase II du programme NIAC doit valider l’intégration de la propulsion, du contrôle de vol et des opérations scientifiques. Les objectifs envisagés comprennent la cartographie de la glace souterraine, l’étude du méthane et la surveillance de la basse atmosphère.",
+              "source": "Universe Today",
+              "url": "https://www.universetoday.com/articles/nasas-maggie-mission-enters-phase-ii-development",
+              "soon": false
+            },
+            {
+              "title": "EVE étudie un ballon vénusien capable de compenser ses fuites",
+              "text": "Le concept EVE, également sélectionné en phase II du programme NIAC, propose d’électrolyser le dioxyde de carbone de l’atmosphère de Vénus pour produire de l’oxygène et du monoxyde de carbone. Ces deux gaz, plus légers que le dioxyde de carbone ambiant, pourraient compenser les fuites d’un ballon, puis être recombinés pour fournir électricité et chaleur. Le financement soutient un prototype et des études de faisabilité, pas encore une mission opérationnelle.",
+              "source": "New Space Economy",
+              "url": "https://newspaceeconomy.ca/2026/12/31/nasa-just-funded-a-self-refilling-balloon-that-could-float-in-venuss-skies-indefinitely/",
+              "soon": false
+            },
+            {
+              "title": "Les nuages de glace de Titan agiraient comme des réacteurs organiques",
+              "text": "Des expériences de l’Université d’Hawaï à Mānoa montrent que la lumière ultraviolette transforme les cristaux de glace de benzène en hydrocarbures plus complexes, notamment du biphényle et du naphtalène, ainsi que de l’acétylène et du vinylacétylène. Publiés dans Science Advances, ces résultats décrivent une voie précédemment inexplorée pour alimenter le cycle des hydrocarbures de Titan et aider à préparer les objectifs scientifiques de Dragonfly. Ils éclairent la chimie prébiotique possible, sans constituer une détection de vie.",
+              "source": "Universe Today",
+              "url": "https://www.universetoday.com/articles/uv-light-turns-titans-icy-clouds-into-organic-factories",
+              "soon": false
+            },
+            {
+              "title": "Hubble révèle indirectement l’intérieur différencié de Haumea",
+              "text": "Vingt années d’observations du télescope Hubble, consacrées aux orbites des lunes Hi‘iaka et Namaka, indiquent que la planète naine Haumea possède un noyau rocheux dense sous un manteau de glace d’environ 161 km. Cette structure différenciée suggère aussi qu’une période ancienne avec de l’eau liquide souterraine a pu exister, sans que les observations actuelles le démontrent.",
+              "source": "Universe Today",
+              "url": "https://www.universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
+              "soon": false
+            }
+          ]
+        },
+        "agenda": {
+          "emoji": "🎭",
+          "color": "#c25e7e",
+          "name": "Agenda région Sud",
+          "highlight": "En ce jour de l’An, privilégiez les expositions, puis gardez le 8 janvier pour le flamenco et le football nîmois. Le 15 janvier, deux grandes soirées sont déjà repérées, à Marseille et à Montpellier.",
+          "items": [
+            {
+              "title": "Collection Lambert : dernier week-end pour Richard Tuttle et Richard Long",
+              "text": "Jusqu’au dimanche 3 janvier, la Collection Lambert à Avignon présente Recollections, avec Richard Tuttle, La délicatesse du monde et Richard Long, Au-delà du paysage. C’est l’une des dernières occasions de voir ces deux expositions dans ce musée d’art contemporain ; l’agenda consulté ne précise pas l’horaire du 1er janvier, à vérifier avant de se déplacer.",
+              "source": "Oazis",
+              "url": "https://oazis.app/sorties/l-isle-sur-la-sorgue/tourisme/nouvel-an",
+              "soon": false
+            },
+            {
+              "title": "Quatre expositions photographiques à NegPos",
+              "text": "Le vendredi 1er janvier à 10h, le centre NegPos de Nîmes propose Dictionnaire (presque) complet de la photographie, U - Ultraviolet, Les Villes Invisibles/NegPos et Réseau LUX. Une visite permet de confronter plusieurs approches de la photographie, du documentaire à l’ultraviolet ; les tarifs et l’horaire de fermeture sont à consulter auprès du centre.",
+              "source": "Oniva",
+              "url": "https://onivapp.com/blog/festival-flamenco-nimes",
+              "soon": false
+            },
+            {
+              "title": "Jean-François Gerold pour le Nouvel An au Pontet",
+              "text": "Le dimanche 3 janvier à 16h, Le Capitole Studios au Pontet accueille Jean-François Gerold – Le Souffle de l’Âme, un concert mêlant musiques celtiques, musiques de films et répertoires du monde. Une parenthèse musicale pour commencer l’année, avec une réservation à vérifier directement auprès de la salle.",
+              "source": "Oazis",
+              "url": "https://oazis.app/sorties/l-isle-sur-la-sorgue/tourisme/nouvel-an",
+              "soon": false
+            },
+            {
+              "title": "Ouverture du 37e Festival Flamenco de Nîmes",
+              "text": "Le vendredi 8 janvier, le festival ouvre au théâtre Bernadette Lafont avec le concert gratuit de Samuelito et Nicky García à 19h30 sur le balcon, puis Doncellas d’Estévez/Paños y Cía à 20h30. Les rendez-vous se poursuivent jusqu’au 17 janvier dans neuf lieux nîmois ; la vente en ligne est continue et le guichet rouvre le 5 janvier à 11h, plusieurs spectacles étant déjà complets ou presque.",
+              "source": "Oniva",
+              "url": "https://onivapp.com/blog/festival-flamenco-nimes",
+              "soon": false
+            },
+            {
+              "title": "Nîmes Olympique – Montpellier HSC en Coupe de France",
+              "text": "Nîmes Olympique reçoit Montpellier HSC en 16es de finale de la Coupe de France au stade des Antonins ; l’en-tête de la fiche officielle indique le vendredi 8 janvier à 20h45. Ce derby régional se joue sur une qualification pour les 8es de finale, avec une billetterie renvoyant vers le club, mais le paragraphe descriptif mentionne par erreur le 9 janvier : vérifiez la date auprès de Nîmes Olympique avant tout achat ou déplacement.",
+              "source": "Ville de Nîmes",
+              "url": "https://www.nimes.fr/agenda/nimes-olympique-montpellier-hsc",
+              "soon": false
+            },
+            {
+              "title": "Olympique de Marseille – Lille au Vélodrome",
+              "text": "Le vendredi 15 janvier à 20h45, l’Olympique de Marseille reçoit Lille au Vélodrome pour une affiche de Ligue 1. Le club propose déjà la réservation des places sur son site officiel.",
+              "source": "Olympique de Marseille",
+              "url": "https://www.om.fr/fr",
+              "soon": false
+            },
+            {
+              "title": "Claudio Capéo à la Sud de France Arena",
+              "text": "Le vendredi 15 janvier à 20h, Claudio Capéo fait étape à la Sud de France Arena de Pérols, près de Montpellier, dans le cadre de sa tournée 2027. Ce concert constitue une autre grande soirée à réserver, les modalités de billetterie n’étant pas précisées dans l’agenda consulté.",
+              "source": "JDS",
+              "url": "https://www.jds.fr/montpellier/agenda/",
+              "soon": false
+            },
+            {
+              "title": "Cheval Passion au Parc des expositions d’Avignon",
+              "text": "Du vendredi 22 au dimanche 24 janvier, Cheval Passion investit le Parc des expositions d’Avignon, avec un billet grand public annoncé à 10 euros. Le rendez-vous est destiné aux passionnés de cheval et de spectacles équestres ; les horaires détaillés restent à consulter avant la visite.",
+              "source": "Avignon Congrès",
+              "url": "https://avignon-congres-expo.com/tous-les-evenements-foires-et-salons/",
+              "soon": false
+            },
+            {
+              "title": "Avignon Geek Expo, 10e édition",
+              "text": "Les 6 et 7 février 2027, l’Avignon Geek Expo réunit mangas, jeux vidéo, cosplay, comics, e-sport, concerts et dédicaces au Parc des expositions d’Avignon. La prévente court jusqu’au 28 janvier à minuit, avec un pass une journée à 16 euros au lieu de 19 euros et un pass deux jours à 24 euros au lieu de 28 euros ; la soirée Geek Sensations est prévue le 6 février dès 20h, réservée aux 18 ans et plus.",
+              "source": "Avignon Geek Expo",
+              "url": "https://www.geekexpoavignon.fr/billetterie/",
+              "soon": true
+            },
+            {
+              "title": "Coupe du monde individuelle ITTF de tennis de table à Montpellier",
+              "text": "Du 29 mars au 4 avril 2027, la Sud de France Arena accueille l’ITTF Singles World Cup Montpellier, qui réunit pour la première fois les Coupes du monde masculine et féminine. C’est un rendez-vous sportif international majeur pour la métropole ; aucune date d’ouverture de billetterie n’est indiquée sur la page consultée.",
+              "source": "Montpellier Tourisme",
+              "url": "https://www.montpellier-tourisme.fr/agenda/temps-forts-de-l-annee/vos-grands-rendez-vous-2027-a-montpellier/",
+              "soon": true
+            },
+            {
+              "title": "Festival de Nîmes dans les arènes",
+              "text": "Du 15 juin au 21 juillet 2027, le Festival de Nîmes investit les arènes avec une programmation déjà annoncée comprenant Slash featuring Myles Kennedy & The Conspirators le 15 juin, Fontaines D.C. le 16 juin et Julien Clerc avec Laurent Voulzy le 19 juin. Les dates de mise en vente ne sont pas précisées dans le programme consulté.",
+              "source": "Festival de Nîmes",
+              "url": "https://festivaldenimes.com/programmation/",
+              "soon": true
+            },
+            {
+              "title": "Chorégies d’Orange au Théâtre antique",
+              "text": "Les Chorégies d’Orange sont annoncées du 19 juin au 18 juillet 2027 dans le Théâtre antique, écrin patrimonial classé à l’UNESCO. La programmation détaillée et la date d’ouverture de la billetterie ne sont pas encore précisées sur l’agenda officiel, qui affiche seulement un lien de réservation.",
+              "source": "Théâtre antique d’Orange",
+              "url": "https://theatre-antique.com/agenda/",
+              "soon": true
+            },
+            {
+              "title": "Festival d’Avignon pour ses 80 ans",
+              "text": "Du 3 au 24 juillet 2027, le Festival d’Avignon célébrera ses 80 ans, notamment dans la cour d’honneur du Palais des Papes et dans de nombreux autres lieux de la cité. Le programme n’est pas encore disponible et les informations de billetterie 2027 seront communiquées ultérieurement.",
+              "source": "Festival d’Avignon, JDS",
+              "url": "https://festival-avignon.com/fr/billetterie",
+              "soon": true
+            }
+          ]
+        },
+        "cine": {
+          "emoji": "🎬",
+          "color": "#8e5bc0",
+          "name": "Sorties cinéma",
+          "highlight": "Pas de nouveau blockbuster cette semaine : la programmation du mercredi 30 décembre 2026 reste dominée par le documentaire, les films de festival et le cinéma d’auteur, avec plusieurs thrillers et une comédie française grand public. Les dates du 30 décembre sont confirmées par AlloCiné, sauf mention contraire. Mise à jour du 1er janvier : You Can See Everything figure sur plusieurs shortlists des Oscars, tandis que trois titres annoncés par SensCritique comme des sorties cinéma sont en réalité des sorties streaming ou restent sans date confirmée.",
+          "items": [
+            {
+              "title": "You Can See Everything",
+              "text": "réalisation de Nathan Fielder et Lance Oppenheim, avec Nathan Fielder, Lance Oppenheim et Amanda Seyfried ; documentaire (2 h 54). Révélé par une projection surprise à Telluride puis présenté au Festival de New York, ce portrait d’Elizabeth Holmes et de son compagnon Billy Evans figure sur trois shortlists des Oscars, dont celle du meilleur documentaire : c’est l’événement documentaire de la semaine.",
+              "source": "AlloCiné, The Hollywood Reporter, Variety",
+              "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000051707.html",
+              "soon": false
+            },
+            {
+              "title": "Les Cœurs affamés",
+              "text": "réalisation de Nanni Moretti, avec Louis Garrel, Jasmine Trinca et Hippolyte Girardot ; comédie romantique (1 h 43). Présenté en compétition à la Mostra de Venise 2026 puis à Toronto et Saint-Sébastien, ce nouveau film de Moretti suit pendant sept ans deux personnes qui se croisent sans parvenir à se retrouver : c’est le rendez-vous d’auteur majeur de la semaine.",
+              "source": "AlloCiné, franceinfo",
+              "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000026193.html",
+              "soon": false
+            },
+            {
+              "title": "Un monde entre nous",
+              "text": "réalisation de Kohei Kadowaki, avec les voix originales de Ryota Bando et Amane Okayama ; animation franco-japonaise (1 h 57). Ce premier long métrage suit sur plus de vingt-cinq ans l’amitié de deux garçons brisée par un incident ; passé par la Quinzaine des cinéastes à Cannes et la compétition d’Annecy, puis récompensé à Ottawa et Sitges, il constitue la pépite d’animation de la semaine.",
+              "source": "AlloCiné, franceinfo",
+              "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000036365.html",
+              "soon": false
+            },
+            {
+              "title": "9 Temples vers le ciel",
+              "text": "réalisation de Sompot Chidgasornpongse, avec Surachai Ningsanond et Amara Ramnarong ; drame et road movie (2 h 20). Présenté en première mondiale à la Quinzaine des cinéastes 2026 en compétition pour la Caméra d’or, ce premier long métrage de fiction suit une famille thaïlandaise accomplissant en une journée un pèlerinage dans neuf temples.",
+              "source": "Quinzaine des cinéastes, AlloCiné",
+              "url": "https://www.quinzaine-cineastes.fr/en/film/9-temples-to-heaven",
+              "soon": false
+            },
+            {
+              "title": "Les Filles d’Abraham",
+              "text": "réalisation de Hanaël El Yousfi, avec Mélissa Guers, Ava Baya et Gabrielle Cohen ; drame (1 h 33). Ce premier long métrage suit à Marseille les retrouvailles de deux amies issues de familles musulmane et juive ; récompensé par le Valois du public à Angoulême 2026, avec une mention spéciale pour ses interprètes, il fait partie des œuvres premières les plus notables de la semaine.",
+              "source": "AlloCiné, Sortir à Paris",
+              "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235879.html",
+              "soon": false
+            },
+            {
+              "title": "White Snail",
+              "text": "réalisation d’Elsa Kremser et Levin Peter, avec Marya Imbro et Mikhail Senkov ; drame romantique (1 h 55). Récompensé à Locarno 2025 par le prix spécial du jury et des prix d’interprétation pour ses deux acteurs non professionnels, ce film sur une mannequin biélorusse et un employé de morgue s’appuie sur des histoires qu’ils ont eux-mêmes vécues.",
+              "source": "AlloCiné, Music & Cinema Marseille",
+              "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236785.html",
+              "soon": false
+            },
+            {
+              "title": "The Last Pickpocket in New York",
+              "text": "réalisation de Noah Segan, avec John Turturro, Steve Buscemi et Giancarlo Esposito ; thriller criminel (1 h 29). Titre français de The Only Living Pickpocket in New York, sélectionné à Sundance 2026, ce deuxième long métrage de Segan suit un pickpocket vieillissant qui dérobe une clé USB à un jeune mafieux.",
+              "source": "AlloCiné, Sundance",
+              "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236785.html",
+              "soon": false
+            },
+            {
+              "title": "Avis de tempête",
+              "text": "réalisation de Ludovic Bernard, avec Christian Clavier, Elsa Zylberstein et Maxime Gasteuil ; comédie (1 h 31). Adaptée de la bande dessinée Le Ministre et la Joconde et inspirée d’un épisode réel de 1962, cette disparition de La Joconde pendant une traversée atlantique avec Christian Clavier en André Malraux est la principale comédie grand public de la semaine.",
+              "source": "AlloCiné, Le Palais des Goodies",
+              "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236785.html",
+              "soon": false
+            },
+            {
+              "title": "L’Homme qui s’envola",
+              "text": "réalisation d’Olivier Ducray, avec Charlotte Gainsbourg, Yvan Attal et Pierre Deladonchamps ; thriller (1 h 37). Premier thriller de Ducray, librement adapté d’un roman d’Antoine Bello, il suit la veuve d’un entrepreneur mort dans le crash de son jet privé et réunit Attal et Gainsbourg dans de rares retrouvailles où ils ne jouent pas un couple.",
+              "source": "AlloCiné, franceinfo",
+              "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000036227.html",
+              "soon": false
+            },
+            {
+              "title": "Werwulf : La Bête maudite",
+              "text": "réalisation de Robert Eggers, avec Aaron Taylor-Johnson, Lily-Rose Depp et Willem Dafoe ; horreur historique (2 h 01). Après Nosferatu, Eggers s’attaque au mythe du loup-garou dans l’Angleterre de 1305 : c’est le film le plus attendu de cette première semaine de 2027.",
+              "source": "AlloCiné, Le Palais des Goodies",
+              "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000018715.html",
+              "soon": true
+            },
+            {
+              "title": "Tabloïd",
+              "text": "réalisation de Danny Boyle, avec Guy Pearce, Jack O’Connell et Claire Foy ; drame (1 h 56). Film d’ouverture de la Mostra de Venise 2026, il revient sur Rupert Murdoch et Larry Lamb lors de la naissance du Sun en 1969.",
+              "source": "AlloCiné, Sortir à Paris",
+              "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000029498.html",
+              "soon": true
+            },
+            {
+              "title": "Le Fils idéal",
+              "text": "réalisation de Hirokazu Kore-eda, avec Haruka Ayase, Daigo Yamamoto et Rimu Kuwaki ; science-fiction et drame (2 h 06). Présenté en compétition officielle à Cannes 2026, ce film imagine un couple endeuillé à qui l’on propose un robot humanoïde identique à son fils disparu.",
+              "source": "Le Pacte, AlloCiné",
+              "url": "https://le-pacte.com/france/film/le-fils-ideal",
+              "soon": true
+            },
+            {
+              "title": "Mouse",
+              "text": "réalisation de Kelly O’Sullivan et Alex Thompson, avec Sophie Okonedo et Katherine Mallen Kupferer ; drame (2 h). Prix de la Révélation à Deauville 2026, ce film des réalisateurs de Ghostlight suit deux lycéennes inséparables dont l’amitié est bouleversée par un drame.",
+              "source": "Le Grand Action, Le Palais des Goodies",
+              "url": "https://www.legrandaction.com/films/mouse/",
+              "soon": true
+            },
+            {
+              "title": "The Rope Curse 4: Kuntilanak",
+              "text": "réalisation de Shih-Han Liao, avec Vera Chen et Wilson Hsu ; épouvante-horreur (1 h 55). SensCritique affiche le 30 décembre 2026 pour la France, mais AlloCiné indique « Date de sortie inconnue » : la date en salles est non confirmée.",
+              "source": "SensCritique, AlloCiné",
+              "url": "https://www.senscritique.com/film/the_rope_curse_4_kuntilanak/140875150/details",
+              "soon": true
+            },
+            {
+              "title": "Frankenstein: The Reborn Cut",
+              "text": "réalisation de Guillermo del Toro ; science-fiction, horreur et drame (2 h 38). SensCritique l’indique en salle le 1er janvier 2027, mais Netflix annonce cette version longue avec commentaire audio sur sa plateforme ce jour-là : la sortie cinéma est non confirmée et le titre n’est pas compté dans cet agenda.",
+              "source": "SensCritique, Netflix",
+              "url": "https://www.senscritique.com/film/frankenstein_the_reborn_cut/138662968",
+              "soon": true
+            },
+            {
+              "title": "Your Mother Your Mother Your Mother",
+              "text": "réalisation de Bassam Tariq, avec Mahershala Ali, John Cho et Giancarlo Esposito ; action et drame (1 h 51). SensCritique le liste parmi les sorties du 30 décembre, mais AlloCiné l’annonce sur Amazon Prime Video ce jour-là : il ne s’agit donc pas d’une sortie cinéma française confirmée.",
+              "source": "SensCritique, AlloCiné",
+              "url": "https://www.senscritique.com/films/sorties-cinema/2026/semaine/52",
+              "soon": true
+            },
+            {
+              "title": "Tie Man",
+              "text": "réalisation de Rémi Fréchette, avec Catherine Beauchemin, Jérémie Earp et Peter Seaborn ; action, comédie et horreur (1 h 39), sortie confirmée au 30 décembre. Ce film québécois suit une policière qui recherche sa sœur enlevée la nuit où leurs parents ont été tués.",
+              "source": "AlloCiné, OZZAK",
+              "url": "https://www.allocine.fr/film/sorties-semaine/",
+              "soon": false
+            },
+            {
+              "title": "Kazım: Yarım Kalan",
+              "text": "réalisation d’Özcan Alper, avec Cem Yiğit Üzümoğlu, Şifanur Gül et Serra Arıtürk ; biopic, drame et film musical (2 h 15), annoncé au 1er janvier 2027. Il retrace la vie du musicien turc Kazım Koyuncu et de son mélange de folk de la mer Noire, de rock et de langue laze.",
+              "source": "AlloCiné",
+              "url": "https://www.allocine.fr/film/sorties-semaine/",
+              "soon": false
+            },
+            {
+              "title": "Asareeri",
+              "text": "réalisation de C. Prem Kumar, avec Fahadh Faasil, Harish Uthaman et Devadarshini Chetan ; action et thriller (2 h 40), annoncé au 1er janvier 2027.",
+              "source": "AlloCiné",
+              "url": "https://www.allocine.fr/film/sorties-semaine/",
+              "soon": false
+            },
+            {
+              "title": "Perseveranza",
+              "text": "réalisation de Céline Beauquel ; documentaire (48 min), annoncé au 1er janvier 2027. Il examine les effets du tourisme de masse sur l’environnement et la vie locale dans les Cinque Terre.",
+              "source": "AlloCiné",
+              "url": "https://www.allocine.fr/film/sorties-semaine/",
+              "soon": false
+            },
+            {
+              "title": "Bienvenue en Islande",
+              "text": "réalisation d’André Nerman, avec Emmanuelle Wion, Isa Mercure et Joachim Rivoal ; drame. La fiche AlloCiné indique seulement l’année 2026, sans jour précis : sa date de sortie est non confirmée.",
+              "source": "AlloCiné",
+              "url": "https://www.allocine.fr/film/sorties-semaine/",
+              "soon": false
+            }
+          ]
+        }
+      },
+      "analysis": {
+        "title": "Analyse de Mistral : calcul, preuves et transmission en ce 1er janvier",
+        "themes": [
+          "Modèles frontier et poids ouverts",
+          "Énergie et infrastructures de calcul",
+          "Confidentialité et gouvernance",
+          "Exploration et reconstitution du passé",
+          "Prudence dans l’interprétation",
+          "Culture, cinéma et vie locale"
+        ],
+        "overview": [
+          "L’édition du 1er janvier relie d’abord des échelles très différentes. Côté IA, Grok 5 et River-1-Base annoncent des moyens et des performances impressionnants, tandis que Xcel Energy et Starcloud déplacent le débat vers l’électricité, les centres de données et même l’orbite. Les incidents chez Anthropic et OpenAI rappellent que cette course industrielle repose aussi sur des données et des outils dont la confidentialité doit être vérifiée.",
+          "L’espace et l’archéologie proposent un autre rapport au temps. Voyager 1 et Curiosity prolongent des missions engagées il y a des décennies, MAGGIE et EVE en sont encore aux études de faisabilité, et Hubble reconstitue l’intérieur de Haumea par l’observation indirecte. Les recherches sur Iklaina, Chersonesus, Markul ou l’art moche procèdent de la même démarche : assembler des indices, confronter les sources et accepter qu’une interprétation puisse rester provisoire.",
+          "La culture offre enfin une forme plus immédiate de transmission. Les expositions avignonnaises et nîmoises, le Festival Flamenco, les concerts et les événements sportifs créent des rendez-vous collectifs, tandis que le cinéma met à l’honneur le documentaire, les premiers films et le cinéma d’auteur. You Can See Everything, consacré à Elizabeth Holmes, fait même écho aux questions de récit, de preuve et de confiance qui traversent les autres rubriques.",
+          "Dans l’ensemble, cette édition ne célèbre pas une rupture unique mais une accumulation de travaux, d’infrastructures et de médiations. Son fil conducteur est la manière dont les sociétés produisent de la confiance : par des mesures indépendantes, des audits effectifs, des observations répétées et des informations pratiques vérifiées avant de se déplacer ou d’acheter."
+        ],
+        "opinion": [
+          "Je distinguerais clairement les annonces des résultats établis. Les chiffres communiqués pour Grok 5 et River-1-Base méritent des tests indépendants, et l’ouverture des poids de River-1-Base est surtout intéressante si elle permet réellement aux organisations d’adapter le modèle sans dépendre d’un seul fournisseur. Le coût de calcul annoncé ne suffit pas, à lui seul, à démontrer un changement durable d’échelle.",
+          "Les audits externes volontaires sont utiles, mais ils ne compensent ni les partages de données erronés ni les collectes de code trop larges. Je considérerais la minimisation des données, des réglages réellement protecteurs et la possibilité pour des chercheurs indépendants d’examiner les systèmes comme des priorités plus concrètes. Les accords de la FAA et le contrat de Xcel montrent aussi que l’État, l’énergie et les grandes entreprises façonnent ensemble cette industrie, ce qui appelle un contrôle démocratique à la hauteur des enjeux.",
+          "Enfin, la prudence affichée par les revues spatiale, archéologique et cinéma me paraît une qualité éditoriale, pas une hésitation. Un concept financé n’est pas une mission, un indice de malt n’est pas une preuve de brassage et une fiche de sortie contradictoire ne confirme pas une date. Expliciter ces limites rend l’information plus solide et évite de transformer chaque annonce en promesse."
+        ],
+        "outlook": [
+          "Pour l’IA, les prochains repères seront les évaluations indépendantes de Grok 5 et River-1-Base, les suites données aux audits de collecte chez OpenAI et Anthropic, ainsi que les décisions des régulateurs concernant Xcel Energy en 2027. Le calendrier de Starcloud, étalé jusqu’en 2040, devra surtout être jugé sur le refroidissement, les débris et la sécurité orbitale.",
+          "Dans l’espace, les corrections d’horloge de Voyager 1 au début de 2027, l’usure de Curiosity et les résultats de la phase II de MAGGIE et EVE seront à suivre. Les expériences sur Titan pourront aussi affiner les objectifs scientifiques de Dragonfly, sans préjuger d’une quelconque détection de vie.",
+          "En région Sud, le 3 janvier verra les derniers instants des expositions de la Collection Lambert et le concert de Jean-François Gerold. Le 8 janvier réunira l’ouverture du Festival Flamenco et le match Nîmes-Montpellier, dont la date devra être confirmée auprès du club. Suivront les rendez-vous du 15 janvier, l’Avignon Geek Expo en février, puis les grands festivals d’été, dont les 80 ans du Festival d’Avignon.",
+          "Au cinéma, le 6 janvier mettra à l’épreuve une sélection très attendue avec Werwulf, Tabloïd, Le Fils idéal et Mouse. Les titres dont la date ou le support reste incertain devront être revérifiés. En archéologie, de nouveaux échantillons et des comparaisons plus larges seront décisifs pour confirmer ou nuancer les reconstructions proposées dans cette édition."
+        ]
+      }
+    },
     {
       "date": "2026-12-31",
       "reviews": {
