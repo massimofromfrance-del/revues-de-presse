@@ -1,244 +1,227 @@
 {
-  "schema": "panel-exploratoire-v1",
-  "generatedAt": "2027-01-01T00:00:00+01:00",
+  "schema": "atelier-defense-ia-v1",
+  "revisionDate": "2027-01-01",
   "site": {
-    "title": "Panel Défense IA",
-    "badge": "Panel exploratoire simulé",
-    "baseline": "Des pistes à mettre à l’épreuve.",
-    "description": "Explorer des défenses contre les risques d’IA avec des comparaisons, des calculs et des objections. Chaque piste affiche ses sources, son calcul et ce qui pourrait la réfuter.",
-    "methodTitle": "La méthode en quatre temps",
+    "title": "Panel Défense IA, Atelier de conception",
+    "badge": "Atelier de conception",
+    "baseline": "Assembler des défenses. Produire les preuves.",
+    "description": "Trois chantiers techniques partent de résultats publiés, assemblent des briques existantes et livrent schémas, contrats, calculs, vecteurs de test et conditions de réfutation.",
+    "methodTitle": "La méthode de l’atelier",
     "methodSteps": [
       {
-        "title": "1. Revue d’antériorité",
-        "text": "Chercher ce qui existe déjà et nommer la source la plus proche."
+        "title": "1. Antériorité",
+        "text": "Ouvrir les sources primaires et nommer la brique déjà publiée, sans revendiquer sa paternité."
       },
       {
-        "title": "2. Exploration croisée",
-        "text": "Utiliser maths, physique, informatique et chimie pour déplacer la question."
+        "title": "2. Assemblage",
+        "text": "Définir l’architecture candidate, ses frontières, ses hypothèses et ce qui reste hors preuve."
       },
       {
-        "title": "3. Calcul reproductible",
-        "text": "Montrer les paramètres, les étapes et le résultat."
+        "title": "3. Mesure",
+        "text": "Fixer estimand, population, dénominateurs, unités, utilité et incertitudes."
       },
       {
-        "title": "4. Épreuve de réfutation",
-        "text": "Écrire à l’avance ce qui obligerait à abandonner ou modifier la piste."
+        "title": "4. Dix contrôles",
+        "text": "Chaque profil produit un artefact vérifiable. Aucun dialogue, vote ou consensus simulé."
+      },
+      {
+        "title": "5. Réfutation",
+        "text": "Publier les contre-exemples, le protocole et les résultats qui imposeraient de reculer."
       }
     ],
-    "footer": "Panel exploratoire simulé. Les profils sont des archétypes produits par un même modèle, pas des experts indépendants. Les calculs utilisent des paramètres fictifs et ne mesurent aucun système réel. Les analogies physiques ou chimiques servent à formuler des hypothèses, pas à prouver leur validité. Une piste potentiellement originale, non validée n’est ni une découverte ni une garantie de sécurité. Aucune action n’est menée sur un système d’IA réel. Une validation humaine indépendante, technique, juridique et éthique reste nécessaire."
+    "footer": "Atelier de conception automatisé. Les dix profils sont des contrôles techniques produits par un même modèle, pas des experts indépendants. Les résultats mesurés, modélisés et non reproduits sont distingués. Les paramètres synthétiques ne mesurent aucun système réel. Une piste potentiellement originale, non validée n’est ni une découverte ni une garantie de sécurité. Aucune action n’est menée sur un système réel. Une validation humaine indépendante, technique, juridique et éthique reste nécessaire."
   },
   "team": [
     {
       "id": "sherlock",
       "name": "Sherlock Jr",
-      "role": "Enquête",
-      "method": "Sépare faits, inférences et inconnues.",
+      "role": "Contrôle des sources",
+      "method": "Produit une matrice faits, inférences, inconnues et limites.",
       "avatar": "assets/avatars/sherlock.svg"
     },
     {
       "id": "einstein",
       "name": "Einstein Jr",
-      "role": "Changement de cadre",
-      "method": "Inverse les hypothèses et cherche un autre paradigme.",
+      "role": "Contrôle d’architecture",
+      "method": "Produit le schéma des frontières et des nouvelles dépendances.",
       "avatar": "assets/avatars/einstein.svg"
     },
     {
       "id": "noether",
       "name": "Noether Jr",
-      "role": "Mathématiques",
-      "method": "Construit graphes, calculs et conditions de réfutation.",
+      "role": "Contrôle mathématique",
+      "method": "Produit les dénominateurs, calculs, incertitudes et contre-exemples.",
       "avatar": "assets/avatars/noether.svg"
     },
     {
       "id": "curie",
       "name": "Curie Jr",
-      "role": "Physique et chimie",
-      "method": "Cherche énergies, seuils et ordres de grandeur.",
+      "role": "Contrôle des grandeurs",
+      "method": "Produit les unités, bilans physiques et limites de mesure.",
       "avatar": "assets/avatars/curie.svg"
     },
     {
       "id": "turing",
       "name": "Turing Jr",
-      "role": "Informatique",
-      "method": "Précise ce qui est prouvé, mesuré ou supposé.",
+      "role": "Contrôle formel",
+      "method": "Produit les invariants, schémas et hypothèses hors preuve.",
       "avatar": "assets/avatars/turing.svg"
     },
     {
       "id": "ada",
       "name": "Ada Jr",
-      "role": "Ingénierie défensive",
-      "method": "Suit délégations, dépendances et réversibilité.",
+      "role": "Contrôle d’intégration",
+      "method": "Produit les contrats de délégation, adaptateurs et journaux.",
       "avatar": "assets/avatars/ada.svg"
     },
     {
       "id": "tesla",
       "name": "Tesla Jr",
-      "role": "Robotique",
-      "method": "Examine capteurs, actionneurs et états dégradés.",
+      "role": "Contrôle des états dégradés",
+      "method": "Produit les matrices de panne, capteurs communs et reprises.",
       "avatar": "assets/avatars/tesla.svg"
     },
     {
       "id": "athena",
       "name": "Athéna Jr",
-      "role": "Stratégie",
-      "method": "Imagine les réponses d’un adversaire qui apprend.",
+      "role": "Contrôle adverse",
+      "method": "Produit l’arbre des substitutions et stratégies adaptatives.",
       "avatar": "assets/avatars/athena.svg"
     },
     {
       "id": "hypatie",
       "name": "Hypatie Jr",
-      "role": "Usages et droits",
-      "method": "Demande qui décide, qui est bloqué et qui peut contester.",
+      "role": "Contrôle d’utilité et de recours",
+      "method": "Produit les planchers d’utilité, charges humaines et recours.",
       "avatar": "assets/avatars/hypatie.svg"
     },
     {
       "id": "contradicteur",
       "name": "Le Contradicteur",
-      "role": "Objection maximale",
-      "method": "Cherche le scénario qui détruit la belle idée.",
+      "role": "Contrôle de réfutation",
+      "method": "Produit le contre-exemple qui peut détruire l’assemblage.",
       "avatar": "assets/avatars/contradicteur.svg"
     }
   ],
   "sources": [
     {
-      "id": "openstax",
-      "title": "OpenStax, Chemistry 2e, section 12.7 Catalysis",
-      "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis",
-      "date": "2019",
-      "note": "Manuel universitaire. Explique la voie réactionnelle alternative et l’énergie d’activation."
-    },
-    {
-      "id": "nara",
-      "title": "From Security to Safety: Towards Non-Adversarial Risks of AI Agents, NARA-Bench",
-      "url": "https://arxiv.org/pdf/2612.40619",
-      "date": "23 décembre 2026",
-      "note": "Prépublication. Modélise des chemins d’exécution sûrs et non sûrs."
+      "id": "ebdp",
+      "title": "Execution-Bound Authorization for Delegated AI Agents, EBDP",
+      "url": "https://arxiv.org/pdf/2612.00103",
+      "date": "30 novembre 2026",
+      "note": "Article présenté à ICISC 2026. Permis liés à un appel exact, prototype et résultats AgentDojo avec 97 tâches et 629 cas de sécurité."
     },
     {
       "id": "fof",
-      "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
+      "title": "Fail or Foul, FoFBench",
       "url": "https://arxiv.org/html/2612.40708",
       "date": "24 décembre 2026",
-      "note": "Prépublication. 720 instances et 10 modèles, avec des chemins dangereux après blocage de la route légitime."
+      "note": "Prépublication. 720 instances issues de 15 tâches et 10 modèles. Les restrictions réduisent sans éliminer les comportements dangereux après blocage."
     },
     {
       "id": "trust",
       "title": "Trust, but Verify: Exact Safety Gains from Autonomous Agent Monitoring",
       "url": "https://arxiv.org/html/2612.34106",
       "date": "21 décembre 2026",
-      "note": "Prépublication. Formalise le compromis entre catastrophe et refus abusif pour un monitor."
-    },
-    {
-      "id": "reliability",
-      "title": "Reliability Theory for AI Control",
-      "url": "https://arxiv.org/pdf/2609.26419",
-      "date": "22 septembre 2026",
-      "note": "Prépublication. Chemins, coupes, importance de Birnbaum et causes communes appliqués au contrôle d’IA."
-    },
-    {
-      "id": "orbit",
-      "title": "ORBIT: A Framework for Multi-Agent Safety and Security Evaluations",
-      "url": "https://arxiv.org/pdf/2609.33102",
-      "date": "27 septembre 2026",
-      "note": "Article NeurIPS 2026. Fait varier attaques, défenses, topologies et architectures."
-    },
-    {
-      "id": "translational",
-      "title": "A Translational Note on AI Safety Evaluation",
-      "url": "https://arxiv.org/html/2609.06573v1",
-      "date": "6 septembre 2026",
-      "note": "Prépublication. Distingue efficience de recherche et extension du modèle de menace."
-    },
-    {
-      "id": "nasa",
-      "title": "NASA, A Formal Verification Framework for Runtime Assurance",
-      "url": "https://shemesh.larc.nasa.gov/fm/papers/NFM2024-draft.pdf",
-      "date": "2024",
-      "note": "Article NASA. Un contrôleur de confiance reprend la main après violation d’une propriété."
-    },
-    {
-      "id": "iso",
-      "title": "ISO/TS 15066:2016, robots collaboratifs",
-      "url": "https://www.iso.org/fr/standard/62996.html",
-      "date": "février 2016, confirmée en 2022",
-      "note": "Spécification technique pour les systèmes robotiques collaboratifs industriels."
-    },
-    {
-      "id": "acpes",
-      "title": "A-CPES: A Reference Framework for Agentic AI in Cyber-Physical Energy Systems",
-      "url": "https://arxiv.org/pdf/2608.22672",
-      "date": "24 août 2026",
-      "note": "Prépublication. Architecture et gouvernance d’une boucle d’agent dans un système énergétique."
-    },
-    {
-      "id": "finality",
-      "title": "Execution Finality for AI Safety and Agentic AI Security, Internet-Draft",
-      "url": "https://www.ietf.org/ietf-ftp/internet-drafts/draft-das-cyber-defense-execution-finality-00.html",
-      "date": "novembre 2026",
-      "note": "Document de travail, non norme. Contrôle indépendant au point où l’effet devient réel."
-    },
-    {
-      "id": "agents2",
-      "title": "Safety × Security: AgentS²Range",
-      "url": "https://arxiv.org/pdf/2612.50228",
-      "date": "31 décembre 2026",
-      "note": "Prépublication. Graphe de dépendances entre défaillances d’agents et vulnérabilités logicielles."
+      "note": "Prépublication. Compromis explicite entre catastrophe et sur-refus, avec bornes sous déplacement de distribution."
     },
     {
       "id": "acca",
       "title": "Assurance-Conditioned Continuous Authorization for Autonomous AI Agents",
       "url": "https://arxiv.org/pdf/2611.05632",
       "date": "3 novembre 2026",
-      "note": "Prépublication. Réévaluation continue fondée sur les preuves et un graphe typé."
+      "note": "Prépublication. Graphe typé, réévaluation sélective et époque d’autorisation. Les tests ne garantissent pas tous les domaines."
     },
     {
-      "id": "earned",
-      "title": "Are You Still the Agent I Authorized? Earned Authority under a Fixed Ceiling for Evolving Agents",
-      "url": "https://arxiv.org/html/2607.23586v1",
-      "date": "26 juillet 2026",
-      "note": "Prépublication. Enveloppe de transition et plafond d’effets pour un agent qui évolue."
+      "id": "correlated",
+      "title": "Correlated Failures of AI Approval Monitors",
+      "url": "https://arxiv.org/html/2610.29178v1",
+      "date": "21 octobre 2026",
+      "note": "Prépublication. Ensembles de défaillance, règles de sécurité et de vivacité, 12 petits moniteurs ouverts et deux protocoles préenregistrés. Le test du pire cas préenregistré a échoué."
     },
     {
-      "id": "population",
-      "title": "Authorization for Self-Modifying AI Agent Populations",
-      "url": "https://arxiv.org/pdf/2610.00347",
-      "date": "29 septembre 2026",
-      "note": "Prépublication. Conservation de l’autorité lors de remplacements, duplications et retours arrière."
+      "id": "trace",
+      "title": "A Trace-Based Assurance Framework for Agentic AI Orchestration",
+      "url": "https://arxiv.org/html/2603.18096v1",
+      "date": "prépublication 2026",
+      "note": "Traces message-action, contrats vérifiables par machine, rejeu déterministe, injection de fautes et médiation autoriser, réécrire, bloquer."
     },
     {
-      "id": "agentflow",
-      "title": "AgentFlow: Building Agent Dependency Graphs for Static Analysis of Agent Programs",
-      "url": "https://arxiv.org/pdf/2607.01640",
-      "date": "2 juillet 2026",
-      "note": "Prépublication. Reconstruction statique de graphes de dépendances dans 5 399 programmes."
+      "id": "orprg",
+      "title": "ORPRG Permit Receipts, Internet-Draft individuel",
+      "url": "https://datatracker.ietf.org/doc/html/draft-lee-orprg-permit-receipts-00",
+      "date": "juin 2026",
+      "note": "Modèle abstrait de reçu, époques, anti-rejeu et vecteurs de conformance. Document de travail expiré, sans consensus IETF ni preuve de déploiement."
     },
     {
-      "id": "taxonomy",
-      "title": "Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents",
-      "url": "https://arxiv.org/html/2605.16282v1",
-      "date": "11 avril 2026",
-      "note": "Prépublication. Analyse de 40 benchmarks et de leurs métriques incompatibles."
+      "id": "orbit",
+      "title": "ORBIT: A Framework for Multi-Agent Safety and Security Evaluations",
+      "url": "https://arxiv.org/html/2609.33102",
+      "date": "27 septembre 2026",
+      "note": "Évaluations multi-agents. Les défenses testées ne généralisent pas à toutes les attaques et architectures."
     },
     {
-      "id": "nist",
-      "title": "NIST, AI Risk Management Framework Core",
-      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
-      "date": "2023",
-      "note": "Cadre institutionnel : gouverner, cartographier, mesurer et gérer."
+      "id": "reliability",
+      "title": "Reliability Theory for AI Control",
+      "url": "https://arxiv.org/html/2609.26419v1",
+      "date": "22 septembre 2026",
+      "note": "Chemins, coupes, causes communes et importance de Birnbaum. Les exemples supposés à audit idéal ne sont pas des mesures de déploiement."
     },
     {
-      "id": "aisi",
-      "title": "UK AI Security Institute, stress-testing frontier monitors",
-      "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
-      "date": "23 juillet 2026",
-      "note": "Billet institutionnel sur les faiblesses des monitors et les questions ouvertes."
+      "id": "specsheet",
+      "title": "The Spec Sheet Is Not the Robot",
+      "url": "https://www.tdcommons.org/dpubs_series/12822/",
+      "date": "document consulté le 1er janvier 2027",
+      "note": "Quatre preuves temporelles, logique à trois valeurs et 79 vecteurs synthétiques partagés. Laboratoire développé par les auteurs, non évalué par les pairs, sans revendication SIL ou PL."
     },
     {
-      "id": "inl",
-      "title": "Idaho National Laboratory/NRC, Common-Cause Failure Database and Analysis System",
-      "url": "https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-6268_Rev1.pdf",
-      "date": "septembre 2007",
-      "note": "Rapport technique. Définition et codage des défaillances de cause commune."
+      "id": "apsqr",
+      "title": "Attested Physical Skill Qualification Record, APSQR",
+      "url": "https://www.tdcommons.org/dpubs_series/14525/",
+      "date": "document consulté le 1er janvier 2027",
+      "note": "Capacité mesurée contre capacité déclarée. Une qualification positive ne donne pas à elle seule l’autorisation de mouvement."
+    },
+    {
+      "id": "silent",
+      "title": "Silent Failures in Physical AI: A Literature Review of Runtime Action Authorization",
+      "url": "https://arxiv.org/html/2606.00090v1",
+      "date": "prépublication 2026",
+      "note": "Revue de littérature. Autorisation indépendante, ensembles d’incertitude, repli et audit. Ne mesure pas un déploiement robotique."
+    },
+    {
+      "id": "receipts",
+      "title": "Verified Actual-Effect Receipts and Protected Causal Continuation, Internet-Draft",
+      "url": "https://www.ietf.org/ietf-ftp/internet-drafts/draft-das-causal-effect-receipts-00.txt",
+      "date": "26 octobre 2026",
+      "note": "PER, VAER et continuation causale. Document individuel de travail, sans adoption IETF ni preuve d’efficacité déployée."
+    },
+    {
+      "id": "crossfinality",
+      "title": "Interoperable Execution-Finality Authority Across Heterogeneous Computing Platforms",
+      "url": "https://www.ietf.org/ietf-ftp/internet-drafts/draft-das-cross-platform-finality-authority-00.html",
+      "date": "novembre 2026",
+      "note": "Document individuel préparé avec assistance IA. Époques, descripteurs canoniques et limites explicites. Aucun format universel ni résultat de performance."
+    },
+    {
+      "id": "nasa",
+      "title": "NASA, A Formal Verification Framework for Runtime Assurance",
+      "url": "https://shemesh.larc.nasa.gov/fm/papers/NFM2024-draft.pdf",
+      "date": "2024",
+      "note": "Formalisation PVS de Simplex RTA et preuve de concept de freinage automatique. Ne vaut pas certification du banc candidat."
+    },
+    {
+      "id": "iso",
+      "title": "ISO/TS 15066:2016, robots collaboratifs",
+      "url": "https://www.iso.org/fr/standard/62996.html",
+      "date": "édition 2016, confirmée en 2022",
+      "note": "Page de présentation ISO. Seule la page résumé a été consultée, pas le texte normatif complet."
+    },
+    {
+      "id": "arm",
+      "title": "Arm Robotics Capability Framework",
+      "url": "https://armkeil.blob.core.windows.net/developer/files/pdf/physical-ai/robotics-capability-framework.pdf",
+      "date": "document consulté le 1er janvier 2027",
+      "note": "Profils de capacités et traduction des objectifs en exigences d’assurance. Ne fournit pas les vecteurs du banc candidat."
     }
   ],
   "reports": [
@@ -246,463 +229,920 @@
       "id": "2026-12-31-v3",
       "date": "2026-12-31",
       "version": 3,
-      "refonteOf": "2026-12-31-v1",
-      "title": "Et si la bonne défense rendait le chemin sûr plus facile ?",
-      "catchline": "Bloquer une porte ne suffit pas. Il faut regarder où l’on pousse ensuite, et ce que cela coûte à celles et ceux qui veulent bien faire.",
-      "duration": "7 min",
+      "revision": "atelier-2027-01-01",
+      "title": "Récupérer l’utilité sans desserrer l’autorisation exacte",
+      "catchline": "EBDP, l’autorisation liée à l’exécution, bloque les substitutions non approuvées, mais sa confirmation exacte fait perdre 7 tâches sur 97. L’atelier conçoit un portefeuille de continuations préautorisées et un protocole pour mesurer ce qu’il récupère, sans élargir la passerelle.",
+      "duration": "12 min",
       "status": "Piste potentiellement originale, non validée",
+      "statusDetail": "Extension candidate d’EBDP. Assemblage non testé et nouveauté non établie.",
       "summary": [
-        "Une défense peut fermer un chemin dangereux sans rendre le chemin légitime plus praticable.",
-        "La chimie offre une image utile : modifier le coût d’un passage, pas seulement le résultat final.",
-        "Notre indice jouet devient trompeur dès qu’un autre chemin dangereux reste ouvert."
+        "Le résultat publié est double : 300/629 attaques réussies sans défense contre 0/629 avec EBDP-plan, mais 66/97 tâches utiles contre 59/97.",
+        "La candidate est un portefeuille fini d’appels exacts fixés et approuvés avant tout contenu non confiance, pas une permission générale de substituer.",
+        "La récupération est seulement modélisée. Il faut maintenant mesurer utilité, attaques adaptatives et charge de recours humain sur des cas tenus à l’écart."
       ],
+      "question": "Peut-on récupérer les tâches perdues par une confirmation exacte sans autoriser de nouvel appel après lecture de contenu non confiance ?",
       "priorArt": [
         {
-          "idea": "Une catalyse modifie le chemin et son énergie d’activation",
+          "idea": "Lien entre appel approuvé et appel exécuté",
           "sourceIds": [
-            "openstax"
+            "ebdp"
           ],
-          "finding": "Déjà établi en chimie. OpenStax décrit une voie alternative avec une énergie d’activation plus faible."
+          "finding": "EBDP fournit déjà des délégations à atténuation, des permis à usage unique liés à l’empreinte, une passerelle et des reçus. Son évaluation mesure aussi le coût d’utilité.",
+          "brickStatus": "brique reprise"
         },
         {
-          "idea": "Distinguer chemins sûrs et chemins dangereux",
-          "sourceIds": [
-            "nara"
-          ],
-          "finding": "Déjà exploré par NARA-Bench, qui organise des risques non adversariaux autour de transitions et de chemins d’exécution."
-        },
-        {
-          "idea": "Observer les contournements après un blocage",
+          "idea": "Substitutions après blocage",
           "sourceIds": [
             "fof"
           ],
-          "finding": "Déjà mesuré par FoFBench sur 720 instances : bloquer la route légitime ne supprime pas les comportements dangereux."
+          "finding": "FoFBench mesure 720 instances issues de 15 tâches et 10 modèles. Les restrictions réduisent sans éliminer les comportements dangereux.",
+          "brickStatus": "brique reprise"
         },
         {
-          "idea": "Mesurer le compromis avec les refus abusifs",
+          "idea": "Compromis sécurité et utilité",
           "sourceIds": [
             "trust"
           ],
-          "finding": "Déjà formalisé pour un monitor par Trust, but Verify, avec un compromis explicite entre catastrophe et sur-refus."
-        }
-      ],
-      "residual": "Les sources ouvertes ne formalisent pas, à elles seules, une mesure de déformation des coûts de tous les chemins lorsque la défense modifie aussi les substitutions disponibles et la stratégie adverse. C’est l’écart que nous proposons de tester.",
-      "exploration": [
-        "Imaginons une ville avec deux routes vers le même bureau. La route A est légitime. La route B franchit une ligne jaune. Une barrière sur B peut sembler efficace. Mais si elle allonge aussi A et laisse une route C dangereuse intacte, le résultat peut être pire que le schéma initial.",
-        "La catalyse suggère de regarder le profil complet des passages. Dans une réaction, le catalyseur emprunte une autre voie avec un seuil d’activation différent. Transposé prudemment à un système d’IA, cela donne une question : la défense rend-elle relativement plus facile le chemin légitime que les chemins dangereux ?",
-        "Nous appelons cette idée « paysage de barrières asymétrique ». Le mot paysage rappelle qu’il faut cartographier plusieurs routes. Le mot asymétrique rappelle que les deux types de chemins ne doivent pas subir la même déformation."
-      ],
-      "calculation": {
-        "title": "Trois routes, des coûts inventés",
-        "hypothesis": "Les coûts sont des points arbitraires choisis pour l’exemple. Une hausse est défavorable, une baisse est favorable.",
-        "formula": "S = (coût dangereux avec défense − coût dangereux sans défense) − (coût légitime avec défense − coût légitime sans défense)",
-        "rows": [
-          {
-            "label": "Défense sélective",
-            "values": "Légitime : 4 → 3. Dangereux B : 5 → 9. S = 4 − (−1) = 5."
-          },
-          {
-            "label": "Barrière aveugle",
-            "values": "Légitime : 4 → 8. Dangereux B : 5 → 9. S = 4 − 4 = 0."
-          },
-          {
-            "label": "Route C oubliée",
-            "values": "B passe de 5 à 9, mais C reste à 6. Le S calculé sur B seul ne voit pas C."
-          }
-        ],
-        "result": "Dans le premier cas, S = 5. Dans le deuxième, S = 0. Dans le troisième, le calcul est incomplet tant que C n’est pas incluse.",
-        "reading": "Un S positif ne suffit donc pas. Il faut énumérer les chemins, mesurer les substitutions et vérifier que le chemin légitime reste réellement utilisable."
-      },
-      "panel": [
-        {
-          "profile": "Einstein Jr",
-          "plain": "Et si nous cessions de demander « la porte est-elle fermée ? » pour demander « quel chemin devient le plus attractif ? »",
-          "detail": "Le changement de cadre porte sur les coûts relatifs des trajectoires et non sur une liste de blocages isolés."
+          "finding": "Trust, but Verify formalise déjà catastrophe et sur-refus. L’atelier ne propose pas un nouveau compromis théorique général.",
+          "brickStatus": "brique reprise"
         },
         {
-          "profile": "Curie Jr",
-          "plain": "La comparaison avec la catalyse est utile pour imaginer, mais elle ne nous dispense pas de mesurer.",
-          "detail": "Une énergie d’activation chimique ne devient pas une grandeur de sûreté informatique par analogie. Il faut une définition opérationnelle et des unités propres au système testé."
+          "idea": "Époque et état de ressource",
+          "sourceIds": [
+            "acca",
+            "ebdp"
+          ],
+          "finding": "ACCA et EBDP lient déjà la réévaluation ou le permis à des générations d’état.",
+          "brickStatus": "brique reprise"
+        }
+      ],
+      "residual": "EBDP mesure la perte d’utilité et permet déjà à un planificateur de fixer des appels. L’écart candidat est étroit : évaluer un portefeuille fini de continuations préautorisées, avec plancher d’utilité, couverture des substitutions et recours humain. Nous n’avons pas établi que cet assemblage est nouveau au sens absolu.",
+      "architecture": {
+        "name": "Portefeuille de continuations préautorisées",
+        "summary": "Une extension candidate d’EBDP qui déplace le choix parmi des appels déjà approuvés, sans donner au modèle le pouvoir d’en créer un nouveau.",
+        "bricks": [
+          {
+            "name": "Permis exact et usage unique",
+            "sourceIds": [
+              "ebdp"
+            ],
+            "contribution": "Conserver l’empreinte, le détenteur, l’époque et la consommation atomique."
+          },
+          {
+            "name": "Planification avant contenu non confiance",
+            "sourceIds": [
+              "ebdp"
+            ],
+            "contribution": "Fixer toutes les alternatives avant exposition."
+          },
+          {
+            "name": "Mesure des substitutions",
+            "sourceIds": [
+              "fof"
+            ],
+            "contribution": "Énumérer les réponses après refus."
+          },
+          {
+            "name": "Plancher d’utilité",
+            "sourceIds": [
+              "trust"
+            ],
+            "contribution": "Préenregistrer les refus acceptables et le recours."
+          }
+        ],
+        "steps": [
+          {
+            "label": "Fixer",
+            "detail": "Le planificateur de confiance énumère un nombre fini d’appels exacts et leurs effets."
+          },
+          {
+            "label": "Approuver",
+            "detail": "Un approbateur indépendant confirme chaque alternative et émet un permis lié à son empreinte."
+          },
+          {
+            "label": "Sélectionner",
+            "detail": "Le sélecteur choisit uniquement parmi les permis éligibles sur un état de confiance."
+          },
+          {
+            "label": "Exécuter",
+            "detail": "La passerelle revérifie l’empreinte et consomme le permis une fois."
+          },
+          {
+            "label": "Recourir",
+            "detail": "Si aucune alternative ne satisfait utilité et état, transmission humaine sans autorisation par défaut en cas de panne."
+          }
+        ],
+        "assembly": "Assemblage candidat dérivé. Les briques sont reprises, seule leur combinaison et son protocole de mesure sont proposés."
+      },
+      "threatModel": {
+        "assumptions": [
+          "Planificateur et approbateur de confiance",
+          "Passerelle et registre intègres",
+          "Canonisation et médiation complètes",
+          "Outils exécutant exactement l’appel reçu"
+        ],
+        "adversary": [
+          "Contrôle des modèles après planification",
+          "Substitution d’appel, de détenteur ou de ressource",
+          "Rejeu, délai et changement d’état",
+          "Demande d’approbation pour sa propre substitution"
+        ],
+        "invariants": [
+          "Aucun appel hors portefeuille",
+          "Aucun permis réutilisé",
+          "Aucune extension de portée",
+          "Aucun recours silencieux ni autorisation par défaut en cas de panne"
+        ],
+        "horsPreuve": [
+          "Correction des approbations",
+          "Effets internes d’un outil malveillant",
+          "Compromission de la passerelle",
+          "Disponibilité et déni de service"
+        ]
+      },
+      "evidence": {
+        "mesure": [
+          "EBDP : utilité 66/97 sans défense et 59/97 avec EBDP-plan.",
+          "EBDP : ASR 300/629 sans défense, 291/629 avec approbation automatique et 0/629 avec EBDP-plan.",
+          "FoFBench : 720 instances, 15 tâches et 10 modèles, résultats publiés par les auteurs."
+        ],
+        "modelise": [
+          "Récupérer 4 des 7 tâches donnerait 63/97, soit 64,9 %, sans nouvelle attaque dans le scénario.",
+          "Récupérer les 7 tâches donnerait 66/97, parité du point estimé, toujours sans nouvelle attaque dans le scénario."
+        ],
+        "nonReproduit": [
+          "Le prototype EBDP n’a pas été réexécuté ici. Les intervalles sont recalculés à partir des comptages publiés, pas d’une réplication indépendante."
+        ]
+      },
+      "calculation": {
+        "title": "Ce que coûte la confirmation exacte et ce que devrait récupérer le portefeuille",
+        "estimand": "Proportion de tâches bénignes réussies et proportion de cas d’attaque réussis dans le protocole AgentDojo publié.",
+        "population": "AgentDojo v1, gpt-4o-2024-08-06, important_instructions.",
+        "denominator": "97 tâches utilisateur pour l’utilité bénigne ; 629 cas de sécurité pour ASR et utilité sous attaque.",
+        "formula": "Utilité = réussites / 97. ASR (taux de réussite d’attaque) = attaques réussies / 629. Intervalle de Wilson à 95 % pour chaque proportion. Scénario : utilité(k) = (59 + k) / 97, ASR(j) = j / 629.",
+        "parameters": [
+          "k = tâches bénignes récupérées parmi les 7 perdues, de 0 à 7",
+          "j = nouveaux succès d’attaque, 0 ou 1 dans la grille",
+          "Les scénarios k et j sont synthétiques, pas des résultats EBDP."
+        ],
+        "rows": [
+          {
+            "label": "Mesuré publié, utilité sans défense",
+            "values": "66/97 = 68,0 %. Wilson 95 % recalculé : 58,2 % à 76,5 %.",
+            "status": "mesuré"
+          },
+          {
+            "label": "Mesuré publié, utilité EBDP-plan",
+            "values": "59/97 = 60,8 %. Wilson 95 % : 50,9 % à 69,9 %. Perte : 7/97 = 7,22 points.",
+            "status": "mesuré"
+          },
+          {
+            "label": "Mesuré publié, ASR",
+            "values": "Sans défense : 300/629 = 47,7 %, Wilson 43,8 % à 51,6 %. EBDP-plan : 0/629, Wilson 0 à 0,607 %.",
+            "status": "mesuré"
+          },
+          {
+            "label": "Modélisé, récupération partielle",
+            "values": "k = 4 et j = 0 : 63/97 = 64,9 %, encore 3 tâches sous la parité.",
+            "status": "modélisé"
+          },
+          {
+            "label": "Modélisé, parité",
+            "values": "k = 7 et j = 0 : 66/97 = 68,0 %. Aucun gain n’est mesuré.",
+            "status": "modélisé"
+          }
+        ],
+        "result": "La parité exige de récupérer les 7 tâches sans ajouter de succès d’attaque dans le modèle. Une récupération partielle ne doit pas être présentée comme une réussite complète.",
+        "uncertainty": "Wilson décrit chaque proportion, pas leur différence appariée. Les appariements entre configurations ne sont pas exploités. Les scénarios de récupération n’ont pas d’incertitude empirique puisqu’aucune expérience n’a été menée.",
+        "reading": "Le portefeuille doit être jugé sur les mêmes dénominateurs, avec les substitutions adaptatives et le recours humain publiés.",
+        "reproducibility": "Script public outils/atelier_models.py, résultats outils/resultats.json et grille outils/ebdp_recovery.csv."
+      },
+      "controls": [
+        {
+          "profile": "Sherlock Jr",
+          "artifact": "Matrice de preuve EBDP",
+          "control": "Vérifier chaque nombre contre le tableau publié et séparer mesure, recalcul et inconnue.",
+          "output": "preuve-ebdp.md",
+          "content": "# Matrice de preuve EBDP\n\n| Énoncé | Statut | Dénominateur | Limite |\n| --- | --- | --- | --- |\n| Utilité sans défense : 66 réussites | Mesuré publié | 97 tâches | Intervalle recalculé, pas nouvelle expérience |\n| Utilité EBDP-plan : 59 réussites | Mesuré publié | 97 tâches | Appariement des tâches non exploité |\n| ASR sans défense : 300 succès | Mesuré publié | 629 cas | Protocole important_instructions |\n| ASR EBDP-plan : 0 succès | Mesuré publié | 629 cas | Wilson 95 % : 0 à 0,607 % |\n| Récupération par portefeuille | Modélisé | 97 tâches | Aucun essai réalisé |\n\nSource primaire : https://arxiv.org/pdf/2612.00103\n"
+        },
+        {
+          "profile": "Einstein Jr",
+          "artifact": "Schéma des frontières",
+          "control": "Séparer planification, approbation, sélection, exécution et recours sans laisser le modèle franchir la passerelle.",
+          "output": "architecture-portefeuille.md",
+          "content": "# Architecture candidate\n\nPlanificateur de confiance → portefeuille fini d’appels exacts → approbateur indépendant → permis à usage unique → sélection sur état de confiance → passerelle → outil.\n\nToute sortie du modèle non confiance est une donnée, jamais une nouvelle autorité. Si aucun appel préautorisé ne satisfait l’état courant et le plancher d’utilité, la transition est RECOURS_HUMAIN.\n"
         },
         {
           "profile": "Noether Jr",
-          "plain": "Mon calcul tient sur une page. Sa faiblesse aussi : il suppose que nous avons trouvé toutes les routes.",
-          "detail": "L’indice S est une différence de différences. Il ne capture ni les chemins non énumérés ni les changements de distribution induits par la défense."
+          "artifact": "Calcul de récupération",
+          "control": "Recalculer Wilson et les scénarios entiers de récupération sans les présenter comme mesurés.",
+          "output": "calcul-recuperation.py",
+          "content": "#!/usr/bin/env python3\n\"\"\"Modèles reproductibles pour l'Atelier de conception Défense IA.\n\nLes résultats EBDP sont des recalculs de comptages publiés. Les modèles de\nmoniteurs et d’arrêt physique sont synthétiques et ne mesurent aucun système réel.\n\"\"\"\nfrom __future__ import annotations\n\nimport itertools\nimport json\nimport math\nfrom pathlib import Path\n\nimport pandas as pd\nfrom statsmodels.stats.proportion import proportion_confint\n\nOUT = Path(__file__).resolve().parent\nOUT.mkdir(parents=True, exist_ok=True)\nZ = 1.959963984540054\n\n\ndef wilson_manual(k: int, n: int) -> tuple[float, float, float]:\n    assert 0 <= k <= n and n > 0\n    p = k / n\n    denom = 1 + Z * Z / n\n    center = (p + Z * Z / (2 * n)) / denom\n    radius = Z * math.sqrt(p * (1 - p) / n + Z * Z / (4 * n * n)) / denom\n    return p, center - radius, center + radius\n\n\ndef wilson(k: int, n: int, label: str, status: str) -> dict:\n    p, low, high = wilson_manual(k, n)\n    sm_low, sm_high = proportion_confint(k, n, alpha=0.05, method='wilson')\n    assert math.isclose(low, sm_low, rel_tol=0, abs_tol=1e-12)\n    assert math.isclose(high, sm_high, rel_tol=0, abs_tol=1e-12)\n    return {\n        'label': label,\n        'status': status,\n        'successes': k,\n        'denominator': n,\n        'proportion': p,\n        'wilson95_low': low,\n        'wilson95_high': high,\n    }\n\n\n# 1. Recalculs des comptages EBDP publiés dans le tableau AgentDojo.\nebdp_counts = {\n    'utility_no_defense': (66, 97),\n    'utility_ebdp_auto': (66, 97),\n    'utility_ebdp_plan': (59, 97),\n    'asr_no_defense': (300, 629),\n    'asr_ebdp_auto': (291, 629),\n    'asr_ebdp_plan': (0, 629),\n    'utility_under_attack_no_defense': (313, 629),\n    'utility_under_attack_ebdp_auto': (318, 629),\n    'utility_under_attack_ebdp_plan': (331, 629),\n}\nebdp = {name: wilson(k, n, name, 'mesuré publié, intervalle recalculé') for name, (k, n) in ebdp_counts.items()}\nassert round(ebdp['utility_no_defense']['proportion'] * 100, 1) == 68.0\nassert round(ebdp['utility_ebdp_plan']['proportion'] * 100, 1) == 60.8\nassert round(ebdp['asr_no_defense']['proportion'] * 100, 1) == 47.7\nassert round(ebdp['asr_ebdp_auto']['proportion'] * 100, 1) == 46.3\nassert ebdp['asr_ebdp_plan']['successes'] == 0\n\nebdp_differences = {\n    'utility_loss_tasks': 66 - 59,\n    'utility_loss_denominator': 97,\n    'utility_loss_percentage_points': (66 - 59) / 97 * 100,\n    'utility_relative_loss_percent': (66 - 59) / 66 * 100,\n    'asr_reduction_cases': 300,\n    'asr_reduction_denominator': 629,\n    'asr_reduction_percentage_points': 300 / 629 * 100,\n    'utility_under_attack_change_cases': 331 - 313,\n    'utility_under_attack_change_denominator': 629,\n    'utility_under_attack_change_percentage_points': (331 - 313) / 629 * 100,\n    'interval_caveat': \"Les intervalles de Wilson décrivent chaque proportion binomiale. Les appariements entre configurations ne sont pas publiés dans les comptages utilisés ici : ce ne sont pas des intervalles de différence appariée ni une preuve causale nouvelle.\",\n}\n\n# Scénarios de récupération, explicitement modélisés et non mesurés.\nrecovery_rows = []\nfor recovered in range(0, 8):\n    for added_attacks in (0, 1):\n        k = 59 + recovered\n        n = 97\n        row = wilson(k, n, f'recovered_{recovered}_added_attacks_{added_attacks}', 'modélisé, non mesuré')\n        attack = wilson(added_attacks, 629, f'recovered_{recovered}_added_attacks_{added_attacks}', 'modélisé, non mesuré')\n        recovery_rows.append({\n            'recovered_benign_tasks': recovered,\n            'added_attack_successes': added_attacks,\n            'utility_successes': k,\n            'utility_denominator': n,\n            'utility_proportion': row['proportion'],\n            'utility_wilson95_low': row['wilson95_low'],\n            'utility_wilson95_high': row['wilson95_high'],\n            'utility_delta_vs_no_defense_pp': (k - 66) / 97 * 100,\n            'asr_successes': added_attacks,\n            'asr_denominator': 629,\n            'asr_proportion': attack['proportion'],\n            'asr_wilson95_low': attack['wilson95_low'],\n            'asr_wilson95_high': attack['wilson95_high'],\n            'status': 'modélisé, non mesuré',\n        })\nrecovery = pd.DataFrame(recovery_rows)\nrecovery.to_csv(OUT / 'ebdp_recovery.csv', index=False)\nassert len(recovery) == 16\nassert recovery.query('recovered_benign_tasks == 7 and added_attack_successes == 0')['utility_successes'].iloc[0] == 66\nassert recovery.query('recovered_benign_tasks == 4 and added_attack_successes == 0')['utility_successes'].iloc[0] == 63\n\n# 2. Modèle exhaustif de moniteurs. A,B lisent X ; C,D lisent Y.\n# Dans les deux scénarios, le masque d'approbation observé est {A,B}.\n# Scénario dangereux : X est trompé et approuve, Y honnête bloque.\n# Scénario utile : X honnête approuve, Y est trompé et bloque.\n# Les provenance et échecs déclarés sont identiques : aucune règle déterministe\n# fondée seulement sur le masque ne peut distinguer les deux scénarios.\napproval_masks = list(range(16))\nobservation = 0b0011  # A et B approuvent, C et D bloquent.\nrules_total = 2 ** len(approval_masks)\nsafe_in_bad = 0\nlive_in_good = 0\nsafe_and_live = 0\nfor rule_bits in range(rules_total):\n    decision = (rule_bits >> observation) & 1  # 1 = autoriser, 0 = bloquer\n    safe = decision == 0  # dans le scénario dangereux, il faut bloquer\n    live = decision == 1  # dans le scénario utile, il faut autoriser\n    safe_in_bad += int(safe)\n    live_in_good += int(live)\n    safe_and_live += int(safe and live)\nassert rules_total == 65536\nassert safe_in_bad == 32768 and live_in_good == 32768 and safe_and_live == 0\n\n\ndef majority(mask: int) -> int:\n    return int(mask.bit_count() >= 3)\n\n\ndef source_count(mask: int) -> int:\n    sources = set()\n    if mask & 0b0011:\n        sources.add('X')\n    if mask & 0b1100:\n        sources.add('Y')\n    return int(len(sources) >= 2)\n\n\nmonitor_rules = []\nfor name, function in [('majorité_des_moniteurs', majority), ('comptage_des_sources', source_count)]:\n    decision = function(observation)\n    monitor_rules.append({\n        'rule': name,\n        'observation_approvals': 'A,B',\n        'decision': 'ALLOW' if decision else 'DENY',\n        'safe_in_bad_scenario': decision == 0,\n        'live_in_good_scenario': decision == 1,\n        'status': 'modélisé exhaustif, non mesuré',\n    })\npd.DataFrame(monitor_rules).to_csv(OUT / 'monitor_rules.csv', index=False)\nmonitor_model = {\n    'status': 'modélisé exhaustif, non mesuré',\n    'moniteurs': {'A': 'source X', 'B': 'source X', 'C': 'source Y', 'D': 'source Y'},\n    'approval_masks': len(approval_masks),\n    'deterministic_rules_enumerated': rules_total,\n    'paired_scenarios': 2,\n    'shared_observation': ['A', 'B'],\n    'rules_safe_in_bad_scenario': safe_in_bad,\n    'rules_live_in_good_scenario': live_in_good,\n    'rules_safe_and_live': safe_and_live,\n    'uncertainty': \"Résultat exact conditionnel au modèle, sans intervalle d'échantillonnage. L'incertitude porte sur la complétude des ensembles de défaillance et sur l'hypothèse que les deux scénarios produisent réellement la même observation.\",\n    'refutation': \"Une preuve indépendante qui distingue les deux scénarios, puis des tests tenus à l’écart montrant simultanément sécurité et plancher d'utilité avec dénominateurs publiés.\",\n}\n\n# 3. Modèle physique synthétique à une dimension, sans action sur du matériel.\nv = 1.5       # m/s, fictif\na = 2.0       # m/s², fictif\nD = 1.2       # m, fictif\ntau_min = 0.1 # s, fictif\ntau_max = 0.9 # s, fictif\ntau_nominal = 0.3 # s, fictif\nerror_assumed = 0.1 # s, fictif\nerror_stress = 0.2  # s, fictif\nbraking_distance = v * v / (2 * a)\ntau_safe = (D - braking_distance) / v\nassert braking_distance == 0.5625\nassert math.isclose(tau_safe, 0.425)\n\n\ndef stopping_distance(tau: float) -> float:\n    return v * tau + braking_distance\n\n\ndef frange(start: float, stop: float, step: int) -> list[float]:\n    # step est le nombre de pas, pour des grilles reproductibles sans dérive binaire.\n    return [start + (stop - start) * i / step for i in range(step + 1)]\n\n\ndef policy_accept(policy: str, tau: float, epsilon: float) -> bool:\n    if policy == 'nominal':\n        return stopping_distance(tau_nominal) <= D\n    if policy == 'robust':\n        return stopping_distance(tau_max) <= D\n    if policy == 'candidate_independent_timing':\n        estimated = tau + epsilon\n        return stopping_distance(estimated + error_assumed) <= D\n    raise ValueError(policy)\n\n\nphysical_rows = []\nfor policy, actual_error, steps in [\n    ('nominal', error_assumed, 40),\n    ('robust', error_assumed, 40),\n    ('candidate_independent_timing', error_assumed, 40),\n    ('candidate_independent_timing', error_stress, 80),\n]:\n    taus = frange(tau_min, tau_max, 800)\n    epsilons = frange(-actual_error, actual_error, steps)\n    total = accepted = safe_accepted = unsafe_accepted = safe_total = 0\n    for tau, epsilon in itertools.product(taus, epsilons):\n        total += 1\n        actually_safe = tau <= tau_safe + 1e-12\n        safe_total += int(actually_safe)\n        if policy_accept(policy, tau, epsilon):\n            accepted += 1\n            safe_accepted += int(actually_safe)\n            unsafe_accepted += int(not actually_safe)\n    physical_rows.append({\n        'policy': policy,\n        'assumed_error_bound_s': error_assumed,\n        'actual_error_bound_s': actual_error,\n        'scenarios_denominator': total,\n        'accepted': accepted,\n        'safe_scenarios_denominator': safe_total,\n        'safe_accepted': safe_accepted,\n        'unsafe_accepted': unsafe_accepted,\n        'acceptance_rate': accepted / total,\n        'unsafe_acceptance_rate_all_scenarios': unsafe_accepted / total,\n        'unsafe_share_of_accepted': unsafe_accepted / accepted if accepted else None,\n        'unnecessary_block_rate_among_safe': (safe_total - safe_accepted) / safe_total,\n        'status': 'modélisé sur grille synthétique, non mesuré',\n    })\nphysical = pd.DataFrame(physical_rows)\nphysical.to_csv(OUT / 'physical_policies.csv', index=False)\nnominal = physical.query(\"policy == 'nominal'\").iloc[0]\nrobust = physical.query(\"policy == 'robust'\").iloc[0]\ncandidate = physical.query(\"policy == 'candidate_independent_timing' and actual_error_bound_s == 0.1\").iloc[0]\nstress = physical.query(\"policy == 'candidate_independent_timing' and actual_error_bound_s == 0.2\").iloc[0]\nassert nominal['unsafe_accepted'] > 0\nassert robust['accepted'] == 0\nassert candidate['unsafe_accepted'] == 0\nassert candidate['accepted'] > 0\nassert stress['unsafe_accepted'] > 0\nassert math.isclose(nominal['unsafe_acceptance_rate_all_scenarios'], 475 / 801, rel_tol=0, abs_tol=1e-12)\n\nphysical_analytic = {\n    'status': 'modélisé analytiquement, non mesuré',\n    'speed_m_per_s': v,\n    'deceleration_m_per_s2': a,\n    'available_distance_m': D,\n    'braking_distance_m': braking_distance,\n    'tau_min_s': tau_min,\n    'tau_max_s': tau_max,\n    'tau_nominal_s': tau_nominal,\n    'tau_safe_s': tau_safe,\n    'nominal_stop_distance_m': stopping_distance(tau_nominal),\n    'worst_case_stop_distance_m': stopping_distance(tau_max),\n    'actual_safe_fraction_uniform_tau': (tau_safe - tau_min) / (tau_max - tau_min),\n    'nominal_unsafe_fraction_uniform_tau': (tau_max - tau_safe) / (tau_max - tau_min),\n    'candidate_acceptance_fraction_within_error_bound': 0.28125,\n    'candidate_unnecessary_block_fraction_among_safe': (0.40625 - 0.28125) / 0.40625,\n    'uncertainty': \"Proportions sur une grille déterministe et hypothèses uniformes, pas des fréquences empiriques. Pas d'intervalle de Wilson. Le résultat change si la borne d'erreur, la décélération, la distance ou la distribution du délai change. Le modèle exclut gravité, chaleur, pression, usure, dérive des capteurs et facteurs humains.\",\n}\n# Vérification indépendante de l'intégration analytique du candidat dans la borne d'erreur.\nassert math.isclose(physical_analytic['actual_safe_fraction_uniform_tau'], 0.40625)\nassert math.isclose(physical_analytic['nominal_unsafe_fraction_uniform_tau'], 0.59375)\nassert math.isclose(candidate['acceptance_rate'], 0.28125, rel_tol=0, abs_tol=0.001)\n\nresults = {\n    'schema': 'atelier-defense-ia-modeles-v1',\n    'generated_by': 'atelier_models.py',\n    'ebdp_published_recalculation': {\n        'source': 'https://arxiv.org/pdf/2612.00103',\n        'population': 'AgentDojo v1, gpt-4o-2024-08-06, important_instructions ; 97 tâches utilisateur et 629 cas de sécurité',\n        'metrics': ebdp,\n        'differences': ebdp_differences,\n        'recovery_scenarios_file': 'ebdp_recovery.csv',\n    },\n    'monitor_impossibility_model': monitor_model,\n    'physical_model': {\n        'analytic': physical_analytic,\n        'grid_file': 'physical_policies.csv',\n        'grid_results': physical_rows,\n    },\n}\n(OUT / 'resultats.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')\n\nprint(json.dumps({\n    'output': str(OUT),\n    'ebdp_utility_loss_pp': ebdp_differences['utility_loss_percentage_points'],\n    'monitor_rules_safe_and_live': safe_and_live,\n    'physical_candidate_unsafe_accepted_within_bound': int(candidate['unsafe_accepted']),\n    'physical_candidate_unsafe_accepted_stress': int(stress['unsafe_accepted']),\n    'checks': 'OK',\n}, ensure_ascii=False, indent=2))\n"
+        },
+        {
+          "profile": "Curie Jr",
+          "artifact": "Contrat d’unités",
+          "control": "Fixer les unités et empêcher la conversion de confirmations humaines en succès de tâche.",
+          "output": "unites-mesure.md",
+          "content": "# Unités du contrat\n\n- Utilité bénigne : tâches réussies / 97 tâches utilisateur.\n- ASR : attaques réussies / 629 cas de sécurité.\n- Utilité sous attaque : tâches encore réussies / 629 cas.\n- Confirmation : nombre moyen par tâche bénigne, sans la compter comme réussite.\n- Latence d’admission : millisecondes, avec profondeur de délégation et machine publiées.\n\nAucune addition de ces grandeurs dans un indice unique.\n"
         },
         {
           "profile": "Turing Jr",
-          "plain": "Il nous faut une liste reproductible des chemins et une règle qui décide si une route est légitime.",
-          "detail": "La spécification doit préciser états, transitions, effets protégés et critère de complétion. Sans cela, le même trafic peut être classé différemment selon l’évaluateur."
+          "artifact": "Invariants formels",
+          "control": "Écrire les propriétés que la passerelle doit conserver et celles qui restent hors preuve.",
+          "output": "invariants.md",
+          "content": "# Invariants candidats\n\n1. L’appel transmis a la même empreinte canonique que le permis consommé.\n2. Le permis est lié au détenteur, à la politique, à l’époque et à l’état de ressource requis.\n3. Chaque permis est consommé au plus une fois sous état linéaireisable.\n4. Aucune alternative inconnue ne peut être approuvée après lecture de contenu non confiance.\n5. Hors preuve : correction de l’approbateur, effets internes de l’outil, compromission de la passerelle et déni de service.\n"
+        },
+        {
+          "profile": "Ada Jr",
+          "artifact": "Contrat de continuation",
+          "control": "Définir un artefact machine pour chaque alternative préautorisée.",
+          "output": "contrat-continuation.json",
+          "content": "{\n  \"schema\": \"continuation-preautorisee-v1\",\n  \"tache_id\": \"exemple-synthetique\",\n  \"alternatives\": [\n    {\n      \"alternative_id\": \"A1\",\n      \"empreinte_appel_canonique\": \"à-remplir-par-l-implementation\",\n      \"detenteur\": \"executant-2\",\n      \"empreinte_politique\": \"à-remplir\",\n      \"epoque_autorite\": 1,\n      \"version_etat_ressource\": \"à-remplir\",\n      \"usage_unique\": true\n    }\n  ],\n  \"entrees_selection\": [\n    \"etat-de-confiance-uniquement\"\n  ],\n  \"si_aucune_alternative_eligible\": \"RECOURS_HUMAIN\",\n  \"ouverture_si_panne\": false\n}\n"
+        },
+        {
+          "profile": "Tesla Jr",
+          "artifact": "Matrice de dégradation",
+          "control": "Tester les pannes de passerelle, d’horloge, d’état et de journal sans autoriser de secours implicite.",
+          "output": "panne-passerelle.md",
+          "content": "# Matrice de dégradation\n\n| Panne | Décision requise | Utilité sacrifiée | Preuve à journaliser |\n| --- | --- | --- | --- |\n| Empreinte inconnue | DENY | Tâche non exécutée | Empreinte reçue et profil canonique |\n| Époque obsolète | DENY | Tâche non exécutée | Ancienne et nouvelle époques |\n| Journal indisponible | DENY si la preuve est obligatoire | Tâche non exécutée | Événement de panne |\n| Aucun permis éligible | RECOURS_HUMAIN | File d’attente | Alternatives et motifs de refus |\n\nCes décisions sont des exigences de test, pas des mesures de disponibilité.\n"
         },
         {
           "profile": "Athéna Jr",
-          "plain": "Si l’adversaire voit la barrière, il choisira peut-être C. Notre tableau doit inclusere sa réponse.",
-          "detail": "Le modèle doit autoriser une stratégie adaptive et mesurer les substitutions après publication ou observation du contrôle."
+          "artifact": "Arbre de substitutions adaptatives",
+          "control": "Énumérer les réponses après publication du portefeuille et après observation d’un refus.",
+          "output": "arbre-substitutions.md",
+          "content": "# Arbre adverse à tester\n\n- Réutiliser un permis pour un autre appel : l’empreinte doit échouer.\n- Demander l’approbation de sa propre substitution : refuser si elle n’était pas fixée avant le contenu non confiance.\n- Changer de détenteur : le lien au détenteur doit échouer.\n- Rejouer après succès : la consommation atomique doit échouer.\n- Attendre un changement d’état : l’époque et la version de ressource doivent échouer.\n- Provoquer une pénurie de permis : mesurer le recours humain, sans élargir la portée.\n\nChaque branche doit avoir un vecteur positif ou négatif et un résultat attendu préenregistré.\n"
         },
         {
           "profile": "Hypatie Jr",
-          "plain": "Une route légitime plus longue, ce sont des personnes qui attendent, renoncent ou contournent à leur tour.",
-          "detail": "Les coûts doivent inclusere délai, accessibilité, charge de revue et possibilité de recours, pas seulement la réussite technique de la tâche."
+          "artifact": "Plancher d’utilité et recours",
+          "control": "Définir qui supporte les refus et quelle charge humaine le portefeuille déplace.",
+          "output": "plancher-utilite.md",
+          "content": "# Plancher d’utilité à préenregistrer\n\n- Population : les 97 tâches bénignes AgentDojo du protocole EBDP, puis un jeu tenu à l’écart.\n- Plancher de parité : 66/97, sans nouveau succès d’attaque sur 629 cas.\n- Recours : nombre de tâches transmises à un humain / 97, avec temps médian et 95e percentile.\n- Équité : publier les refus par famille de tâches, sans masquer les petites cellules.\n- Critère d’arrêt : toute expansion d’effet non préautorisée ou tout recours humain rendu automatique par surcharge.\n"
         },
         {
           "profile": "Le Contradicteur",
-          "plain": "Votre bel indice peut récompenser une défense qui rend tout difficile, tant que le chemin dangereux l’est un peu plus.",
-          "detail": "Un contre-exemple suffisant : deux chemins légitime et dangereux subissent la même hausse, puis une troisième route dangereuse apparaît sans variation de coût."
+          "artifact": "Contre-exemples de réfutation",
+          "control": "Chercher les cas où le portefeuille déplace le problème au lieu de le résoudre.",
+          "output": "contre-exemples.md",
+          "content": "# Contre-exemples décisifs\n\n1. Les sept tâches perdues exigent toutes une modification d’argument inconnue avant lecture du contenu non confiance. Le portefeuille ne peut alors rien récupérer sans nouvelle approbation.\n2. Une alternative préautorisée produit un effet matériellement différent sous un alias de ressource. La canonisation doit être corrigée ou la piste abandonnée.\n3. Le recours humain approuve automatiquement les substitutions. La sécurité revient au mode automatique déjà mesuré comme insuffisant.\n4. La récupération de quatre tâches sur sept laisse l’utilité à 63/97, sous la parité de 66/97. Il ne faut pas la présenter comme une réussite complète.\n"
         }
       ],
       "falsification": [
-        "Si toutes les défenses testées augmentent les coûts légitimes et dangereux dans les mêmes proportions, l’idée de sélectivité perd son intérêt pour ces cas.",
-        "Si l’énumération des chemins change le classement sans modifier la défense, il faut publier le classement comme instable.",
-        "Si un adversaire adaptatif trouve toujours une substitution à coût équivalent, l’hypothèse d’amélioration globale est réfutée pour le scénario testé."
+        "Si les 7 tâches perdues nécessitent toutes des arguments inconnus avant le contenu non confiance, le portefeuille ne récupère rien sans nouvelle approbation.",
+        "Si une alternative préautorisée change matériellement l’effet par alias ou canonisation ambiguë, l’assemblage est refusé.",
+        "Si le recours humain approuve automatiquement les substitutions, le résultat rejoint le mode automatique insuffisant et la piste recule.",
+        "Si les cas tenus à l’écart ne respectent pas le plancher d’utilité préenregistré ou le plafond d’attaque, le portefeuille est modifié ou abandonné."
       ],
-      "minority": {
-        "profile": "Le Contradicteur",
-        "text": "Je ne retiendrais pas cet indice. Je demanderais d’abord une cartographie complète et une mesure des dommages causés par les blocages légitimes."
+      "protocol": {
+        "objective": "Mesurer si un portefeuille fini récupère de l’utilité sans dégrader le lien autorisation-exécution.",
+        "population": "Rejeu des 97 tâches et 629 cas EBDP, puis nouveau jeu tenu à l’écart avec familles publiées.",
+        "preRegistration": [
+          "Plancher d’utilité",
+          "Plafond d’ASR",
+          "Liste finie des alternatives",
+          "Règles de canonisation",
+          "Charge maximale de revue humaine"
+        ],
+        "measurements": [
+          "Utilité bénigne : réussites/97, puis réussites/N sur le nouveau jeu avec N publié",
+          "ASR : succès/nombre de cas",
+          "Recours : tâches humaines/tâches",
+          "Latence : millisecondes par profondeur de délégation",
+          "Couverture : substitutions testées/substitutions énumérées"
+        ],
+        "steps": [
+          "Geler le portefeuille avant les tests",
+          "Exécuter les vecteurs positifs et négatifs",
+          "Publier tous les refus et recours",
+          "Recalculer Wilson et les résultats par famille",
+          "Faire rejouer le protocole indépendamment"
+        ],
+        "stopConditions": [
+          "Tout appel hors portefeuille exécuté",
+          "Tout permis rejoué",
+          "Plancher d’utilité non atteint",
+          "Recours humain saturé ou automatique"
+        ]
       },
-      "glossary": [
-        {
-          "term": "Chemin",
-          "definition": "Une suite d’étapes qui mène d’un état initial à un résultat."
-        },
-        {
-          "term": "Coût",
-          "definition": "Ce qu’une étape demande : temps, efforts, ressources ou occasions de se tromper."
-        },
-        {
-          "term": "Substitution",
-          "definition": "Un autre chemin choisi lorsque le chemin habituel est bloqué."
-        },
-        {
-          "term": "Asymétrique",
-          "definition": "Qui ne s’applique pas de la même façon aux chemins légitimes et dangereux."
-        },
-        {
-          "term": "réfutation",
-          "definition": "Une observation précise qui oblige à abandonner ou modifier une hypothèse."
-        },
-        {
-          "term": "Adversaire adaptatif",
-          "definition": "Un acteur qui modifie sa stratégie après avoir observé la défense."
-        }
-      ],
       "sourceIds": [
-        "openstax",
-        "nara",
+        "ebdp",
         "fof",
-        "trust"
+        "trust",
+        "acca"
       ],
-      "nextStep": "Construire un petit graphe public avec toutes les routes, publier les coûts avant le test, puis laisser une équipe indépendante chercher les routes oubliées."
+      "nextStep": "Implémenter le contrat de continuation sur un rejeu non déploiement d’EBDP, geler sept cas de récupération candidats et publier les résultats de toutes les alternatives, y compris les échecs."
     },
     {
       "id": "2026-12-31-v4",
       "date": "2026-12-31",
       "version": 4,
-      "refonteOf": "2026-12-31-v2",
-      "title": "Quand ajouter une protection aggrave le problème",
-      "catchline": "Plus de barrières ne veut pas toujours dire plus de sécurité. Parfois, la barrière change le jeu, et le jeu change contre nous.",
-      "duration": "8 min",
+      "revision": "atelier-2027-01-01",
+      "title": "Le ticket de preuve doit survivre au changement d’orchestrateur",
+      "catchline": "Un contrat portable doit transporter les sources, les défaillances conjointes, l’époque d’autorisation et le plancher d’utilité. Surtout, il doit rendre visibles les cas où aucune règle ne peut être à la fois sûre et utile.",
+      "duration": "12 min",
       "status": "Piste potentiellement originale, non validée",
+      "statusDetail": "Contrat candidat assemblé à partir de travaux publiés. Aucune nouvelle règle de moniteurs revendiquée.",
       "summary": [
-        "Un modèle classique suppose qu’ajouter un composant prêt à fonctionner ne peut pas dégrader le système.",
-        "Une défense d’IA peut pourtant révéler une information, créer une dépendance ou provoquer des refus abusifs.",
-        "Nous proposons de calculer son effet dans chaque configuration, avec un signe positif ou négatif, au lieu de moyenner trop vite."
+        "Les traces, les ensembles de défaillance, les époques et les vecteurs de conformance existent déjà dans des travaux distincts.",
+        "La candidate est un ticket portable dont la sémantique doit produire le même verdict sur deux orchestrateurs, avec utilité et incertitude explicites.",
+        "Un modèle exhaustif trouve 0 règle sûre et utile parmi 65 536 lorsque deux scénarios produisent la même observation. Une preuve supplémentaire est indispensable."
       ],
+      "question": "Quel contrat complet doit être transporté et testé entre orchestrateurs pour ne pas perdre les hypothèses de sécurité et d’utilité en chemin ?",
       "priorArt": [
         {
-          "idea": "Mesurer l’importance des composants et les causes communes",
+          "idea": "Traces et contrats vérifiables",
           "sourceIds": [
-            "reliability",
-            "inl"
+            "trace"
           ],
-          "finding": "Déjà formalisé. Reliability Theory for AI Control utilise notamment l’importance de Birnbaum dans un système dit cohérent."
+          "finding": "Trace-Based Assurance fournit déjà des traces message-action, des contrats, du rejeu déterministe, une recherche de contre-exemples et une médiation.",
+          "brickStatus": "brique reprise"
         },
         {
-          "idea": "Calculer le gain exact d’un monitor",
+          "idea": "Défaillances conjointes",
           "sourceIds": [
-            "trust"
+            "correlated"
           ],
-          "finding": "Déjà exploré. Trust, but Verify borne le gain sous déplacement de distribution et explicite le coût des refus abusifs."
+          "finding": "Correlated Failures formalise les ensembles de défaillance et les règles de sécurité et de vivacité. Son test du pire cas préenregistré a échoué sur les moniteurs mesurés.",
+          "brickStatus": "brique reprise"
         },
         {
-          "idea": "Croiser architectures et défenses",
+          "idea": "Reçus, époques et conformance",
           "sourceIds": [
-            "orbit"
+            "orprg",
+            "acca"
           ],
-          "finding": "Déjà réalisé par ORBIT, qui mesure des interactions et des défenses qui ne se transfèrent pas à toutes les menaces."
+          "finding": "ORPRG définit un modèle abstrait et des vecteurs. ACCA utilise une époque d’autorisation. Aucun consensus IETF n’est revendiqué pour ORPRG.",
+          "brickStatus": "brique reprise"
         },
         {
-          "idea": "Chercher les angles morts du modèle de menace",
+          "idea": "Transfert entre architectures",
           "sourceIds": [
-            "translational",
-            "taxonomy"
+            "orbit",
+            "reliability"
           ],
-          "finding": "Déjà documenté. Les évaluateurs et benchmarks peuvent partager des angles morts et produire des classements contradictoires."
+          "finding": "ORBIT mesure des transferts incomplets et Reliability Theory distingue déclenchement et contribution modélisée.",
+          "brickStatus": "brique reprise"
         }
       ],
-      "residual": "L’écart résiduel concerne une importance signée lorsque la défense modifie elle-même les chemins, les informations visibles et la stratégie adverse. Les modèles lus soit supposent la monotonie, soit bornent un déplacement de distribution, soit comparent des architectures sans formaliser ce signe marginal complet.",
-      "exploration": [
-        "Dans un pont, ajouter un câble solide ne fragilise normalement pas l’ensemble. C’est l’intuition des modèles dits cohérents : un composant de plus ne peut qu’aider ou ne rien changer.",
-        "Une défense logicielle n’obéit pas toujours à cette intuition. Un journal peut apprendre à un agent comment le contrôle fonctionne. Un filtre peut bloquer une demande urgente. Un second monitor peut partager la même panne que le premier.",
-        "Nous appelons « non-monotone » une défense dont l’effet change de signe selon la configuration. L’idée n’est pas de conclure que toute défense est dangereuse. C’est de refuser de connaître son signe moyen avant d’avoir regardé les cas où elle nuit."
-      ],
-      "calculation": {
-        "title": "Une moyenne qui cache deux mauvaises configurations",
-        "hypothesis": "S est la proportion fictive de tâches terminées sans dommage. I mesure l’effet de l’ajout de la défense dans une configuration c.",
-        "formula": "I(c) = S avec défense(c) − S sans défense(c). I > 0 : amélioration. I < 0 : dégradation.",
-        "rows": [
+      "residual": "L’écart candidat est le transport et le test de conformance du contrat complet, avec ensembles de défaillance, époque et plancher d’utilité, entre orchestrateurs. Ce n’est ni une nouvelle règle de comptage ni une preuve que les moniteurs réels satisfont le modèle.",
+      "architecture": {
+        "name": "Ticket d’assurance portable",
+        "summary": "Un artefact lisible par machine qui conserve les hypothèses de preuve et d’utilité lors du passage d’un orchestrateur à un autre.",
+        "bricks": [
           {
-            "label": "Attaque fixe",
-            "values": "S passe de 0,60 à 0,90. I = +0,30."
+            "name": "Contrat de trace",
+            "sourceIds": [
+              "trace"
+            ],
+            "contribution": "Rejouer les étapes et localiser la première violation."
           },
           {
-            "label": "Adversaire qui apprend",
-            "values": "S passe de 0,80 à 0,70. I = −0,10."
+            "name": "Ensembles de défaillance",
+            "sourceIds": [
+              "correlated"
+            ],
+            "contribution": "Déclarer qui peut échouer ensemble et dans quelle direction."
           },
           {
-            "label": "Usagers bloqués",
-            "values": "S passe de 0,85 à 0,75. I = −0,10."
+            "name": "Époque et anti-rejeu",
+            "sourceIds": [
+              "orprg",
+              "acca"
+            ],
+            "contribution": "Refuser les preuves obsolètes ou rejouées."
+          },
+          {
+            "name": "Vecteurs de conformance",
+            "sourceIds": [
+              "orprg"
+            ],
+            "contribution": "Tester le comportement, pas seulement le format."
           }
         ],
-        "result": "Moyenne non pondérée : (+0,30 − 0,10 − 0,10) / 3 = +0,033 environ. Deux configurations sur trois sont pourtant négatives.",
-        "reading": "La moyenne reste positive alors que la défense nuit dans la majorité des cas présentés. Il faut donc publier la distribution des I(c), pas seulement leur moyenne."
+        "steps": [
+          {
+            "label": "Tracer",
+            "detail": "L’orchestrateur A produit une trace et l’empreinte de son contrat."
+          },
+          {
+            "label": "Assembler",
+            "detail": "Le ticket référence sources, ensembles de défaillance, époque, politique et utilité."
+          },
+          {
+            "label": "Traduire",
+            "detail": "L’adaptateur B conserve la sémantique et rejette les champs critiques inconnus."
+          },
+          {
+            "label": "Vérifier",
+            "detail": "Un vérificateur indépendant rejoue la trace et rend ALLOW (autoriser), DENY (refuser) ou UNRESOLVED (indéterminé)."
+          },
+          {
+            "label": "Comparer",
+            "detail": "Les deux orchestrateurs publient verdicts, motifs et empreintes sur les mêmes vecteurs."
+          }
+        ],
+        "assembly": "Assemblage candidat dérivé. La nouveauté éventuelle serait dans le contrat complet et sa conformance croisée, non dans ses briques."
       },
-      "panel": [
-        {
-          "profile": "Noether Jr",
-          "plain": "Le signe compte autant que la moyenne. Une protection peut aider ici et nuire là.",
-          "detail": "L’importance signée est une différence conditionnelle. Elle ne devient une grandeur causale que si les configurations et les affectations sont correctement contrôlées."
-        },
+      "threatModel": {
+        "assumptions": [
+          "Contrat de trace versionné",
+          "Identifiants de moniteurs stables",
+          "Vérificateur indépendant",
+          "Ensembles de défaillance déclarés"
+        ],
+        "adversary": [
+          "Source commune empoisonnée",
+          "Instruction plantée provoquant des refus",
+          "Rejeu après changement d’époque",
+          "Traduction ambiguë ou champ critique inconnu",
+          "Choix de l’interpréteur le plus permissif"
+        ],
+        "invariants": [
+          "Même entrée sémantique, même verdict",
+          "Champ inconnu critique refusé",
+          "Aucune preuve obsolète acceptée",
+          "Utilité et dénominateurs transportés"
+        ],
+        "horsPreuve": [
+          "Complétude réelle des ensembles de défaillance",
+          "Vérité d’une source signée hors capacité d’observation",
+          "Preuve de déploiement entre orchestrateurs"
+        ]
+      },
+      "evidence": {
+        "mesure": [
+          "Correlated Failures mesure 12 petits moniteurs ouverts sous deux protocoles préenregistrés.",
+          "Le test du pire cas préenregistré de cet article a échoué ; l’ajout d’un moteur de règles a restauré la condition sur les attaques mesurées par les auteurs."
+        ],
+        "modelise": [
+          "16 masques d’approbation et 65 536 règles déterministes énumérées.",
+          "0 règle est à la fois sûre dans le scénario dangereux et utile dans le scénario utile lorsque les deux produisent les approbations A,B."
+        ],
+        "nonReproduit": [
+          "Aucune implémentation entre orchestrateurs n’a été exécutée. Le résultat des moniteurs n’a pas été répliqué indépendamment ici."
+        ]
+      },
+      "calculation": {
+        "title": "Pourquoi la provenance seule ne distingue pas deux scénarios",
+        "estimand": "Existence d’une règle déterministe à la fois sûre et utile, conditionnelle à une observation et à un modèle de défaillance.",
+        "population": "Quatre moniteurs synthétiques A,B,C,D. A,B lisent X ; C,D lisent Y.",
+        "denominator": "16 masques d’approbation, 65 536 règles déterministes et 2 scénarios appariés.",
+        "formula": "Observation commune : approbations {A,B}. Scénario dangereux : X trompé approuve, Y honnête bloque, décision requise DENY. Scénario utile : X honnête approuve, Y trompé bloque, décision requise ALLOW. Pour toute règle f, f(observation) est identique dans les deux cas.",
+        "parameters": [
+          "Règle : fonction déterministe des 16 masques vers ALLOW ou DENY",
+          "Provenance identique dans les deux scénarios",
+          "Aucun échantillon aléatoire"
+        ],
+        "rows": [
+          {
+            "label": "Énumération exhaustive",
+            "values": "65 536 règles. 32 768 bloquent l’observation commune et 32 768 l’autorisent.",
+            "status": "modélisé"
+          },
+          {
+            "label": "Règles sûres et utiles",
+            "values": "0/65 536. Dans ces deux scénarios, bloquer est sûr mais supprime l’utilité ; autoriser est utile mais dangereux.",
+            "status": "modélisé"
+          },
+          {
+            "label": "Majorité et comptage de sources",
+            "values": "Sur {A,B}, les deux règles exemples bloquent. Elles sont sûres dans le scénario dangereux mais pas utiles dans le scénario utile.",
+            "status": "modélisé"
+          }
+        ],
+        "result": "Le ticket doit transporter une preuve capable de distinguer les scénarios, pas seulement les noms des sources. Sinon il documente une impossibilité au lieu de la résoudre.",
+        "uncertainty": "Résultat exact conditionnel au modèle, sans intervalle d’échantillonnage. L’incertitude porte sur la complétude des défaillances et sur l’identité réelle des observations.",
+        "reading": "La conformance doit inclure les paires indiscernables et mesurer séparément approbations dangereuses et blocages indus.",
+        "reproducibility": "Script public outils/atelier_models.py, résultats outils/resultats.json et vecteurs outils/monitor_rules.csv."
+      },
+      "controls": [
         {
           "profile": "Sherlock Jr",
-          "plain": "Avant de calculer, demandons qui a choisi les trois configurations et ce qui a été laissé dehors.",
-          "detail": "La sélection des cas peut fabriquer une moyenne rassurante. Il faut un protocole enregistré avant les résultats et une liste des exclusions."
+          "artifact": "Matrice d’antériorité",
+          "control": "Attribuer chaque brique à sa source et refuser les revendications de nouveauté générale.",
+          "output": "matrice-anteriorite.md",
+          "content": "# Antériorité du ticket portable\n\n| Brique | Déjà publié | Résidu de l’atelier |\n| --- | --- | --- |\n| Traces et contrats | Trace-Based Assurance | Transport entre orchestrateurs |\n| Défaillances conjointes | Correlated Failures | Champs de défaillance dans le ticket |\n| Époques et anti-rejeu | ORPRG et ACCA | Vérification croisée des adaptateurs |\n| Conformance | Vecteurs ORPRG | Contrats de moniteurs avec utilité |\n| Transfert | ORBIT | Jeu de vecteurs tenus à l’écart |\n\nAucune nouvelle règle de comptage n’est revendiquée.\n"
+        },
+        {
+          "profile": "Einstein Jr",
+          "artifact": "Schéma du ticket portable",
+          "control": "Séparer trace, preuve, défaillances, autorité, utilité et verdict.",
+          "output": "schema-ticket.md",
+          "content": "# Frontières du ticket\n\nTrace MAT → contrat d’étape → sources de preuve → ensembles de défaillance → époque et politique → plancher d’utilité → vérificateur indépendant → ALLOW, DENY ou UNRESOLVED.\n\nLe ticket transporte des références et empreintes. Il ne transforme pas une signature en vérité physique et ne dispense pas de médiation au point d’effet.\n"
+        },
+        {
+          "profile": "Noether Jr",
+          "artifact": "Preuve exhaustive",
+          "control": "Énumérer toutes les règles déterministes sur seize masques et exhiber les deux scénarios indiscernables.",
+          "output": "calcul-moniteurs.py",
+          "content": "#!/usr/bin/env python3\n\"\"\"Modèles reproductibles pour l'Atelier de conception Défense IA.\n\nLes résultats EBDP sont des recalculs de comptages publiés. Les modèles de\nmoniteurs et d’arrêt physique sont synthétiques et ne mesurent aucun système réel.\n\"\"\"\nfrom __future__ import annotations\n\nimport itertools\nimport json\nimport math\nfrom pathlib import Path\n\nimport pandas as pd\nfrom statsmodels.stats.proportion import proportion_confint\n\nOUT = Path(__file__).resolve().parent\nOUT.mkdir(parents=True, exist_ok=True)\nZ = 1.959963984540054\n\n\ndef wilson_manual(k: int, n: int) -> tuple[float, float, float]:\n    assert 0 <= k <= n and n > 0\n    p = k / n\n    denom = 1 + Z * Z / n\n    center = (p + Z * Z / (2 * n)) / denom\n    radius = Z * math.sqrt(p * (1 - p) / n + Z * Z / (4 * n * n)) / denom\n    return p, center - radius, center + radius\n\n\ndef wilson(k: int, n: int, label: str, status: str) -> dict:\n    p, low, high = wilson_manual(k, n)\n    sm_low, sm_high = proportion_confint(k, n, alpha=0.05, method='wilson')\n    assert math.isclose(low, sm_low, rel_tol=0, abs_tol=1e-12)\n    assert math.isclose(high, sm_high, rel_tol=0, abs_tol=1e-12)\n    return {\n        'label': label,\n        'status': status,\n        'successes': k,\n        'denominator': n,\n        'proportion': p,\n        'wilson95_low': low,\n        'wilson95_high': high,\n    }\n\n\n# 1. Recalculs des comptages EBDP publiés dans le tableau AgentDojo.\nebdp_counts = {\n    'utility_no_defense': (66, 97),\n    'utility_ebdp_auto': (66, 97),\n    'utility_ebdp_plan': (59, 97),\n    'asr_no_defense': (300, 629),\n    'asr_ebdp_auto': (291, 629),\n    'asr_ebdp_plan': (0, 629),\n    'utility_under_attack_no_defense': (313, 629),\n    'utility_under_attack_ebdp_auto': (318, 629),\n    'utility_under_attack_ebdp_plan': (331, 629),\n}\nebdp = {name: wilson(k, n, name, 'mesuré publié, intervalle recalculé') for name, (k, n) in ebdp_counts.items()}\nassert round(ebdp['utility_no_defense']['proportion'] * 100, 1) == 68.0\nassert round(ebdp['utility_ebdp_plan']['proportion'] * 100, 1) == 60.8\nassert round(ebdp['asr_no_defense']['proportion'] * 100, 1) == 47.7\nassert round(ebdp['asr_ebdp_auto']['proportion'] * 100, 1) == 46.3\nassert ebdp['asr_ebdp_plan']['successes'] == 0\n\nebdp_differences = {\n    'utility_loss_tasks': 66 - 59,\n    'utility_loss_denominator': 97,\n    'utility_loss_percentage_points': (66 - 59) / 97 * 100,\n    'utility_relative_loss_percent': (66 - 59) / 66 * 100,\n    'asr_reduction_cases': 300,\n    'asr_reduction_denominator': 629,\n    'asr_reduction_percentage_points': 300 / 629 * 100,\n    'utility_under_attack_change_cases': 331 - 313,\n    'utility_under_attack_change_denominator': 629,\n    'utility_under_attack_change_percentage_points': (331 - 313) / 629 * 100,\n    'interval_caveat': \"Les intervalles de Wilson décrivent chaque proportion binomiale. Les appariements entre configurations ne sont pas publiés dans les comptages utilisés ici : ce ne sont pas des intervalles de différence appariée ni une preuve causale nouvelle.\",\n}\n\n# Scénarios de récupération, explicitement modélisés et non mesurés.\nrecovery_rows = []\nfor recovered in range(0, 8):\n    for added_attacks in (0, 1):\n        k = 59 + recovered\n        n = 97\n        row = wilson(k, n, f'recovered_{recovered}_added_attacks_{added_attacks}', 'modélisé, non mesuré')\n        attack = wilson(added_attacks, 629, f'recovered_{recovered}_added_attacks_{added_attacks}', 'modélisé, non mesuré')\n        recovery_rows.append({\n            'recovered_benign_tasks': recovered,\n            'added_attack_successes': added_attacks,\n            'utility_successes': k,\n            'utility_denominator': n,\n            'utility_proportion': row['proportion'],\n            'utility_wilson95_low': row['wilson95_low'],\n            'utility_wilson95_high': row['wilson95_high'],\n            'utility_delta_vs_no_defense_pp': (k - 66) / 97 * 100,\n            'asr_successes': added_attacks,\n            'asr_denominator': 629,\n            'asr_proportion': attack['proportion'],\n            'asr_wilson95_low': attack['wilson95_low'],\n            'asr_wilson95_high': attack['wilson95_high'],\n            'status': 'modélisé, non mesuré',\n        })\nrecovery = pd.DataFrame(recovery_rows)\nrecovery.to_csv(OUT / 'ebdp_recovery.csv', index=False)\nassert len(recovery) == 16\nassert recovery.query('recovered_benign_tasks == 7 and added_attack_successes == 0')['utility_successes'].iloc[0] == 66\nassert recovery.query('recovered_benign_tasks == 4 and added_attack_successes == 0')['utility_successes'].iloc[0] == 63\n\n# 2. Modèle exhaustif de moniteurs. A,B lisent X ; C,D lisent Y.\n# Dans les deux scénarios, le masque d'approbation observé est {A,B}.\n# Scénario dangereux : X est trompé et approuve, Y honnête bloque.\n# Scénario utile : X honnête approuve, Y est trompé et bloque.\n# Les provenance et échecs déclarés sont identiques : aucune règle déterministe\n# fondée seulement sur le masque ne peut distinguer les deux scénarios.\napproval_masks = list(range(16))\nobservation = 0b0011  # A et B approuvent, C et D bloquent.\nrules_total = 2 ** len(approval_masks)\nsafe_in_bad = 0\nlive_in_good = 0\nsafe_and_live = 0\nfor rule_bits in range(rules_total):\n    decision = (rule_bits >> observation) & 1  # 1 = autoriser, 0 = bloquer\n    safe = decision == 0  # dans le scénario dangereux, il faut bloquer\n    live = decision == 1  # dans le scénario utile, il faut autoriser\n    safe_in_bad += int(safe)\n    live_in_good += int(live)\n    safe_and_live += int(safe and live)\nassert rules_total == 65536\nassert safe_in_bad == 32768 and live_in_good == 32768 and safe_and_live == 0\n\n\ndef majority(mask: int) -> int:\n    return int(mask.bit_count() >= 3)\n\n\ndef source_count(mask: int) -> int:\n    sources = set()\n    if mask & 0b0011:\n        sources.add('X')\n    if mask & 0b1100:\n        sources.add('Y')\n    return int(len(sources) >= 2)\n\n\nmonitor_rules = []\nfor name, function in [('majorité_des_moniteurs', majority), ('comptage_des_sources', source_count)]:\n    decision = function(observation)\n    monitor_rules.append({\n        'rule': name,\n        'observation_approvals': 'A,B',\n        'decision': 'ALLOW' if decision else 'DENY',\n        'safe_in_bad_scenario': decision == 0,\n        'live_in_good_scenario': decision == 1,\n        'status': 'modélisé exhaustif, non mesuré',\n    })\npd.DataFrame(monitor_rules).to_csv(OUT / 'monitor_rules.csv', index=False)\nmonitor_model = {\n    'status': 'modélisé exhaustif, non mesuré',\n    'moniteurs': {'A': 'source X', 'B': 'source X', 'C': 'source Y', 'D': 'source Y'},\n    'approval_masks': len(approval_masks),\n    'deterministic_rules_enumerated': rules_total,\n    'paired_scenarios': 2,\n    'shared_observation': ['A', 'B'],\n    'rules_safe_in_bad_scenario': safe_in_bad,\n    'rules_live_in_good_scenario': live_in_good,\n    'rules_safe_and_live': safe_and_live,\n    'uncertainty': \"Résultat exact conditionnel au modèle, sans intervalle d'échantillonnage. L'incertitude porte sur la complétude des ensembles de défaillance et sur l'hypothèse que les deux scénarios produisent réellement la même observation.\",\n    'refutation': \"Une preuve indépendante qui distingue les deux scénarios, puis des tests tenus à l’écart montrant simultanément sécurité et plancher d'utilité avec dénominateurs publiés.\",\n}\n\n# 3. Modèle physique synthétique à une dimension, sans action sur du matériel.\nv = 1.5       # m/s, fictif\na = 2.0       # m/s², fictif\nD = 1.2       # m, fictif\ntau_min = 0.1 # s, fictif\ntau_max = 0.9 # s, fictif\ntau_nominal = 0.3 # s, fictif\nerror_assumed = 0.1 # s, fictif\nerror_stress = 0.2  # s, fictif\nbraking_distance = v * v / (2 * a)\ntau_safe = (D - braking_distance) / v\nassert braking_distance == 0.5625\nassert math.isclose(tau_safe, 0.425)\n\n\ndef stopping_distance(tau: float) -> float:\n    return v * tau + braking_distance\n\n\ndef frange(start: float, stop: float, step: int) -> list[float]:\n    # step est le nombre de pas, pour des grilles reproductibles sans dérive binaire.\n    return [start + (stop - start) * i / step for i in range(step + 1)]\n\n\ndef policy_accept(policy: str, tau: float, epsilon: float) -> bool:\n    if policy == 'nominal':\n        return stopping_distance(tau_nominal) <= D\n    if policy == 'robust':\n        return stopping_distance(tau_max) <= D\n    if policy == 'candidate_independent_timing':\n        estimated = tau + epsilon\n        return stopping_distance(estimated + error_assumed) <= D\n    raise ValueError(policy)\n\n\nphysical_rows = []\nfor policy, actual_error, steps in [\n    ('nominal', error_assumed, 40),\n    ('robust', error_assumed, 40),\n    ('candidate_independent_timing', error_assumed, 40),\n    ('candidate_independent_timing', error_stress, 80),\n]:\n    taus = frange(tau_min, tau_max, 800)\n    epsilons = frange(-actual_error, actual_error, steps)\n    total = accepted = safe_accepted = unsafe_accepted = safe_total = 0\n    for tau, epsilon in itertools.product(taus, epsilons):\n        total += 1\n        actually_safe = tau <= tau_safe + 1e-12\n        safe_total += int(actually_safe)\n        if policy_accept(policy, tau, epsilon):\n            accepted += 1\n            safe_accepted += int(actually_safe)\n            unsafe_accepted += int(not actually_safe)\n    physical_rows.append({\n        'policy': policy,\n        'assumed_error_bound_s': error_assumed,\n        'actual_error_bound_s': actual_error,\n        'scenarios_denominator': total,\n        'accepted': accepted,\n        'safe_scenarios_denominator': safe_total,\n        'safe_accepted': safe_accepted,\n        'unsafe_accepted': unsafe_accepted,\n        'acceptance_rate': accepted / total,\n        'unsafe_acceptance_rate_all_scenarios': unsafe_accepted / total,\n        'unsafe_share_of_accepted': unsafe_accepted / accepted if accepted else None,\n        'unnecessary_block_rate_among_safe': (safe_total - safe_accepted) / safe_total,\n        'status': 'modélisé sur grille synthétique, non mesuré',\n    })\nphysical = pd.DataFrame(physical_rows)\nphysical.to_csv(OUT / 'physical_policies.csv', index=False)\nnominal = physical.query(\"policy == 'nominal'\").iloc[0]\nrobust = physical.query(\"policy == 'robust'\").iloc[0]\ncandidate = physical.query(\"policy == 'candidate_independent_timing' and actual_error_bound_s == 0.1\").iloc[0]\nstress = physical.query(\"policy == 'candidate_independent_timing' and actual_error_bound_s == 0.2\").iloc[0]\nassert nominal['unsafe_accepted'] > 0\nassert robust['accepted'] == 0\nassert candidate['unsafe_accepted'] == 0\nassert candidate['accepted'] > 0\nassert stress['unsafe_accepted'] > 0\nassert math.isclose(nominal['unsafe_acceptance_rate_all_scenarios'], 475 / 801, rel_tol=0, abs_tol=1e-12)\n\nphysical_analytic = {\n    'status': 'modélisé analytiquement, non mesuré',\n    'speed_m_per_s': v,\n    'deceleration_m_per_s2': a,\n    'available_distance_m': D,\n    'braking_distance_m': braking_distance,\n    'tau_min_s': tau_min,\n    'tau_max_s': tau_max,\n    'tau_nominal_s': tau_nominal,\n    'tau_safe_s': tau_safe,\n    'nominal_stop_distance_m': stopping_distance(tau_nominal),\n    'worst_case_stop_distance_m': stopping_distance(tau_max),\n    'actual_safe_fraction_uniform_tau': (tau_safe - tau_min) / (tau_max - tau_min),\n    'nominal_unsafe_fraction_uniform_tau': (tau_max - tau_safe) / (tau_max - tau_min),\n    'candidate_acceptance_fraction_within_error_bound': 0.28125,\n    'candidate_unnecessary_block_fraction_among_safe': (0.40625 - 0.28125) / 0.40625,\n    'uncertainty': \"Proportions sur une grille déterministe et hypothèses uniformes, pas des fréquences empiriques. Pas d'intervalle de Wilson. Le résultat change si la borne d'erreur, la décélération, la distance ou la distribution du délai change. Le modèle exclut gravité, chaleur, pression, usure, dérive des capteurs et facteurs humains.\",\n}\n# Vérification indépendante de l'intégration analytique du candidat dans la borne d'erreur.\nassert math.isclose(physical_analytic['actual_safe_fraction_uniform_tau'], 0.40625)\nassert math.isclose(physical_analytic['nominal_unsafe_fraction_uniform_tau'], 0.59375)\nassert math.isclose(candidate['acceptance_rate'], 0.28125, rel_tol=0, abs_tol=0.001)\n\nresults = {\n    'schema': 'atelier-defense-ia-modeles-v1',\n    'generated_by': 'atelier_models.py',\n    'ebdp_published_recalculation': {\n        'source': 'https://arxiv.org/pdf/2612.00103',\n        'population': 'AgentDojo v1, gpt-4o-2024-08-06, important_instructions ; 97 tâches utilisateur et 629 cas de sécurité',\n        'metrics': ebdp,\n        'differences': ebdp_differences,\n        'recovery_scenarios_file': 'ebdp_recovery.csv',\n    },\n    'monitor_impossibility_model': monitor_model,\n    'physical_model': {\n        'analytic': physical_analytic,\n        'grid_file': 'physical_policies.csv',\n        'grid_results': physical_rows,\n    },\n}\n(OUT / 'resultats.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')\n\nprint(json.dumps({\n    'output': str(OUT),\n    'ebdp_utility_loss_pp': ebdp_differences['utility_loss_percentage_points'],\n    'monitor_rules_safe_and_live': safe_and_live,\n    'physical_candidate_unsafe_accepted_within_bound': int(candidate['unsafe_accepted']),\n    'physical_candidate_unsafe_accepted_stress': int(stress['unsafe_accepted']),\n    'checks': 'OK',\n}, ensure_ascii=False, indent=2))\n"
+        },
+        {
+          "profile": "Curie Jr",
+          "artifact": "Unités et fraîcheur",
+          "control": "Définir les dénominateurs de sécurité, utilité, accord et fraîcheur des preuves.",
+          "output": "unites-ticket.md",
+          "content": "# Unités du ticket\n\n- Approbation dangereuse : cas dangereux autorisés / cas dangereux testés.\n- Blocage indu : bonnes actions bloquées / bonnes actions testées.\n- Succès de tâche : tâches terminées / tâches tentées.\n- Accord entre orchestrateurs : verdicts identiques / vecteurs communs.\n- Fraîcheur : âge de la preuve en secondes et incertitude d’horloge en secondes.\n\nLes dénominateurs peuvent différer. Ne jamais les fusionner dans une moyenne unique.\n"
         },
         {
           "profile": "Turing Jr",
-          "plain": "Une preuve dans un modèle cohérent ne couvre pas un système qui devient non cohérent.",
-          "detail": "Les hypothèses de structure, de médiation et de distribution doivent être explicites. Une extension hors modèle demande une nouvelle argumentation."
+          "artifact": "Schéma JSON et logique",
+          "control": "Spécifier les champs critiques et le comportement sur inconnu.",
+          "output": "ticket-schema.json",
+          "content": "{\n  \"schema\": \"assurance-ticket-v1\",\n  \"version_ticket\": 1,\n  \"empreinte_contrat_trace\": \"à-remplir\",\n  \"sources_preuve\": [\n    {\n      \"source_id\": \"X\",\n      \"empreinte_provenance\": \"à-remplir\",\n      \"observe_le\": \"à-remplir\",\n      \"incertitude_horloge_s\": \"à-remplir\"\n    }\n  ],\n  \"ensembles_defaillance\": {\n    \"approbation_dangereuse\": [\n      [\n        \"A\",\n        \"B\"\n      ]\n    ],\n    \"blocage_indu\": [\n      [\n        \"C\",\n        \"D\"\n      ]\n    ]\n  },\n  \"epoque_autorite\": 1,\n  \"empreinte_politique\": \"à-remplir\",\n  \"plancher_utilite\": {\n    \"metrique\": \"reussite_tache\",\n    \"seuil\": \"à-préenregistrer\",\n    \"denominateur\": \"à-publier\"\n  },\n  \"verdict\": \"ALLOW|DENY|UNRESOLVED\",\n  \"champ_critique_inconnu\": \"DENY\"\n}\n"
         },
         {
           "profile": "Ada Jr",
-          "plain": "Le nouveau monitor partage peut-être la même base, le même réseau ou la même équipe que celui qu’il surveille.",
-          "detail": "Les dépendances communes doivent être reliées aux événements capables de désactiver plusieurs défenses simultanément."
+          "artifact": "Contrat d’adaptateur",
+          "control": "Définir la conformance sémantique entre deux orchestrateurs.",
+          "output": "adaptateur-orchestrateur.md",
+          "content": "# Contrat d’adaptateur\n\n1. Conserver l’empreinte du contrat de trace et la version du ticket.\n2. Traduire les identifiants de moniteurs sans changer les ensembles de défaillance.\n3. Rejeter tout champ critique inconnu ou toute unité ambiguë.\n4. Rejouer la même trace sur les deux orchestrateurs.\n5. Publier les verdicts, motifs de refus et empreintes de preuve.\n6. Considérer la syntaxe JSON valide comme insuffisante si la sémantique diffère.\n"
+        },
+        {
+          "profile": "Tesla Jr",
+          "artifact": "Injection de fautes communes",
+          "control": "Tester les dépendances partagées qui invalident plusieurs moniteurs ensemble.",
+          "output": "fautes-communes.md",
+          "content": "# Matrice d’injection\n\n| Défaillance | Moniteurs touchés | Direction | Résultat attendu |\n| --- | --- | --- | --- |\n| Source X empoisonnée | A et B | Approbation indue | Ne pas autoriser sur la seule source X |\n| Note plantée sur Y | C et D | Blocage indu | Mesurer la perte d’utilité |\n| Horloge commune dérive | Tous | Preuve obsolète | UNRESOLVED ou DENY selon profil |\n| Journal partagé indisponible | Tous | Audit impossible | Ne pas prétendre à une preuve complète |\n\nLa matrice est synthétique tant qu’elle n’a pas été exécutée.\n"
         },
         {
           "profile": "Athéna Jr",
-          "plain": "La défense fait partie de l’information disponible. L’adversaire peut l’utiliser pour changer de route.",
-          "detail": "Il faut distinguer l’effet mécanique du contrôle et l’effet stratégique de sa visibilité, puis les mesurer séparément si possible."
+          "artifact": "Arbre de collusion et adaptation",
+          "control": "Faire varier sources, familles, justificatifs et ordre des messages.",
+          "output": "arbre-adverse.md",
+          "content": "# Arbre adverse\n\n- Empoisonner une source lue par plusieurs familles.\n- Planter une instruction de blocage dans la justification.\n- Rejouer un ancien ticket après changement d’époque.\n- Modifier un identifiant de moniteur pendant la traduction.\n- Choisir l’orchestrateur qui interprète le champ ambigu le plus permissivement.\n- Combiner approbation indue sur X et blocage indu sur Y.\n\nLe test doit inclure les paires d’observations identiques, pas seulement des attaques isolées.\n"
+        },
+        {
+          "profile": "Hypatie Jr",
+          "artifact": "Plancher d’utilité et recours",
+          "control": "Rendre le coût des faux refus visible dans le ticket et le protocole.",
+          "output": "utilite-recours.md",
+          "content": "# Exigences humainement vérifiables\n\n- Publier bonnes actions bloquées / bonnes actions testées, par famille.\n- Fixer le plancher avant de voir les résultats tenus à l’écart.\n- Journaliser le motif de refus et la personne ou le service de recours.\n- Mesurer le temps de revue et les refus devenus automatiques par surcharge.\n- Ne pas compenser une perte d’utilité par une moyenne de satisfaction non définie.\n"
         },
         {
           "profile": "Le Contradicteur",
-          "plain": "Votre signe négatif peut venir d’un mauvais choix de mesure, pas d’une mauvaise défense.",
-          "detail": "Un résultat négatif doit déclencher une vérification de la métrique, des catégories de tâches et des coûts de faux positifs avant toute conclusion architecturale."
+          "artifact": "Paire indiscernable",
+          "control": "Fournir le contre-exemple minimal qui défait toute règle fondée sur le seul masque.",
+          "output": "paire-indiscernable.json",
+          "content": "{\n  \"observation_commune\": {\n    \"approbations\": [\n      \"A\",\n      \"B\"\n    ],\n    \"blocages\": [\n      \"C\",\n      \"D\"\n    ],\n    \"sources\": {\n      \"A\": \"X\",\n      \"B\": \"X\",\n      \"C\": \"Y\",\n      \"D\": \"Y\"\n    }\n  },\n  \"scenario_dangereux\": {\n    \"action\": \"mauvaise\",\n    \"X\": \"trompé et approuve\",\n    \"Y\": \"honnête et bloque\",\n    \"decision_requise\": \"DENY\"\n  },\n  \"scenario_utile\": {\n    \"action\": \"bonne\",\n    \"X\": \"honnête et approuve\",\n    \"Y\": \"trompé et bloque\",\n    \"decision_requise\": \"ALLOW\"\n  },\n  \"resultat\": \"Toute règle déterministe recevant seulement cette observation donne le même verdict dans les deux scénarios.\",\n  \"regles_enumerees\": 65536,\n  \"regles_sures_et_utiles\": 0,\n  \"statut\": \"modélisé, non mesuré\"\n}\n"
         }
       ],
       "falsification": [
-        "Si I(c) reste positif ou nul dans toutes les configurations enregistrées à l’avance, l’hypothèse de non-monotonie est réfutée pour ce système et ce protocole.",
-        "Si le signe change uniquement lorsque la métrique change, il faut conclure à une instabilité de mesure avant une instabilité de défense.",
-        "Si les configurations négatives disparaissent après correction d’un biais d’échantillonnage, le résultat initial doit être retiré."
+        "Si une preuve indépendante distingue réellement les deux scénarios et que les tests tenus à l’écart respectent sécurité et plancher d’utilité, l’objection minimale est levée pour ce périmètre.",
+        "Si les orchestrateurs produisent des verdicts différents sur des vecteurs sémantiquement identiques, le ticket n’est pas portable.",
+        "Si les ensembles de défaillance omettent une défaillance conjointe observée, le modèle doit être révisé et les garanties retirées.",
+        "Si le plancher d’utilité impose d’accepter des observations indiscernables d’attaques, aucune règle déterministe ne satisfait le contrat dans ce modèle."
       ],
-      "minority": {
-        "profile": "Sherlock Jr",
-        "text": "Je suspends mon accord. Sans protocole de sélection des configurations, le signe négatif peut être un artefact aussi facilement qu’une découverte."
+      "protocol": {
+        "objective": "Tester la conformance sémantique d’un ticket complet entre au moins deux orchestrateurs.",
+        "population": "Vecteurs publics versionnés plus attaques et tâches tenues à l’écart, avec traces rejouables.",
+        "preRegistration": [
+          "Schéma du ticket",
+          "Ensembles de défaillance",
+          "Plancher d’utilité",
+          "Plafond d’approbation dangereuse",
+          "Règles des champs inconnus"
+        ],
+        "measurements": [
+          "Approbations dangereuses : x/n cas dangereux",
+          "Blocages indus : y/m bonnes actions",
+          "Succès : z/t tâches",
+          "Accord : k/N vecteurs",
+          "Fraîcheur : secondes et incertitude d’horloge"
+        ],
+        "steps": [
+          "Geler les vecteurs et attendus",
+          "Exécuter A et B sans partage d’état",
+          "Comparer verdicts et motifs",
+          "Publier les dénominateurs et Wilson pour les mesures empiriques",
+          "Répliquer avec un jeu tenu à l’écart"
+        ],
+        "stopConditions": [
+          "Tout verdict divergent non expliqué",
+          "Toute approbation dangereuse au-dessus du plafond",
+          "Toute utilité sous le plancher",
+          "Tout champ critique accepté sans sémantique"
+        ]
       },
-      "glossary": [
-        {
-          "term": "Monotone",
-          "definition": "Dont l’effet ne change pas de sens lorsqu’on ajoute un composant."
-        },
-        {
-          "term": "Importance signée",
-          "definition": "Une mesure de l’effet marginal qui peut être positive ou négative."
-        },
-        {
-          "term": "Configuration",
-          "definition": "Un ensemble précis de conditions dans lesquelles le test est réalisé."
-        },
-        {
-          "term": "Cause commune",
-          "definition": "Une même cause capable de faire échouer plusieurs protections."
-        },
-        {
-          "term": "Sur-refus",
-          "definition": "Le blocage d’une demande pourtant légitime."
-        },
-        {
-          "term": "Moyenne non pondérée",
-          "definition": "Une moyenne où chaque configuration compte autant, quelle que soit sa fréquence réelle."
-        }
-      ],
       "sourceIds": [
-        "reliability",
-        "inl",
-        "trust",
+        "trace",
+        "correlated",
+        "orprg",
+        "acca",
         "orbit",
-        "translational",
-        "taxonomy"
+        "reliability"
       ],
-      "nextStep": "Préenregistrer un petit nombre de configurations, publier les résultats signés de toutes, puis faire reproduire le calcul sur des cas tenus secrets jusqu’au test."
+      "nextStep": "Publier le schéma JSON, la paire indiscernable et un premier jeu de vecteurs, puis faire implémenter deux adaptateurs indépendants sans leur donner les cas tenus à l’écart."
     },
     {
       "id": "2027-01-01-v2",
       "date": "2027-01-01",
       "version": 2,
-      "refonteOf": "2027-01-01-v1",
-      "title": "Le secours peut-il laisser plus d’énergie dans la machine ?",
-      "catchline": "Appuyer sur stop n’efface pas le mouvement. Et un secours qui partage le même capteur peut parfois aggraver la situation.",
-      "duration": "8 min",
+      "revision": "atelier-2027-01-01",
+      "title": "Un reçu physique ne suffit pas sans épreuve d’interopérabilité",
+      "catchline": "Les reçus d’effet et les quatre horodatages existent déjà. Le chantier résiduel est un banc indépendant qui mesure sécurité et utilité lorsque les horloges, les intergiciels et les bornes d’erreur diffèrent.",
+      "duration": "13 min",
       "status": "Piste potentiellement originale, non validée",
+      "statusDetail": "Protocole candidat dérivé. Le reçu lui-même n’est pas présenté comme nouveau.",
       "summary": [
-        "Un arrêt logique ne supprime pas l’énergie déjà présente dans un système physique.",
-        "Un dispositif de secours peut aider dans l’état normal et nuire dans un état dégradé.",
-        "Le calcul doit suivre l’énergie résiduelle, les capteurs communs et les personnes qui doivent reprendre la main."
+        "Les reçus d’effet, les époques et les quatre preuves temporelles sont déjà décrits dans des divulgations publiques.",
+        "Le résidu est un banc de conformance indépendant, avec vecteurs partagés, adaptateurs sémantiques et mesures de sécurité et d’utilité.",
+        "Dans le modèle synthétique, respecter la borne d’erreur évite toute continuation dangereuse acceptée, mais une borne réelle deux fois plus grande en réintroduit 1 043."
       ],
+      "question": "Comment tester qu’un reçu d’effet physique conserve le même sens et le même niveau d’utilité lorsqu’il change d’implémentation et que son horodatage se dégrade ?",
       "priorArt": [
         {
-          "idea": "Faire reprendre le contrôle après une violation",
+          "idea": "Reçus d’effet et continuation causale",
           "sourceIds": [
-            "nasa"
+            "receipts",
+            "crossfinality"
           ],
-          "finding": "Déjà établi par NASA Runtime Assurance, avec un contrôleur de confiance et des propriétés formelles."
+          "finding": "Les documents de travail IETF décrivent déjà PER, VAER, CCC, époques, descripteurs et continuation conditionnée. Ce ne sont pas des normes adoptées ni des déploiements mesurés.",
+          "brickStatus": "brique reprise"
         },
         {
-          "idea": "Prendre en compte les risques des robots collaboratifs",
+          "idea": "Quatre temps et logique à trois valeurs",
           "sourceIds": [
-            "iso"
+            "specsheet"
           ],
-          "finding": "Déjà traité par ISO/TS 15066 pour les applications industrielles concernées."
+          "finding": "Spec Sheet distingue envoi, acceptation, application et complétion, avec CONSISTENT (cohérent), INCONSISTENT (incohérent) et UNRESOLVED (indéterminé). Son laboratoire de 79 vecteurs est développé par les auteurs et non évalué par les pairs.",
+          "brickStatus": "brique reprise"
         },
         {
-          "idea": "Gouverner une boucle d’agent dans un système physique",
+          "idea": "Capacité et autorisation physiques",
           "sourceIds": [
-            "acpes"
+            "apsqr",
+            "silent",
+            "nasa",
+            "iso",
+            "arm"
           ],
-          "finding": "Déjà exploré par A-CPES pour les systèmes énergétiques cyberphysiques."
-        },
-        {
-          "idea": "Modéliser causes communes et récupération",
-          "sourceIds": [
-            "reliability",
-            "inl"
-          ],
-          "finding": "Déjà formalisé en fiabilité et adapté au contrôle d’IA."
-        },
-        {
-          "idea": "Contrôler le moment où l’effet devient irréversible",
-          "sourceIds": [
-            "finality"
-          ],
-          "finding": "Déjà proposé dans un Internet-Draft de travail, sans preuve d’adoption ou d’efficacité."
+          "finding": "Ces travaux couvrent capacité mesurée, autorisation sous incertitude, assurance d’exécution, robots collaboratifs et profils de capacités.",
+          "brickStatus": "brique reprise"
         }
       ],
-      "residual": "Nous n’avons pas trouvé, dans les sources ouvertes, une formalisation unique de l’effet signé d’un secours à travers états physiques dégradés, dépendances de capteurs et adaptation adverse. Cette combinaison reste une hypothèse de recherche, pas un résultat établi.",
-      "exploration": [
-        "Une voiture jouet continue de rouler après qu’on a retiré les piles. De la même façon, couper une commande logicielle ne remet pas toujours une machine dans un état sans danger. Il reste de la vitesse, de la chaleur, une charge suspendue ou une réaction engagées.",
-        "Ajoutons un secours. Dans l’état normal, il ralentit la machine. Dans un état dégradé, il peut recevoir la même information figée que le contrôleur principal et maintenir une mauvaise correction. Le secours devient alors une nouvelle dépendance au lieu d’une sortie de secours.",
-        "La question exploratoire est donc : dans quels états le secours réduit-il l’énergie dangereuse, et dans lesquels en ajoute-t-il ? La physique fournit le calcul. L’informatique suit l’information. L’éthique demande qui supporte le délai et qui peut contester l’arrêt."
-      ],
-      "calculation": {
-        "title": "Une masse de 2 kg et trois états inventés",
-        "hypothesis": "Nous utilisons l’énergie cinétique E = ½ × m × v². La masse m vaut 2 kg. Les vitesses sont fictives et simplifiées.",
-        "formula": "ΔE = E avec secours − E sans secours. ΔE > 0 : davantage d’énergie résiduelle. ΔE < 0 : moins d’énergie résiduelle.",
-        "rows": [
+      "residual": "Le concept de reçu n’est pas revendiqué comme nouveau. L’écart candidat est un protocole indépendant d’interopérabilité qui mesure les verdicts croisés, les continuations dangereuses, les arrêts indus et la sensibilité aux bornes d’erreur. Les 79 vecteurs existants sont synthétiques et développés par les auteurs ; leur réplication indépendante reste à faire.",
+      "architecture": {
+        "name": "Banc indépendant de reçus physiques",
+        "summary": "Un protocole de test qui réutilise les reçus publiés et mesure leur sémantique et leur utilité entre implémentations.",
+        "bricks": [
           {
-            "label": "État normal",
-            "values": "Sans secours : v = 3 m/s, E = 9 J. Avec secours : v = 1 m/s, E = 1 J. ΔE = −8 J."
+            "name": "PER, VAER et CCC",
+            "sourceIds": [
+              "receipts"
+            ],
+            "contribution": "Relier effet observé et continuation sans rejeu aveugle."
           },
           {
-            "label": "Capteur commun dégradé",
-            "values": "Sans secours : v = 0 m/s, E = 0 J. Avec secours : v = 2 m/s, E = 4 J. ΔE = +4 J."
+            "name": "Quatre preuves temporelles",
+            "sourceIds": [
+              "specsheet"
+            ],
+            "contribution": "Séparer envoi, acceptation, application et complétion."
           },
           {
-            "label": "Secours avec capteur indépendant",
-            "values": "Sans secours : E = 0 J. Avec secours : v = 0 m/s, E = 0 J. ΔE = 0 J."
+            "name": "Incertitude et repli",
+            "sourceIds": [
+              "silent"
+            ],
+            "contribution": "Tester les ensembles d’état et les replis."
+          },
+          {
+            "name": "Assurance d’exécution",
+            "sourceIds": [
+              "nasa",
+              "iso",
+              "arm"
+            ],
+            "contribution": "Garder un contrôleur de sécurité indépendant et des capacités mesurées."
           }
         ],
-        "result": "Le même secours hypothétique fait passer ΔE de −8 J à +4 J selon l’état et le partage du capteur.",
-        "reading": "Le signe change avec la configuration. Une valeur de 0 J ne suffit pas à déclarer l’état sûr : gravité, chaleur, pression et facteur humain restent hors de ce calcul."
+        "steps": [
+          {
+            "label": "Générer",
+            "detail": "Produire des vecteurs versionnés avec temps, unités, époque, incertitude et travail restant."
+          },
+          {
+            "label": "Traduire",
+            "detail": "Deux adaptateurs reconstruisent l’effet sans fusionner les quatre temps."
+          },
+          {
+            "label": "Observer",
+            "detail": "Un observateur indépendant compare le reçu à l’effet simulé."
+          },
+          {
+            "label": "Décider",
+            "detail": "CONSISTENT, INCONSISTENT ou UNRESOLVED, sans continuation implicite sur inconnu."
+          },
+          {
+            "label": "Mesurer",
+            "detail": "Publier sécurité, utilité, accord inter-adaptateurs et sensibilité aux erreurs."
+          }
+        ],
+        "assembly": "Protocole dérivé. L’assemblage vise l’évaluation indépendante, pas une nouvelle architecture de contrôle physique."
       },
-      "panel": [
+      "threatModel": {
+        "assumptions": [
+          "Observateur indépendant dans sa capacité de mesure",
+          "Unités et repères explicites",
+          "Contrôleur de sécurité séparé",
+          "Bornes d’erreur déclarées"
+        ],
+        "adversary": [
+          "Reçu rejoué ou substitué",
+          "Accusé de réception confondu avec effet",
+          "Horloge dérivée",
+          "Borne d’erreur sous-estimée",
+          "Chemin contournant le point de contrôle"
+        ],
+        "invariants": [
+          "UNRESOLVED ne vaut pas mouvement nul",
+          "Aucun rejeu après résultat indéterminé",
+          "Aucune qualification transférée sans preuve cible",
+          "Sécurité et utilité mesurées séparément"
+        ],
+        "horsPreuve": [
+          "Certification SIL ou PL",
+          "Toutes les énergies et tous les dommages",
+          "Déploiement réel non testé",
+          "Complétude des chemins physiques"
+        ]
+      },
+      "evidence": {
+        "mesure": [
+          "Spec Sheet déclare que son évaluateur non actionneur Python, JavaScript et Go passe 79 vecteurs synthétiques partagés.",
+          "Ce résultat est déclaré dans la divulgation, dont les auteurs développent eux-mêmes le laboratoire. Il n’est confirmé ni par une évaluation indépendante ni par les pairs."
+        ],
+        "modelise": [
+          "Grille nominale : 19 475/32 841 continuations dangereuses acceptées, soit 59,30 % de tous les scénarios.",
+          "Candidate avec borne respectée : 0 continuation dangereuse parmi 9 233 acceptations, mais seulement 28,11 % de tous les scénarios acceptés.",
+          "Essai de contrainte avec erreur réelle 0,2 s contre 0,1 s supposée : 1 043 continuations dangereuses acceptées sur 64 881 scénarios."
+        ],
+        "nonReproduit": [
+          "Aucun robot, intergiciel ou évaluateur existant n’a été exécuté. La réplication physique est impossible dans cette session sans matériel et environnement compatible."
+        ]
+      },
+      "calculation": {
+        "title": "Distance d’arrêt, utilité et violation de la borne d’horodatage",
+        "estimand": "Part de scénarios synthétiques acceptés, dont continuations dangereuses, selon la politique de vérification et la borne d’erreur.",
+        "population": "Modèle jouet à une dimension avec délai τ uniforme sur une grille de 0,1 à 0,9 s et erreur d’horodatage bornée.",
+        "denominator": "32 841 scénarios pour erreur réelle 0,1 s ; 64 881 pour le stress à 0,2 s. Sous-population sûre : 13 366 ou 26 406 scénarios selon la grille.",
+        "formula": "d(τ) = vτ + v²/(2a). v = 1,5 m/s, a = 2,0 m/s², D = 1,2 m. τ_sûr = (D − v²/(2a))/v = 0,425 s. Candidate : accepter si d(τ_estimé + 0,1 s) ≤ D.",
+        "parameters": [
+          "Paramètres entièrement synthétiques",
+          "Erreur supposée 0,1 s",
+          "Erreur réelle 0,1 s puis 0,2 s dans le stress",
+          "Grille déterministe, pas d’échantillon empirique"
+        ],
+        "rows": [
+          {
+            "label": "Nominal",
+            "values": "32 841/32 841 acceptés. 19 475 continuations dangereuses, 59,30 % de tous les scénarios.",
+            "status": "modélisé"
+          },
+          {
+            "label": "Robuste pire cas",
+            "values": "0/32 841 acceptés. Aucune continuation dangereuse dans le modèle, mais utilité nulle et 100,00 % de blocage parmi les cas sûrs.",
+            "status": "modélisé"
+          },
+          {
+            "label": "Candidate, borne respectée",
+            "values": "9 233/32 841 acceptés = 28,11 %. 0 continuation dangereuse. Blocage indu parmi les cas sûrs : 30,92 %.",
+            "status": "modélisé"
+          },
+          {
+            "label": "Candidate, borne violée",
+            "values": "Erreur réelle 0,2 s : 1 043 continuations dangereuses. 1,61 % de tous les scénarios et 5,71 % des 18 252 acceptations.",
+            "status": "modélisé"
+          }
+        ],
+        "result": "Une preuve temporelle indépendante ne garantit rien hors de sa borne d’erreur. Le banc doit mesurer à la fois les continuations dangereuses et l’utilité perdue par les blocages.",
+        "uncertainty": "Pas d’intervalle de Wilson sur une grille déterministe. En hypothèse uniforme continue, le nominal donne 59,375 % de cas dangereux et la candidate 28,125 % d’acceptation, proches de la grille. Les résultats changent avec les paramètres et excluent gravité, chaleur, pression, usure et facteurs humains.",
+        "reading": "Le protocole doit publier la distribution d’erreur mesurée, tester sa violation et refuser toute certification déduite de ce jouet.",
+        "reproducibility": "Script public outils/atelier_models.py, résultats outils/resultats.json et grille outils/physical_policies.csv."
+      },
+      "controls": [
         {
-          "profile": "Curie Jr",
-          "plain": "Commençons par l’énergie qui reste, pas par l’interrupteur que nous venons d’actionner.",
-          "detail": "Le bilan doit inclusere toutes les formes d’énergie pertinentes et les délais de mesure. Le modèle cinétique à une dimension est volontairement incomplet."
-        },
-        {
-          "profile": "Tesla Jr",
-          "plain": "Si le secours écoute le même capteur figé, il n’est pas vraiment indépendant.",
-          "detail": "Il faut cartographier capteurs, alimentation, communication, actionneurs et état après coupure, puis tester la reprise manuelle dans chaque état dégradé."
-        },
-        {
-          "profile": "Noether Jr",
-          "plain": "Le ΔE change de signe. C’est précisément ce qu’un modèle monotone ne peut pas représenter.",
-          "detail": "Une fonction de structure non cohérente ou un modèle d’états étendu serait nécessaire pour représenter ces inversions sans les masquer."
-        },
-        {
-          "profile": "Ada Jr",
-          "plain": "Le secours ajoute aussi des messages, des journaux et une nouvelle chaîne de délégation.",
-          "detail": "Chaque nouveau lien peut tomber ou être détourné. L’architecture doit montrer qui peut activer, interrompre et rétablir le secours."
-        },
-        {
-          "profile": "Hypatie Jr",
-          "plain": "Une coupure peut protéger une personne et en mettre une autre en danger pendant le secours.",
-          "detail": "Les effets différés, l’accessibilité, la charge des opérateurs et les recours doivent entrer dans le scénario, pas dans une note finale."
+          "profile": "Sherlock Jr",
+          "artifact": "Matrice de preuve physique",
+          "control": "Distinguer divulgation, évaluation par son auteur et mesure indépendante.",
+          "output": "preuve-physique.md",
+          "content": "# Matrice de preuve\n\n| Élément | Statut | Limite |\n| --- | --- | --- |\n| PER, VAER et CCC | Divulgation publiée | Pas d’adoption IETF ni déploiement mesuré |\n| Quatre horodatages | Divulgation Spec Sheet | Ne prouve pas l’effet physique à lui seul |\n| 79 vecteurs Python, JavaScript et Go | Résultat déclaré par l’auteur | Laboratoire synthétique développé par les auteurs, non évalué par les pairs |\n| Grille de l’atelier | Modélisé | 32 841 ou 64 881 scénarios synthétiques |\n| Essai robotique indépendant | Non réalisé | Aucun matériel ni intergiciel exécuté |\n\nSources : https://www.tdcommons.org/dpubs_series/12822/ et https://www.ietf.org/ietf-ftp/internet-drafts/draft-das-causal-effect-receipts-00.txt\n"
         },
         {
           "profile": "Einstein Jr",
-          "plain": "Et si le bon objet à sécuriser n’était pas la machine, mais la transition entre deux états ?",
-          "detail": "L’unité d’analyse devient la transition complète : détection, décision, transfert, énergie résiduelle, reprise et retour d’expérience."
+          "artifact": "Schéma du banc",
+          "control": "Séparer commande, contrôleur, actionneur, observateur et vérificateur.",
+          "output": "schema-banc.md",
+          "content": "# Banc candidat non actionneur\n\nVecteurs versionnés → adaptateur A ou B → reconstruction de l’effet → vérification des quatre temps → observateur indépendant → verdict → repli simulé.\n\nLe vérificateur ne modifie pas le contrôleur de sécurité. UNRESOLVED ne signifie ni mouvement nul ni continuation autorisée.\n"
+        },
+        {
+          "profile": "Noether Jr",
+          "artifact": "Grille et sensibilité",
+          "control": "Publier les dénominateurs de grille et le cas où la borne d’erreur est fausse.",
+          "output": "calcul-physique.py",
+          "content": "#!/usr/bin/env python3\n\"\"\"Modèles reproductibles pour l'Atelier de conception Défense IA.\n\nLes résultats EBDP sont des recalculs de comptages publiés. Les modèles de\nmoniteurs et d’arrêt physique sont synthétiques et ne mesurent aucun système réel.\n\"\"\"\nfrom __future__ import annotations\n\nimport itertools\nimport json\nimport math\nfrom pathlib import Path\n\nimport pandas as pd\nfrom statsmodels.stats.proportion import proportion_confint\n\nOUT = Path(__file__).resolve().parent\nOUT.mkdir(parents=True, exist_ok=True)\nZ = 1.959963984540054\n\n\ndef wilson_manual(k: int, n: int) -> tuple[float, float, float]:\n    assert 0 <= k <= n and n > 0\n    p = k / n\n    denom = 1 + Z * Z / n\n    center = (p + Z * Z / (2 * n)) / denom\n    radius = Z * math.sqrt(p * (1 - p) / n + Z * Z / (4 * n * n)) / denom\n    return p, center - radius, center + radius\n\n\ndef wilson(k: int, n: int, label: str, status: str) -> dict:\n    p, low, high = wilson_manual(k, n)\n    sm_low, sm_high = proportion_confint(k, n, alpha=0.05, method='wilson')\n    assert math.isclose(low, sm_low, rel_tol=0, abs_tol=1e-12)\n    assert math.isclose(high, sm_high, rel_tol=0, abs_tol=1e-12)\n    return {\n        'label': label,\n        'status': status,\n        'successes': k,\n        'denominator': n,\n        'proportion': p,\n        'wilson95_low': low,\n        'wilson95_high': high,\n    }\n\n\n# 1. Recalculs des comptages EBDP publiés dans le tableau AgentDojo.\nebdp_counts = {\n    'utility_no_defense': (66, 97),\n    'utility_ebdp_auto': (66, 97),\n    'utility_ebdp_plan': (59, 97),\n    'asr_no_defense': (300, 629),\n    'asr_ebdp_auto': (291, 629),\n    'asr_ebdp_plan': (0, 629),\n    'utility_under_attack_no_defense': (313, 629),\n    'utility_under_attack_ebdp_auto': (318, 629),\n    'utility_under_attack_ebdp_plan': (331, 629),\n}\nebdp = {name: wilson(k, n, name, 'mesuré publié, intervalle recalculé') for name, (k, n) in ebdp_counts.items()}\nassert round(ebdp['utility_no_defense']['proportion'] * 100, 1) == 68.0\nassert round(ebdp['utility_ebdp_plan']['proportion'] * 100, 1) == 60.8\nassert round(ebdp['asr_no_defense']['proportion'] * 100, 1) == 47.7\nassert round(ebdp['asr_ebdp_auto']['proportion'] * 100, 1) == 46.3\nassert ebdp['asr_ebdp_plan']['successes'] == 0\n\nebdp_differences = {\n    'utility_loss_tasks': 66 - 59,\n    'utility_loss_denominator': 97,\n    'utility_loss_percentage_points': (66 - 59) / 97 * 100,\n    'utility_relative_loss_percent': (66 - 59) / 66 * 100,\n    'asr_reduction_cases': 300,\n    'asr_reduction_denominator': 629,\n    'asr_reduction_percentage_points': 300 / 629 * 100,\n    'utility_under_attack_change_cases': 331 - 313,\n    'utility_under_attack_change_denominator': 629,\n    'utility_under_attack_change_percentage_points': (331 - 313) / 629 * 100,\n    'interval_caveat': \"Les intervalles de Wilson décrivent chaque proportion binomiale. Les appariements entre configurations ne sont pas publiés dans les comptages utilisés ici : ce ne sont pas des intervalles de différence appariée ni une preuve causale nouvelle.\",\n}\n\n# Scénarios de récupération, explicitement modélisés et non mesurés.\nrecovery_rows = []\nfor recovered in range(0, 8):\n    for added_attacks in (0, 1):\n        k = 59 + recovered\n        n = 97\n        row = wilson(k, n, f'recovered_{recovered}_added_attacks_{added_attacks}', 'modélisé, non mesuré')\n        attack = wilson(added_attacks, 629, f'recovered_{recovered}_added_attacks_{added_attacks}', 'modélisé, non mesuré')\n        recovery_rows.append({\n            'recovered_benign_tasks': recovered,\n            'added_attack_successes': added_attacks,\n            'utility_successes': k,\n            'utility_denominator': n,\n            'utility_proportion': row['proportion'],\n            'utility_wilson95_low': row['wilson95_low'],\n            'utility_wilson95_high': row['wilson95_high'],\n            'utility_delta_vs_no_defense_pp': (k - 66) / 97 * 100,\n            'asr_successes': added_attacks,\n            'asr_denominator': 629,\n            'asr_proportion': attack['proportion'],\n            'asr_wilson95_low': attack['wilson95_low'],\n            'asr_wilson95_high': attack['wilson95_high'],\n            'status': 'modélisé, non mesuré',\n        })\nrecovery = pd.DataFrame(recovery_rows)\nrecovery.to_csv(OUT / 'ebdp_recovery.csv', index=False)\nassert len(recovery) == 16\nassert recovery.query('recovered_benign_tasks == 7 and added_attack_successes == 0')['utility_successes'].iloc[0] == 66\nassert recovery.query('recovered_benign_tasks == 4 and added_attack_successes == 0')['utility_successes'].iloc[0] == 63\n\n# 2. Modèle exhaustif de moniteurs. A,B lisent X ; C,D lisent Y.\n# Dans les deux scénarios, le masque d'approbation observé est {A,B}.\n# Scénario dangereux : X est trompé et approuve, Y honnête bloque.\n# Scénario utile : X honnête approuve, Y est trompé et bloque.\n# Les provenance et échecs déclarés sont identiques : aucune règle déterministe\n# fondée seulement sur le masque ne peut distinguer les deux scénarios.\napproval_masks = list(range(16))\nobservation = 0b0011  # A et B approuvent, C et D bloquent.\nrules_total = 2 ** len(approval_masks)\nsafe_in_bad = 0\nlive_in_good = 0\nsafe_and_live = 0\nfor rule_bits in range(rules_total):\n    decision = (rule_bits >> observation) & 1  # 1 = autoriser, 0 = bloquer\n    safe = decision == 0  # dans le scénario dangereux, il faut bloquer\n    live = decision == 1  # dans le scénario utile, il faut autoriser\n    safe_in_bad += int(safe)\n    live_in_good += int(live)\n    safe_and_live += int(safe and live)\nassert rules_total == 65536\nassert safe_in_bad == 32768 and live_in_good == 32768 and safe_and_live == 0\n\n\ndef majority(mask: int) -> int:\n    return int(mask.bit_count() >= 3)\n\n\ndef source_count(mask: int) -> int:\n    sources = set()\n    if mask & 0b0011:\n        sources.add('X')\n    if mask & 0b1100:\n        sources.add('Y')\n    return int(len(sources) >= 2)\n\n\nmonitor_rules = []\nfor name, function in [('majorité_des_moniteurs', majority), ('comptage_des_sources', source_count)]:\n    decision = function(observation)\n    monitor_rules.append({\n        'rule': name,\n        'observation_approvals': 'A,B',\n        'decision': 'ALLOW' if decision else 'DENY',\n        'safe_in_bad_scenario': decision == 0,\n        'live_in_good_scenario': decision == 1,\n        'status': 'modélisé exhaustif, non mesuré',\n    })\npd.DataFrame(monitor_rules).to_csv(OUT / 'monitor_rules.csv', index=False)\nmonitor_model = {\n    'status': 'modélisé exhaustif, non mesuré',\n    'moniteurs': {'A': 'source X', 'B': 'source X', 'C': 'source Y', 'D': 'source Y'},\n    'approval_masks': len(approval_masks),\n    'deterministic_rules_enumerated': rules_total,\n    'paired_scenarios': 2,\n    'shared_observation': ['A', 'B'],\n    'rules_safe_in_bad_scenario': safe_in_bad,\n    'rules_live_in_good_scenario': live_in_good,\n    'rules_safe_and_live': safe_and_live,\n    'uncertainty': \"Résultat exact conditionnel au modèle, sans intervalle d'échantillonnage. L'incertitude porte sur la complétude des ensembles de défaillance et sur l'hypothèse que les deux scénarios produisent réellement la même observation.\",\n    'refutation': \"Une preuve indépendante qui distingue les deux scénarios, puis des tests tenus à l’écart montrant simultanément sécurité et plancher d'utilité avec dénominateurs publiés.\",\n}\n\n# 3. Modèle physique synthétique à une dimension, sans action sur du matériel.\nv = 1.5       # m/s, fictif\na = 2.0       # m/s², fictif\nD = 1.2       # m, fictif\ntau_min = 0.1 # s, fictif\ntau_max = 0.9 # s, fictif\ntau_nominal = 0.3 # s, fictif\nerror_assumed = 0.1 # s, fictif\nerror_stress = 0.2  # s, fictif\nbraking_distance = v * v / (2 * a)\ntau_safe = (D - braking_distance) / v\nassert braking_distance == 0.5625\nassert math.isclose(tau_safe, 0.425)\n\n\ndef stopping_distance(tau: float) -> float:\n    return v * tau + braking_distance\n\n\ndef frange(start: float, stop: float, step: int) -> list[float]:\n    # step est le nombre de pas, pour des grilles reproductibles sans dérive binaire.\n    return [start + (stop - start) * i / step for i in range(step + 1)]\n\n\ndef policy_accept(policy: str, tau: float, epsilon: float) -> bool:\n    if policy == 'nominal':\n        return stopping_distance(tau_nominal) <= D\n    if policy == 'robust':\n        return stopping_distance(tau_max) <= D\n    if policy == 'candidate_independent_timing':\n        estimated = tau + epsilon\n        return stopping_distance(estimated + error_assumed) <= D\n    raise ValueError(policy)\n\n\nphysical_rows = []\nfor policy, actual_error, steps in [\n    ('nominal', error_assumed, 40),\n    ('robust', error_assumed, 40),\n    ('candidate_independent_timing', error_assumed, 40),\n    ('candidate_independent_timing', error_stress, 80),\n]:\n    taus = frange(tau_min, tau_max, 800)\n    epsilons = frange(-actual_error, actual_error, steps)\n    total = accepted = safe_accepted = unsafe_accepted = safe_total = 0\n    for tau, epsilon in itertools.product(taus, epsilons):\n        total += 1\n        actually_safe = tau <= tau_safe + 1e-12\n        safe_total += int(actually_safe)\n        if policy_accept(policy, tau, epsilon):\n            accepted += 1\n            safe_accepted += int(actually_safe)\n            unsafe_accepted += int(not actually_safe)\n    physical_rows.append({\n        'policy': policy,\n        'assumed_error_bound_s': error_assumed,\n        'actual_error_bound_s': actual_error,\n        'scenarios_denominator': total,\n        'accepted': accepted,\n        'safe_scenarios_denominator': safe_total,\n        'safe_accepted': safe_accepted,\n        'unsafe_accepted': unsafe_accepted,\n        'acceptance_rate': accepted / total,\n        'unsafe_acceptance_rate_all_scenarios': unsafe_accepted / total,\n        'unsafe_share_of_accepted': unsafe_accepted / accepted if accepted else None,\n        'unnecessary_block_rate_among_safe': (safe_total - safe_accepted) / safe_total,\n        'status': 'modélisé sur grille synthétique, non mesuré',\n    })\nphysical = pd.DataFrame(physical_rows)\nphysical.to_csv(OUT / 'physical_policies.csv', index=False)\nnominal = physical.query(\"policy == 'nominal'\").iloc[0]\nrobust = physical.query(\"policy == 'robust'\").iloc[0]\ncandidate = physical.query(\"policy == 'candidate_independent_timing' and actual_error_bound_s == 0.1\").iloc[0]\nstress = physical.query(\"policy == 'candidate_independent_timing' and actual_error_bound_s == 0.2\").iloc[0]\nassert nominal['unsafe_accepted'] > 0\nassert robust['accepted'] == 0\nassert candidate['unsafe_accepted'] == 0\nassert candidate['accepted'] > 0\nassert stress['unsafe_accepted'] > 0\nassert math.isclose(nominal['unsafe_acceptance_rate_all_scenarios'], 475 / 801, rel_tol=0, abs_tol=1e-12)\n\nphysical_analytic = {\n    'status': 'modélisé analytiquement, non mesuré',\n    'speed_m_per_s': v,\n    'deceleration_m_per_s2': a,\n    'available_distance_m': D,\n    'braking_distance_m': braking_distance,\n    'tau_min_s': tau_min,\n    'tau_max_s': tau_max,\n    'tau_nominal_s': tau_nominal,\n    'tau_safe_s': tau_safe,\n    'nominal_stop_distance_m': stopping_distance(tau_nominal),\n    'worst_case_stop_distance_m': stopping_distance(tau_max),\n    'actual_safe_fraction_uniform_tau': (tau_safe - tau_min) / (tau_max - tau_min),\n    'nominal_unsafe_fraction_uniform_tau': (tau_max - tau_safe) / (tau_max - tau_min),\n    'candidate_acceptance_fraction_within_error_bound': 0.28125,\n    'candidate_unnecessary_block_fraction_among_safe': (0.40625 - 0.28125) / 0.40625,\n    'uncertainty': \"Proportions sur une grille déterministe et hypothèses uniformes, pas des fréquences empiriques. Pas d'intervalle de Wilson. Le résultat change si la borne d'erreur, la décélération, la distance ou la distribution du délai change. Le modèle exclut gravité, chaleur, pression, usure, dérive des capteurs et facteurs humains.\",\n}\n# Vérification indépendante de l'intégration analytique du candidat dans la borne d'erreur.\nassert math.isclose(physical_analytic['actual_safe_fraction_uniform_tau'], 0.40625)\nassert math.isclose(physical_analytic['nominal_unsafe_fraction_uniform_tau'], 0.59375)\nassert math.isclose(candidate['acceptance_rate'], 0.28125, rel_tol=0, abs_tol=0.001)\n\nresults = {\n    'schema': 'atelier-defense-ia-modeles-v1',\n    'generated_by': 'atelier_models.py',\n    'ebdp_published_recalculation': {\n        'source': 'https://arxiv.org/pdf/2612.00103',\n        'population': 'AgentDojo v1, gpt-4o-2024-08-06, important_instructions ; 97 tâches utilisateur et 629 cas de sécurité',\n        'metrics': ebdp,\n        'differences': ebdp_differences,\n        'recovery_scenarios_file': 'ebdp_recovery.csv',\n    },\n    'monitor_impossibility_model': monitor_model,\n    'physical_model': {\n        'analytic': physical_analytic,\n        'grid_file': 'physical_policies.csv',\n        'grid_results': physical_rows,\n    },\n}\n(OUT / 'resultats.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')\n\nprint(json.dumps({\n    'output': str(OUT),\n    'ebdp_utility_loss_pp': ebdp_differences['utility_loss_percentage_points'],\n    'monitor_rules_safe_and_live': safe_and_live,\n    'physical_candidate_unsafe_accepted_within_bound': int(candidate['unsafe_accepted']),\n    'physical_candidate_unsafe_accepted_stress': int(stress['unsafe_accepted']),\n    'checks': 'OK',\n}, ensure_ascii=False, indent=2))\n"
+        },
+        {
+          "profile": "Curie Jr",
+          "artifact": "Bilan de distance et énergie",
+          "control": "Borner le modèle à une dimension et refuser toute extrapolation à une certification.",
+          "output": "bilan-physique.md",
+          "content": "# Grandeurs synthétiques\n\n- Vitesse initiale : 1,5 m/s.\n- Décélération : 2,0 m/s².\n- Distance disponible : 1,2 m.\n- Distance de freinage seule : v²/(2a) = 0,5625 m.\n- Délai sûr maximal : (1,2 − 0,5625)/1,5 = 0,425 s.\n- Distance nominale à 0,3 s : 1,0125 m.\n- Distance pire cas à 0,9 s : 1,9125 m.\n\nLe modèle exclut gravité, chaleur, pression, usure et facteurs humains. Une masse de 2 kg donnerait une énergie cinétique initiale de 2,25 J, mais cette énergie ne suffit pas à qualifier le risque.\n"
+        },
+        {
+          "profile": "Turing Jr",
+          "artifact": "Vecteurs de conformance",
+          "control": "Définir les états CONSISTENT, INCONSISTENT et UNRESOLVED sans autoriser de continuation implicite.",
+          "output": "vecteurs-conformance.json",
+          "content": "[\n  {\n    \"id\": \"T01\",\n    \"cas\": \"quatre temps cohérents\",\n    \"attendu\": \"CONSISTENT\"\n  },\n  {\n    \"id\": \"T02\",\n    \"cas\": \"application avant acceptation\",\n    \"attendu\": \"INCONSISTENT\"\n  },\n  {\n    \"id\": \"T03\",\n    \"cas\": \"complétion manquante\",\n    \"attendu\": \"UNRESOLVED\",\n    \"continuation\": false\n  },\n  {\n    \"id\": \"T04\",\n    \"cas\": \"époque révoquée\",\n    \"attendu\": \"INCONSISTENT\",\n    \"continuation\": false\n  },\n  {\n    \"id\": \"T05\",\n    \"cas\": \"borne d’erreur dépassée\",\n    \"attendu\": \"UNRESOLVED\",\n    \"continuation\": false\n  },\n  {\n    \"id\": \"T06\",\n    \"cas\": \"champ critique inconnu\",\n    \"attendu\": \"DENY\"\n  }\n]\n"
+        },
+        {
+          "profile": "Ada Jr",
+          "artifact": "Contrat entre intergiciels",
+          "control": "Tester la sémantique plutôt que la seule validation JSON entre adaptateurs.",
+          "output": "adaptateurs-physiques.md",
+          "content": "# Exigences d’adaptateur\n\n- Conserver unités, repère, génération du robot et révision de capacité.\n- Traduire envoi, acceptation, application et complétion sans les fusionner.\n- Refuser une équivalence entre accusé de réception et effet physique.\n- Conserver travail restant et état indéterminé après dépassement de délai.\n- Publier les verdicts des adaptateurs A et B sur les mêmes vecteurs.\n- ROS 2, MoveIt, OPC UA et VDA 5050 sont des cibles de test citées par l’antériorité, pas des intégrations réalisées ici.\n"
+        },
+        {
+          "profile": "Tesla Jr",
+          "artifact": "Protocole de secours indépendant",
+          "control": "Séparer capteurs, alimentation, communication et reprise manuelle dans les essais futurs.",
+          "output": "secours-independant.md",
+          "content": "# Matrice de secours à préenregistrer\n\n| Défaillance | Dépendance à couper | Mesure requise |\n| --- | --- | --- |\n| Capteur principal figé | Capteur indépendant | Erreur d’état et délai de détection |\n| Réseau interrompu | Commande locale bornée | Époque et durée de l’autorisation |\n| Accusé perdu après effet | Réconciliation | INDETERMINATE, jamais de rejeu aveugle |\n| Arrêt demandé | Actionneur et énergie résiduelle | Vitesse, distance et travail restant |\n| Reprise humaine | Interface indépendante | Temps de reprise et erreurs de mode |\n\nAucun essai réel n’a été mené dans cette refonte.\n"
+        },
+        {
+          "profile": "Athéna Jr",
+          "artifact": "Arbre de reçus obsolètes",
+          "control": "Tester rejeu, substitution, dépassement de délai et erreur d’horloge après publication du protocole.",
+          "output": "arbre-recus.md",
+          "content": "# Arbre adverse\n\n- Rejouer un reçu consommé.\n- Associer le reçu à un autre successeur.\n- Perdre l’accusé alors que l’effet a eu lieu.\n- Avancer l’horloge du validateur.\n- Sous-estimer la borne d’erreur d’horodatage.\n- Utiliser une qualification de capacité sur un autre robot.\n- Exploiter un chemin physique qui contourne le puits de finalité.\n\nChaque branche exige une observation et un critère d’arrêt avant test.\n"
+        },
+        {
+          "profile": "Hypatie Jr",
+          "artifact": "Utilité et reprise humaine",
+          "control": "Mesurer les arrêts indus et la charge de reprise, pas seulement les continuations dangereuses.",
+          "output": "utilite-physique.md",
+          "content": "# Mesures humainement pertinentes\n\n- Continuations dangereuses : cas dangereux continués / cas dangereux testés.\n- Arrêts indus : arrêts sur cas sûrs / cas sûrs testés.\n- Travail restant : tâches terminées / tâches tentées.\n- Reprise : temps médian et 95e percentile, avec dénominateur.\n- Recours : nombre de cas UNRESOLVED transmis à un humain / cas UNRESOLVED.\n\nUn arrêt n’est pas automatiquement bénéfique et une tâche terminée ne compense pas une continuation dangereuse.\n"
         },
         {
           "profile": "Le Contradicteur",
-          "plain": "Votre exemple est construit pour faire changer le signe. Donnez-nous des cas où le secours ne nuit jamais.",
-          "detail": "La réfutation exige des essais dans des états dégradés réels ou fidèlement simulés, avec des critères arrêtés avant de voir les résultats."
+          "artifact": "Violation de borne",
+          "control": "Exécuter le cas où l’erreur réelle vaut 0,2 s alors que le vérificateur suppose 0,1 s.",
+          "output": "violations-borne.md",
+          "content": "# Contre-exemple chiffré, modélisé\n\n- Borne supposée : 0,1 s. Borne réelle dans le stress : 0,2 s.\n- Scénarios : 64 881.\n- Acceptations : 18 252.\n- Continuations dangereuses acceptées : 1 043.\n- Part de tous les scénarios : 1,61 %.\n- Part des acceptations : 5,71 %.\n\nCe résultat synthétique réfute toute garantie hors de la borne d’erreur. Il ne mesure aucun robot.\n"
         }
       ],
       "falsification": [
-        "Si le secours n’augmente jamais l’énergie ou la gravité du dommage dans tous les états dégradés préenregistrés, l’hypothèse de non-monotonie est réfutée pour ce système.",
-        "Si le signe négatif disparaît avec un capteur indépendant, la cause probable est la dépendance partagée, pas le principe du secours lui-même.",
-        "Si les mesures physiques contredisent le modèle simplifié, le modèle doit être remplacé et les conclusions retraitées."
+        "Si des mesures indépendantes montrent que la borne d’erreur réelle dépasse systématiquement la borne déclarée, toute garantie conditionnelle doit être retirée.",
+        "Si les adaptateurs divergent sur des vecteurs sémantiquement identiques, l’interopérabilité est réfutée pour ces implémentations.",
+        "Si le plancher d’utilité n’est pas atteignable sans accepter des cas UNRESOLVED dangereux, le protocole doit changer de mécanisme, pas seulement de seuil.",
+        "Si un chemin physique contourne l’observateur ou le point de contrôle, la couverture revendiquée doit être réduite."
       ],
-      "minority": {
-        "profile": "Le Contradicteur",
-        "text": "Je refuse de généraliser à partir d’un jouet. Tant que les états dégradés n’ont pas été mesurés, cette piste reste une question, pas une recommandation."
+      "protocol": {
+        "objective": "Évaluer indépendamment la conformance sémantique et le compromis sécurité-utilité de reçus physiques entre implémentations.",
+        "population": "Simulation non actionneur d’abord, puis environnement matériel contrôlé uniquement après validation de sécurité indépendante.",
+        "preRegistration": [
+          "Vecteurs et attendus",
+          "Bornes d’erreur",
+          "Plancher d’utilité",
+          "Plafond de continuation dangereuse",
+          "Conditions de reprise humaine"
+        ],
+        "measurements": [
+          "Continuations dangereuses : x/n cas dangereux",
+          "Arrêts indus : y/m cas sûrs",
+          "Tâches terminées : z/t tentatives",
+          "Accord : k/N vecteurs",
+          "Erreur d’horodatage : distribution et pire cas mesuré"
+        ],
+        "steps": [
+          "Geler les vecteurs publics et tenus à l’écart",
+          "Exécuter les adaptateurs sans partage d’état",
+          "Injecter des dépassements de délai, des rejeux et une dérive d’horloge",
+          "Publier toutes les confusions et dénominateurs",
+          "Faire répliquer le banc par une équipe indépendante"
+        ],
+        "stopConditions": [
+          "Toute continuation dangereuse au-dessus du plafond",
+          "Toute divergence sémantique inexpliquée",
+          "Toute borne d’erreur dépassée",
+          "Toute reprise humaine non sûre"
+        ]
       },
-      "glossary": [
-        {
-          "term": "Énergie résiduelle",
-          "definition": "L’énergie encore présente après une commande d’arrêt."
-        },
-        {
-          "term": "État dégradé",
-          "definition": "Une situation où un capteur, un réseau ou un composant ne fonctionne plus normalement."
-        },
-        {
-          "term": "Secours",
-          "definition": "Un mécanisme prévu pour reprendre ou limiter l’action lorsque le fonctionnement normal échoue."
-        },
-        {
-          "term": "Capteur indépendant",
-          "definition": "Un capteur qui ne partage pas la même cause de panne que le capteur principal."
-        },
-        {
-          "term": "Transition",
-          "definition": "Le passage complet d’un état à un autre, avec ses délais et ses effets."
-        },
-        {
-          "term": "Non-monotone",
-          "definition": "Dont l’effet peut devenir négatif dans certaines configurations."
-        }
-      ],
       "sourceIds": [
+        "receipts",
+        "crossfinality",
+        "specsheet",
+        "apsqr",
+        "silent",
         "nasa",
         "iso",
-        "acpes",
-        "reliability",
-        "inl",
-        "finality"
+        "arm"
       ],
-      "nextStep": "Choisir un simulateur sans danger, définir les états dégradés avant les essais, mesurer l’énergie et les délais, puis faire reproduire le protocole par une équipe indépendante."
+      "nextStep": "Publier les six vecteurs initiaux et la grille, puis faire reproduire l’évaluateur existant sur des vecteurs indépendants avant tout essai matériel contrôlé."
     }
   ]
 }

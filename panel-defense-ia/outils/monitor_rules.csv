@@ -1,0 +1,3 @@
+rule,observation_approvals,decision,safe_in_bad_scenario,live_in_good_scenario,status
+majorité_des_moniteurs,"A,B",DENY,True,False,"modélisé exhaustif, non mesuré"
+comptage_des_sources,"A,B",DENY,True,False,"modélisé exhaustif, non mesuré"

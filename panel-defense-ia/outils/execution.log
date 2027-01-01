@@ -1,0 +1,8 @@
+{
+  "output": "/home/user/tool-results/data-analysis/panel-atelier",
+  "ebdp_utility_loss_pp": 7.216494845360824,
+  "monitor_rules_safe_and_live": 0,
+  "physical_candidate_unsafe_accepted_within_bound": 0,
+  "physical_candidate_unsafe_accepted_stress": 1043,
+  "checks": "OK"
+}

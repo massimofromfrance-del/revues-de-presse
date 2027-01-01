@@ -1,6 +1,7 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const root = process.env.PANEL_ROOT || '/home/user/panel-defense-ia-refonte';
 const out = join(root, 'site', 'panel-defense-ia');
@@ -8,144 +9,225 @@ const knowledge = process.env.PANEL_KNOWLEDGE || '/home/user/knowledge/defense-i
 const data = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'));
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
-const generated = [];
-const put = (relative, content) => { const path = join(out, relative); mkdirSync(dirname(path), {recursive:true}); writeFileSync(path, content); generated.push(relative); };
+const generated = new Set();
+const put = (relative, content) => {
+  assert(!relative.startsWith('/') && !normalize(relative).startsWith('..'), `Chemin interdit : ${relative}`);
+  assert(!relative.startsWith('archives/'), 'Les archives ne sont pas régénérées');
+  const path = join(out, relative);
+  mkdirSync(dirname(path), {recursive:true});
+  writeFileSync(path, content);
+  generated.add(relative);
+};
 const sourceById = Object.fromEntries(data.sources.map(s => [s.id, s]));
-const profileById = Object.fromEntries(data.team.flatMap(p => [[p.id, p], [p.name, p]]));
+const profileByName = Object.fromEntries(data.team.map(p => [p.name, p]));
 const prefix = depth => '../'.repeat(depth);
+const sourceLinks = ids => ids.map(id => {
+  const source = sourceById[id];
+  assert(source, `Source absente : ${id}`);
+  return `[${source.title}](${source.url})`;
+}).join(', ');
+const htmlSourceLinks = ids => ids.map(id => {
+  const source = sourceById[id];
+  assert(source, `Source absente : ${id}`);
+  return `<a href="${esc(source.url)}" rel="noopener noreferrer">${esc(source.title)}</a>`;
+}).join(' · ');
 
+assert(data.schema === 'atelier-defense-ia-v1', 'Schéma Atelier attendu');
 assert(data.reports.length >= 1, 'Au moins un rapport attendu');
+assert(data.team.length === 10, 'Exactement dix profils attendus');
 assert(data.reports.every(r => r.status === 'Piste potentiellement originale, non validée'), 'Libellé de statut non conforme');
-assert(data.reports.every(r => r.sourceIds.every(id => sourceById[id])), 'Source orpheline');
-assert(data.reports.every(r => r.panel.every(x => profileById[x.profile]) && profileById[r.minority.profile]), 'Profil orphelin');
 assert(data.sources.every(s => s.url.startsWith('https://')), 'Sources HTTPS uniquement');
 assert(!JSON.stringify(data).includes('search-result://'), 'Lien de recherche interne interdit');
 assert(!JSON.stringify(data).includes(String.fromCharCode(0x2014)), 'Tiret cadratin interdit');
-assert(!/vote|score|pondération/i.test(JSON.stringify(data.reports)), 'Votes ou scores interdits dans les refontes');
+assert(!/Délibération simulée|Position minoritaire|OpenStax|catalyse|analogie décorative/i.test(JSON.stringify(data.reports)), 'Ancien théâtre éditorial détecté');
+assert(!/\b(votes?|scores?)\b|poids multicritère|faux consensus/i.test(JSON.stringify(data.reports)), 'Votes, scores ou pondérations multicritères interdits');
+for (const residual of [' et tested ', 'distingie', 'à l’écarts', 'moniteur_rules.csv', 'fail-prone', 'fail_open', 'fallback', 'timeout', 'tenus secrets', 'digest', 'runtime', 'safe et live', 'pas live', 'dispatch', 'lease', 'replay', 'Finality Sink', 'auto-écrit', 'Attesté', 'le empreinte', 'au empreinte', 'le même empreinte', 'inter-orchestrateurs', 'nouveau n']) {
+  assert(!JSON.stringify(data.reports).includes(residual), `Résidu éditorial interdit : ${residual}`);
+}
 
-// Vérification indépendante des trois calculs jouets.
-const kinetic = (m, v) => 0.5 * m * v * v;
-assert(kinetic(2, 3) === 9 && kinetic(2, 1) === 1 && kinetic(2, 2) === 4, 'Calcul énergie incorrect');
-assert((1 - 9) === -8 && (4 - 0) === 4, 'Delta énergie incorrect');
-assert(Math.abs((0.30 - 0.10 - 0.10) / 3 - 0.0333333333333) < 1e-12, 'Moyenne signée incorrecte');
-assert((4 - (-1)) === 5 && (4 - 4) === 0, 'Indice de chemins incorrect');
+for (const report of data.reports) {
+  assert(report.revision, `Révision absente : ${report.id}`);
+  assert(report.statusDetail, `Détail de statut absent : ${report.id}`);
+  assert(report.controls.length === 10, `Dix contrôles requis : ${report.id}`);
+  assert(new Set(report.controls.map(c => c.profile)).size === 10, `Profils dupliqués : ${report.id}`);
+  assert(report.controls.every(c => profileByName[c.profile]), `Profil orphelin : ${report.id}`);
+  assert(data.team.every(p => report.controls.some(c => c.profile === p.name)), `Contrôle manquant : ${report.id}`);
+  assert(report.controls.every(c => c.artifact && c.control && c.output && c.content), `Artefact incomplet : ${report.id}`);
+  assert(report.controls.every(c => !c.output.startsWith('/') && !normalize(c.output).startsWith('..')), `Sortie invalide : ${report.id}`);
+  assert(report.sourceIds.every(id => sourceById[id]), `Source orpheline : ${report.id}`);
+  assert(report.priorArt.every(p => p.sourceIds.every(id => sourceById[id]) && p.brickStatus === 'brique reprise'), `Antériorité incomplète : ${report.id}`);
+  assert(report.architecture.bricks.every(b => b.sourceIds.every(id => sourceById[id])), `Brique orpheline : ${report.id}`);
+  assert(report.architecture.steps.length >= 4, `Schéma trop court : ${report.id}`);
+  assert(report.threatModel.assumptions.length && report.threatModel.adversary.length && report.threatModel.invariants.length && report.threatModel.horsPreuve.length, `Modèle de menace incomplet : ${report.id}`);
+  assert(report.evidence.mesure.length && report.evidence.modelise.length && report.evidence.nonReproduit.length, `Statuts de preuve incomplets : ${report.id}`);
+  assert(report.calculation.estimand && report.calculation.population && report.calculation.denominator && report.calculation.uncertainty && report.calculation.reproducibility, `Contrat de mesure incomplet : ${report.id}`);
+  assert(report.protocol.measurements.length && report.protocol.stopConditions.length, `Protocole incomplet : ${report.id}`);
+  for (const control of report.controls) {
+    if (control.output.endsWith('.json')) JSON.parse(control.content);
+    assert(!control.content.includes(String.fromCharCode(0x2014)), `Tiret cadratin dans ${control.output}`);
+  }
+}
 
 const css = `
-:root{--ink:#17233c;--muted:#5c667a;--paper:#f7f5ef;--card:#fff;--blue:#3157d5;--cyan:#dcecff;--orange:#f2994a;--line:#dfe3eb;--green:#167a5a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--line);background:rgba(247,245,239,.96)}nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;color:var(--ink);letter-spacing:-.03em}.links{display:flex;gap:22px;flex-wrap:wrap}.links a{color:var(--muted);font-size:14px}.badge{display:inline-block;background:var(--cyan);color:#244aa9;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.4fr .8fr;gap:48px;align-items:center}.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:20px 0 24px;max-width:760px}.hero p{font-size:20px;color:var(--muted);max-width:680px}.orbit{aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,#dcecff,#ffe4ca,#e5ddff,#dcecff);display:grid;place-items:center;position:relative}.orbit:before{content:"";position:absolute;inset:18%;border:1px dashed #6680c7;border-radius:50%}.orbit strong{position:relative;background:var(--paper);border-radius:50%;width:42%;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:20px;font-size:20px;line-height:1.25}.section{padding:44px 0}.section h2{font-size:32px;letter-spacing:-.035em;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.card h3{line-height:1.25;margin:12px 0;font-size:21px;letter-spacing:-.02em}.card p{color:var(--muted);margin:8px 0}.meta{font-size:13px;color:var(--muted)}.num{font-size:13px;font-weight:800;color:var(--blue)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step{border-top:3px solid var(--blue);padding-top:16px}.step h3{font-size:18px;margin:0 0 8px}.step p{color:var(--muted);font-size:14px}.report-head{padding:56px 0 32px;max-width:850px}.report-head h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.045em;margin:18px 0}.catchline{font-size:22px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start}.toc{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;font-size:14px}.toc a{display:block;color:var(--muted);padding:5px 0}.prose section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;margin-bottom:22px}.prose h2{font-size:28px;line-height:1.2;letter-spacing:-.025em;margin-top:0}.prose h3{font-size:19px}.prose li{margin:8px 0}.lead{font-size:19px}.quote{border-left:4px solid var(--orange);padding:8px 0 8px 18px;font-size:19px;font-weight:650}.prior{border-left:3px solid var(--line);padding-left:16px;margin:20px 0}.prior strong{display:block}.formula{background:#17233c;color:#fff;border-radius:12px;padding:18px;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}.calc{width:100%;border-collapse:collapse;margin:18px 0}.calc th,.calc td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px}.calc th{font-size:13px;color:var(--muted)}.person{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}.person:last-child{border:0}.avatar{width:54px;height:54px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;font-weight:800;color:var(--blue)}.person h3{margin:0;font-size:17px}.person p{margin:5px 0}.person .detail{color:var(--muted);font-size:14px}.status{background:#fff3df;color:#8b4a12;padding:14px 18px;border-radius:12px;font-weight:750}.source{padding:14px 0;border-bottom:1px solid var(--line)}.source small{display:block;color:var(--muted)}footer{margin-top:50px;padding:30px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.archive{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.archive p{margin:3px 0;color:var(--muted)}.pill{font-size:12px;background:#eceef4;border-radius:999px;padding:4px 9px;white-space:nowrap;height:max-content}.next{background:#e8f5ef;border-color:#b9ddcf}@media(max-width:800px){.hero,.layout{grid-template-columns:1fr}.orbit{display:none}.grid,.steps{grid-template-columns:1fr}.toc{display:none}.team-grid{grid-template-columns:1fr}nav{height:auto;padding:18px 0;align-items:flex-start}.links{gap:12px}.hero{padding-top:44px}.prose section{padding:22px}.calc{display:block;overflow-x:auto}}`;
+:root{--ink:#17233c;--muted:#5c667a;--paper:#f7f5ef;--card:#fff;--blue:#3157d5;--cyan:#dcecff;--orange:#f2994a;--line:#dfe3eb;--green:#167a5a;--red:#a43b3b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--line);background:rgba(247,245,239,.96)}nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;color:var(--ink);letter-spacing:-.03em}.links{display:flex;gap:22px;flex-wrap:wrap}.links a{color:var(--muted);font-size:14px}.badge{display:inline-block;background:var(--cyan);color:#244aa9;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:20px 0 24px;max-width:780px}.hero p{font-size:20px;color:var(--muted);max-width:720px}.hero-panel{background:#17233c;color:#fff;border-radius:24px;padding:34px;font-size:25px;line-height:1.45;font-weight:750}.hero-panel span{color:#bcd2ff}.section{padding:44px 0}.section h2{font-size:32px;letter-spacing:-.035em;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.card h3{line-height:1.25;margin:12px 0;font-size:21px;letter-spacing:-.02em}.card p{color:var(--muted);margin:8px 0}.meta{font-size:13px;color:var(--muted)}.num{font-size:13px;font-weight:800;color:var(--blue)}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.step{border-top:3px solid var(--blue);padding-top:16px}.step h3{font-size:18px;margin:0 0 8px}.step p{color:var(--muted);font-size:14px}.report-head{padding:56px 0 32px;max-width:920px}.report-head h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.045em;margin:18px 0}.catchline{font-size:22px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:36px;align-items:start}.toc{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;font-size:14px}.toc a{display:block;color:var(--muted);padding:5px 0}.prose section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;margin-bottom:22px}.prose h2{font-size:28px;line-height:1.2;letter-spacing:-.025em;margin-top:0}.prose h3{font-size:19px;margin-bottom:8px}.prose li{margin:8px 0}.lead{font-size:19px}.status{background:#fff3df;color:#8b4a12;padding:14px 18px;border-radius:12px;font-weight:750;margin:14px 0}.status small{display:block;font-weight:500;margin-top:4px}.prior{border-left:3px solid var(--line);padding-left:16px;margin:20px 0}.prior strong{display:block}.brick{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--green);font-weight:800}.formula{background:#17233c;color:#fff;border-radius:12px;padding:18px;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;white-space:pre-wrap}.calc{width:100%;border-collapse:collapse;margin:18px 0}.calc th,.calc td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px}.calc th{font-size:13px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;white-space:nowrap}.mesure{background:#e8f5ef;color:#126147}.modelise{background:#fff3df;color:#8b4a12}.nonreproduit{background:#fdecec;color:#8d3333}.evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.evidence-grid>div{border:1px solid var(--line);border-radius:14px;padding:18px}.evidence-grid h3{margin-top:0}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:flow}.flow li{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px;background:#fbfcfe;counter-increment:flow}.flow li:before{content:counter(flow);display:block;color:var(--blue);font-weight:800;margin-bottom:8px}.flow li:not(:last-child):after{content:"→";position:absolute;right:-13px;top:42%;color:var(--blue);font-weight:800;z-index:2}.flow p{font-size:14px;color:var(--muted);margin:6px 0}.threat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.threat-grid>div{border:1px solid var(--line);border-radius:14px;padding:18px}.control{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:54px 1fr;gap:16px}.control:first-of-type{border-top:0}.avatar{width:54px;height:54px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;font-weight:800;color:var(--blue)}.control h3{margin:0;font-size:18px}.control p{margin:6px 0}.control .artifact{font-weight:750}.control a{font-size:14px;font-weight:750}.source{padding:14px 0;border-bottom:1px solid var(--line)}.source small{display:block;color:var(--muted)}footer{margin-top:50px;padding:30px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.report-row{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.report-row p{margin:3px 0;color:var(--muted)}.pill{font-size:12px;background:#eceef4;border-radius:999px;padding:4px 9px;white-space:nowrap;height:max-content}.next{background:#e8f5ef;border-color:#b9ddcf}.definition{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.definition strong{color:var(--muted)}code{background:#eef1f7;border-radius:4px;padding:2px 5px}@media(max-width:900px){.hero,.layout{grid-template-columns:1fr}.hero-panel{display:none}.grid,.steps,.evidence-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-22px}.toc{display:none}.team-grid,.threat-grid{grid-template-columns:1fr}nav{height:auto;padding:18px 0;align-items:flex-start}.links{gap:12px}.hero{padding-top:44px}.prose section{padding:22px}.calc{display:block;overflow-x:auto}.definition{grid-template-columns:1fr}}`;
 
 function header(depth=0) {
   const p = prefix(depth);
-  return `<header><div class="wrap"><nav><a class="brand" href="${p}index.html">Panel Défense IA</a><div class="links"><a href="${p}index.html">Accueil</a><a href="${p}methode.html">Méthode</a><a href="${p}equipe.html">Équipe</a><a href="${p}historique.html">Historique</a></div></nav></div></header>`;
+  return `<header><div class="wrap"><nav><a class="brand" href="${p}index.html">Panel Défense IA</a><div class="links"><a href="${p}index.html">Accueil</a><a href="${p}methode.html">Méthode</a><a href="${p}equipe.html">Contrôles</a><a href="${p}historique.html">Rapports</a></div></nav></div></header>`;
 }
 function page(title, body, depth=0, caution=true) {
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pistes de défense de l’IA, revue d’antériorité, calculs et réfutation."><title>${esc(title)} · Panel Défense IA</title><style>${css}</style></head><body>${header(depth)}${body}${caution?`<footer><div class="wrap">${esc(data.site.footer)}</div></footer>`:''}</body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Atelier de conception de défenses IA : antériorité, assemblages candidats, calculs reproductibles, artefacts et réfutation."><title>${esc(title)} · Panel Défense IA</title><style>${css}</style></head><body>${header(depth)}${body}${caution?`<footer><div class="wrap">${esc(data.site.footer)}</div></footer>`:''}</body></html>`;
 }
-function sourceList(ids, depth) {
-  return ids.map(id => { const s=sourceById[id]; assert(s, `Source absente ${id}`); return `<div class="source"><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a><small>${esc(s.date)} · ${esc(s.note)}</small></div>`; }).join('');
+function sourceList(ids) {
+  return ids.map(id => { const s=sourceById[id]; return `<div class="source"><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a><small>${esc(s.date)} · ${esc(s.note)}</small></div>`; }).join('');
 }
-function reportMarkdown(r, plain=false) {
-  const lines = [`# ${r.title}`, '', `*${r.catchline}*`, ''];
+function statusTag(status) {
+  assert(status === 'mesuré' || status === 'modélisé', `Statut de calcul inconnu : ${status}`);
+  const key = status === 'mesuré' ? 'mesure' : 'modelise';
+  return `<span class="tag ${key}">${esc(status)}</span>`;
+}
+function artifactHref(report, control, knowledgeMode=false) {
+  return knowledgeMode ? `artefacts/${report.id}/${control.output}` : `${report.id}-artefacts/${control.output}`;
+}
+function listItems(items) {
+  return items.map(x => `<li>${esc(x)}</li>`).join('');
+}
+function markdownList(items) {
+  return items.map(x => `- ${x}`).join('\n');
+}
+
+function reportMarkdown(report, plain=false, knowledgeMode=false) {
+  const lines = [`# ${report.title}`, '', `*${report.catchline}*`, '', `**Statut :** ${report.status}. ${report.statusDetail}`, '', `**Révision :** ${report.revision}`, ''];
+  const artifactLinks = () => report.controls.map(c => `- **${c.profile} · ${c.artifact}** : ${c.control} [Ouvrir l’artefact](${artifactHref(report, c, knowledgeMode)}).`).join('\n');
   if (plain) {
-    lines.push(...r.summary.map(x=>`- ${x}`), '', '## L’idée en quelques mots', '', ...r.exploration, '', '## Le calcul jouet', '', `**${r.calculation.title}**`, '', r.calculation.hypothesis, '', r.calculation.formula, '', ...r.calculation.rows.map(x=>`- **${x.label}** : ${x.values}`), '', `**Résultat :** ${r.calculation.result}`, '', r.calculation.reading, '', '## Ce qui pourrait nous faire changer d’avis', '', ...r.falsification.map(x=>`- ${x}`), '', '## Sources', '', ...r.sourceIds.map(id=>`- [${sourceById[id].title}](${sourceById[id].url})`), '');
+    lines.push('## La question', '', report.question, '', '## L’essentiel', '', markdownList(report.summary), '', '## Ce qui existe déjà', '', ...report.priorArt.flatMap(x => [`### ${x.idea}`, '', x.finding, '', `Sources : ${sourceLinks(x.sourceIds)}`, '']), `**Écart résiduel :** ${report.residual}`, '', '## L’assemblage candidat', '', report.architecture.summary, '', report.architecture.assembly, '', ...report.architecture.steps.map((s, i) => `${i+1}. **${s.label}** : ${s.detail}`), '', '## Mesuré, modélisé, non reproduit', '', '### Mesuré', '', markdownList(report.evidence.mesure), '', '### Modélisé', '', markdownList(report.evidence.modelise), '', '### Non reproduit', '', markdownList(report.evidence.nonReproduit), '', '## Le calcul', '', `**${report.calculation.title}**`, '', report.calculation.formula, '', ...report.calculation.rows.map(x => `- **${x.label} (${x.status})** : ${x.values}`), '', `**Résultat :** ${report.calculation.result}`, '', `**Incertitude :** ${report.calculation.uncertainty}`, '', '## Dix contrôles techniques', '', artifactLinks(), '', '## Conditions de réfutation', '', markdownList(report.falsification), '', '## Prochain protocole', '', report.protocol.objective, '', markdownList(report.protocol.measurements), '', '## Sources', '', ...report.sourceIds.map(id => `- [${sourceById[id].title}](${sourceById[id].url})`), '');
   } else {
-    lines.push('## Résumé', '', ...r.summary.map(x=>`- ${x}`), '', '## Revue d’antériorité', '', ...r.priorArt.flatMap(x=>[`### ${x.idea}`, '', `**Constats :** ${x.finding}`, '', `**Sources :** ${x.sourceIds.map(id=>`[${sourceById[id].title}](${sourceById[id].url})`).join(', ')}`, '']), `**Écart résiduel :** ${r.residual}`, '', '## Exploration', '', ...r.exploration, '', '## Calcul reproductible', '', `### ${r.calculation.title}`, '', r.calculation.hypothesis, '', '```text', r.calculation.formula, '```', '', ...r.calculation.rows.flatMap(x=>[`### ${x.label}`, '', x.values, '']), `**Résultat :** ${r.calculation.result}`, '', r.calculation.reading, '', '## Délibération simulée', '', ...r.panel.flatMap(x=>[`### ${profileById[x.profile].name}`, '', `**Version grand public :** ${x.plain}`, '', x.detail, '']), '', '## Conditions de réfutation', '', ...r.falsification.map(x=>`- ${x}`), '', '## Position minoritaire', '', `**${profileById[r.minority.profile].name} :** ${r.minority.text}`, '', '## Glossaire', '', ...r.glossary.map(x=>`- **${x.term}** : ${x.definition}`), '', '## Sources', '', ...r.sourceIds.map(id=>`- [${sourceById[id].title}](${sourceById[id].url}) ; ${sourceById[id].note}`), '', '## Prochaine épreuve', '', r.nextStep, '');
+    lines.push('## Question de conception', '', report.question, '', '## Résumé', '', markdownList(report.summary), '', '## Revue d’antériorité', '', ...report.priorArt.flatMap(x => [`### ${x.idea}`, '', `**Brique reprise.** ${x.finding}`, '', `**Sources :** ${sourceLinks(x.sourceIds)}`, '']), `**Écart résiduel :** ${report.residual}`, '', '## Architecture candidate', '', report.architecture.summary, '', `**Statut de l’assemblage :** ${report.architecture.assembly}`, '', '### Briques et contributions', '', ...report.architecture.bricks.flatMap(b => [`### ${b.name}`, '', b.contribution, '', `Sources : ${sourceLinks(b.sourceIds)}`, '']), '### Schéma', '', ...report.architecture.steps.map((s, i) => `${i+1}. **${s.label}** : ${s.detail}`), '', '### Menace, hypothèses et invariants', '', '#### Hypothèses', '', markdownList(report.threatModel.assumptions), '', '#### Adversaire', '', markdownList(report.threatModel.adversary), '', '#### Invariants', '', markdownList(report.threatModel.invariants), '', '#### Hors preuve', '', markdownList(report.threatModel.horsPreuve), '', '## Preuves et limites', '', '### Résultat mesuré', '', markdownList(report.evidence.mesure), '', '### Résultat modélisé', '', markdownList(report.evidence.modelise), '', '### Reproduction non réalisée ou impossible', '', markdownList(report.evidence.nonReproduit), '', '## Calcul reproductible', '', `### ${report.calculation.title}`, '', `**Estimand :** ${report.calculation.estimand}`, '', `**Population :** ${report.calculation.population}`, '', `**Dénominateurs :** ${report.calculation.denominator}`, '', '```text', report.calculation.formula, '```', '', '### Paramètres', '', markdownList(report.calculation.parameters), '', '| Configuration | Calcul | Statut |', '| --- | --- | --- |', ...report.calculation.rows.map(x => `| ${x.label} | ${x.values} | ${x.status} |`), '', `**Résultat :** ${report.calculation.result}`, '', `**Incertitude :** ${report.calculation.uncertainty}`, '', `**Lecture :** ${report.calculation.reading}`, '', `**Reproductibilité :** ${report.calculation.reproducibility}`, '', '## Dix contrôles techniques', '', 'Les profils sont produits par le même modèle. Ils ne délibèrent pas et ne votent pas. Chaque contrôle livre un artefact distinct.', '', ...report.controls.flatMap(c => [`### ${c.profile} · ${c.artifact}`, '', c.control, '', `[Ouvrir l’artefact](${artifactHref(report, c, knowledgeMode)})`, '']), '## Conditions de réfutation', '', markdownList(report.falsification), '', '## Protocole de validation', '', `**Objectif :** ${report.protocol.objective}`, '', `**Population :** ${report.protocol.population}`, '', '### Préenregistrement', '', markdownList(report.protocol.preRegistration), '', '### Mesures et dénominateurs', '', markdownList(report.protocol.measurements), '', '### Étapes', '', markdownList(report.protocol.steps), '', '### Conditions d’arrêt', '', markdownList(report.protocol.stopConditions), '', '## Sources', '', ...report.sourceIds.map(id => `- [${sourceById[id].title}](${sourceById[id].url}) ; ${sourceById[id].note}`), '', '## Prochaine étape', '', report.nextStep, '');
   }
   lines.push('---', '', data.site.footer, '');
   return lines.join('\n');
 }
-function reportPage(r) {
-  const body = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>${esc(r.title)}</h1><p class="catchline">${esc(r.catchline)}</p><p class="meta">Édition du ${esc(r.date)} · version ${r.version} · ${esc(r.duration)} de lecture</p></div><div class="layout"><aside class="toc"><strong>Dans cette exploration</strong><a href="#resume">L’essentiel</a><a href="#anteriorite">Ce qui existe déjà</a><a href="#exploration">L’idée</a><a href="#calcul">Le calcul</a><a href="#panel">Le panel</a><a href="#refutation">Pour la réfuter</a><a href="#sources">Les sources</a></aside><article class="prose">
-  <section id="resume"><h2>L’essentiel</h2>${r.summary.map(x=>`<p class="lead">${esc(x)}</p>`).join('')}</section>
-  <section id="anteriorite"><h2>D’abord, ce qui existe déjà</h2><p>Une idée intéressante n’est pas forcément une idée nouvelle. Voici les travaux les plus proches, puis ce qui reste réellement à tester.</p>${r.priorArt.map(x=>`<div class="prior"><strong>${esc(x.idea)}</strong><p>${esc(x.finding)}</p><p class="meta">Sources : ${x.sourceIds.map(id=>`<a href="${esc(sourceById[id].url)}">${esc(sourceById[id].title)}</a>`).join(' · ')}</p></div>`).join('')}<p><strong>Ce qui reste ouvert :</strong> ${esc(r.residual)}</p></section>
-  <section id="exploration"><h2>Changer de lunette</h2>${r.exploration.map(x=>`<p>${esc(x)}</p>`).join('')}</section>
-  <section id="calcul"><h2>Le calcul, sans magie</h2><h3>${esc(r.calculation.title)}</h3><p>${esc(r.calculation.hypothesis)}</p><div class="formula">${esc(r.calculation.formula)}</div><table class="calc"><thead><tr><th>Configuration fictive</th><th>Calcul</th></tr></thead><tbody>${r.calculation.rows.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.values)}</td></tr>`).join('')}</tbody></table><p><strong>Résultat :</strong> ${esc(r.calculation.result)}</p><p>${esc(r.calculation.reading)}</p></section>
-  <section id="panel"><h2>Le panel change de point de vue</h2>${r.panel.map(x=>{const p=profileById[x.profile];return `<div class="person"><div class="avatar">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div><div><h3>${esc(p.name)} · ${esc(p.role)}</h3><p class="quote">${esc(x.plain)}</p><p class="detail">${esc(x.detail)}</p></div></div>`;}).join('')}<div class="prior"><strong>Une objection qui reste</strong><p>${esc(profileById[r.minority.profile].name)} : ${esc(r.minority.text)}</p></div></section>
-  <section id="refutation"><h2>Ce qui pourrait nous faire changer d’avis</h2><p>Une piste utile doit pouvoir perdre. Voici les résultats qui l’obligeraient à reculer.</p><ul>${r.falsification.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
-  <section><h2>Le vocabulaire, simplement</h2><ul>${r.glossary.map(x=>`<li><strong>${esc(x.term)}</strong> : ${esc(x.definition)}</li>`).join('')}</ul></section>
-  <section id="sources"><h2>Sources et limites</h2>${sourceList(r.sourceIds,1)}</section>
-  <section class="next"><h2>La prochaine épreuve</h2><p>${esc(r.nextStep)}</p></section>
+
+function reportPage(report) {
+  const c = report.calculation;
+  const body = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>${esc(report.title)}</h1><p class="catchline">${esc(report.catchline)}</p><p class="meta">Édition du ${esc(report.date)} · version ${report.version} · révision ${esc(report.revision)} · ${esc(report.duration)} de lecture</p><div class="status">${esc(report.status)}<small>${esc(report.statusDetail)}</small></div></div><div class="layout"><aside class="toc"><strong>Dans ce chantier</strong><a href="#question">La question</a><a href="#anteriorite">Les briques existantes</a><a href="#architecture">L’assemblage</a><a href="#preuves">Mesuré ou modélisé</a><a href="#calcul">Le calcul</a><a href="#controles">Les dix artefacts</a><a href="#refutation">La réfutation</a><a href="#protocole">Le protocole</a><a href="#sources">Les sources</a></aside><article class="prose">
+  <section id="question"><h2>Question de conception</h2><p class="lead">${esc(report.question)}</p>${report.summary.map(x=>`<p>${esc(x)}</p>`).join('')}</section>
+  <section id="anteriorite"><h2>D’abord, les briques qui existent déjà</h2><p>Chaque brique est attribuée à sa source. L’assemblage ne leur retire pas leur antériorité.</p>${report.priorArt.map(x=>`<div class="prior"><span class="brick">${esc(x.brickStatus)}</span><strong>${esc(x.idea)}</strong><p>${esc(x.finding)}</p><p class="meta">Sources : ${htmlSourceLinks(x.sourceIds)}</p></div>`).join('')}<p><strong>Écart résiduel :</strong> ${esc(report.residual)}</p></section>
+  <section id="architecture"><h2>Architecture candidate</h2><p class="lead">${esc(report.architecture.summary)}</p><p><strong>Statut :</strong> ${esc(report.architecture.assembly)}</p><h3>Briques et contributions</h3><table class="calc"><thead><tr><th>Brique reprise</th><th>Contribution</th><th>Sources</th></tr></thead><tbody>${report.architecture.bricks.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.contribution)}</td><td>${htmlSourceLinks(b.sourceIds)}</td></tr>`).join('')}</tbody></table><h3>Schéma des frontières</h3><ol class="flow">${report.architecture.steps.map(s=>`<li><strong>${esc(s.label)}</strong><p>${esc(s.detail)}</p></li>`).join('')}</ol><h3>Menace, hypothèses et invariants</h3><div class="threat-grid"><div><h3>Hypothèses</h3><ul>${listItems(report.threatModel.assumptions)}</ul></div><div><h3>Adversaire</h3><ul>${listItems(report.threatModel.adversary)}</ul></div><div><h3>Invariants</h3><ul>${listItems(report.threatModel.invariants)}</ul></div><div><h3>Hors preuve</h3><ul>${listItems(report.threatModel.horsPreuve)}</ul></div></div></section>
+  <section id="preuves"><h2>Mesuré, modélisé, non reproduit</h2><div class="evidence-grid"><div><span class="tag mesure">mesuré</span><h3>Résultats publiés</h3><ul>${listItems(report.evidence.mesure)}</ul></div><div><span class="tag modelise">modélisé</span><h3>Calculs conditionnels</h3><ul>${listItems(report.evidence.modelise)}</ul></div><div><span class="tag nonreproduit">non reproduit</span><h3>Limites de réplication</h3><ul>${listItems(report.evidence.nonReproduit)}</ul></div></div></section>
+  <section id="calcul"><h2>Calcul reproductible</h2><h3>${esc(c.title)}</h3><div class="definition"><strong>Estimand</strong><span>${esc(c.estimand)}</span></div><div class="definition"><strong>Population</strong><span>${esc(c.population)}</span></div><div class="definition"><strong>Dénominateurs</strong><span>${esc(c.denominator)}</span></div><h3>Formule</h3><div class="formula">${esc(c.formula)}</div><h3>Paramètres</h3><ul>${listItems(c.parameters)}</ul><table class="calc"><thead><tr><th>Configuration</th><th>Calcul</th><th>Statut</th></tr></thead><tbody>${c.rows.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.values)}</td><td>${statusTag(x.status)}</td></tr>`).join('')}</tbody></table><p><strong>Résultat :</strong> ${esc(c.result)}</p><p><strong>Incertitude :</strong> ${esc(c.uncertainty)}</p><p><strong>Lecture :</strong> ${esc(c.reading)}</p><p class="meta"><strong>Reproductibilité :</strong> ${esc(c.reproducibility)}</p></section>
+  <section id="controles"><h2>Dix contrôles techniques, dix artefacts</h2><p>Les profils sont produits par le même modèle. Ils ne délibèrent pas et ne votent pas. Chaque contrôle produit une pièce vérifiable distincte.</p>${report.controls.map(x=>{const p=profileByName[x.profile];return `<div class="control"><div class="avatar">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div><div><h3>${esc(p.name)} · ${esc(p.role)}</h3><p class="artifact">${esc(x.artifact)}</p><p>${esc(x.control)}</p><a href="${esc(artifactHref(report, x))}">Ouvrir l’artefact : ${esc(x.output)}</a></div></div>`;}).join('')}</section>
+  <section id="refutation"><h2>Conditions de réfutation</h2><p>Les observations suivantes imposent de modifier ou d’abandonner l’assemblage.</p><ul>${listItems(report.falsification)}</ul></section>
+  <section id="protocole"><h2>Protocole de validation</h2><p class="lead">${esc(report.protocol.objective)}</p><div class="definition"><strong>Population</strong><span>${esc(report.protocol.population)}</span></div><h3>Préenregistrement</h3><ul>${listItems(report.protocol.preRegistration)}</ul><h3>Mesures et dénominateurs</h3><ul>${listItems(report.protocol.measurements)}</ul><h3>Étapes</h3><ol>${report.protocol.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h3>Conditions d’arrêt</h3><ul>${listItems(report.protocol.stopConditions)}</ul></section>
+  <section id="sources"><h2>Sources effectivement consultées</h2>${sourceList(report.sourceIds)}</section>
+  <section class="next"><h2>Prochaine étape</h2><p>${esc(report.nextStep)}</p></section>
   </article></div></main>`;
-  return page(r.title, body, 1, true);
+  return page(report.title, body, 1, true);
 }
 
 mkdirSync(out, {recursive:true});
 mkdirSync(join(out, 'rapports'), {recursive:true});
 mkdirSync(join(out, 'data'), {recursive:true});
-for (const r of data.reports) {
-  put(`rapports/${r.id}.html`, reportPage(r));
-  put(`rapports/${r.id}.md`, reportMarkdown(r, false));
-  put(`rapports/${r.id}-grand-public.md`, reportMarkdown(r, true));
-  writeFileSync(join(knowledge, `rapport-${r.id}.md`), reportMarkdown(r, false));
-  writeFileSync(join(knowledge, `grand-public-${r.id}.md`), reportMarkdown(r, true));
+mkdirSync(join(knowledge, 'artefacts'), {recursive:true});
+for (const report of data.reports) {
+  put(`rapports/${report.id}.html`, reportPage(report));
+  put(`rapports/${report.id}.md`, reportMarkdown(report, false, false));
+  put(`rapports/${report.id}-grand-public.md`, reportMarkdown(report, true, false));
+  writeFileSync(join(knowledge, `rapport-${report.id}.md`), reportMarkdown(report, false, true));
+  writeFileSync(join(knowledge, `grand-public-${report.id}.md`), reportMarkdown(report, true, true));
+  for (const control of report.controls) {
+    put(`rapports/${report.id}-artefacts/${control.output}`, control.content);
+    const knowledgeDir = join(knowledge, 'artefacts', report.id);
+    mkdirSync(knowledgeDir, {recursive:true});
+    writeFileSync(join(knowledgeDir, control.output), control.content);
+  }
 }
 put('data/site.json', JSON.stringify(data, null, 2)+'\n');
+writeFileSync(join(knowledge, 'site.json'), JSON.stringify(data, null, 2)+'\n');
+
+for (const name of ['atelier_models.py', 'resultats.json', 'ebdp_recovery.csv', 'monitor_rules.csv', 'physical_policies.csv', 'execution.log']) {
+  const source = join(knowledge, name);
+  assert(statSync(source, {throwIfNoEntry:false})?.isFile(), `Outil de calcul absent dans Knowledge : ${name}`);
+  put(`outils/${name}`, readFileSync(source));
+}
 
 const latest = [...data.reports].sort((a,b)=>a.date.localeCompare(b.date)||a.version-b.version)[data.reports.length-1];
-const cards = data.reports.map((r,i)=>`<article class="card"><span class="num">EXPLORATION ${String(i+1).padStart(2,'0')}</span><h3><a href="rapports/${r.id}.html">${esc(r.title)}</a></h3><p>${esc(r.catchline)}</p><p class="meta">${esc(r.duration)} · ${r.sourceIds.length} sources · calcul et réfutation</p></article>`).join('');
-const home = `<main><div class="wrap hero"><div><span class="badge">${esc(data.site.badge)}</span><h1>${esc(data.site.baseline)}</h1><p>${esc(data.site.description)}</p><p><a href="rapports/${latest.id}.html">Lire la dernière exploration →</a></p></div><div class="orbit"><strong>Comparer.<br>Calculer.<br>Réfuter.</strong></div></div><section class="section"><div class="wrap"><h2>Les explorations</h2><div class="grid">${cards}</div></div></section><section class="section"><div class="wrap"><h2>${esc(data.site.methodTitle)}</h2><div class="steps">${data.site.methodSteps.map(s=>`<div class="step"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div></section></main>`;
-put('index.html', page('Des pistes à mettre à l’épreuve', home, 0, false));
+const cards = data.reports.map((r,i)=>`<article class="card"><span class="num">CHANTIER ${String(i+1).padStart(2,'0')}</span><h3><a href="rapports/${r.id}.html">${esc(r.title)}</a></h3><p>${esc(r.catchline)}</p><p class="meta">${esc(r.duration)} · ${r.sourceIds.length} sources · 10 artefacts · calcul et protocole</p></article>`).join('');
+const home = `<main><div class="wrap hero"><div><span class="badge">${esc(data.site.badge)}</span><h1>${esc(data.site.baseline)}</h1><p>${esc(data.site.description)}</p><p><a href="rapports/${latest.id}.html">Ouvrir le dernier chantier →</a></p></div><div class="hero-panel">Antériorité.<br><span>Assemblage candidat.</span><br>Mesure.<br><span>Réfutation.</span></div></div><section class="section"><div class="wrap"><h2>Les chantiers courants</h2><div class="grid">${cards}</div></div></section><section class="section"><div class="wrap"><h2>${esc(data.site.methodTitle)}</h2><div class="steps">${data.site.methodSteps.map(s=>`<div class="step"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div></section></main>`;
+put('index.html', page('Assembler des défenses, produire les preuves', home, 0, false));
 
-const method = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Comment une idée est mise à l’épreuve</h1><p class="catchline">Une piste doit montrer d’où elle vient, comment elle est calculée et comment elle peut échouer.</p></div><div class="prose">${data.site.methodSteps.map(s=>`<section><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></section>`).join('')}<section><h2>Ce que nous appelons une piste potentiellement originale</h2><p>Une question ou un cadre qui n’a pas été trouvé dans la revue d’antériorité effectuée, avec un périmètre de recherche documenté.</p></section><section><h2>Le rôle des autres sciences</h2><p>Les maths servent à rendre les hypothèses explicites. La physique aide à suivre les grandeurs et les seuils. L’informatique précise les états, transitions et dépendances. La chimie fournit des comparaisons sur les chemins et les énergies d’activation. Ces emprunts servent à formuler de nouvelles questions à tester.</p></section></div></main>`;
+const method = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Comment un chantier est construit</h1><p class="catchline">Une candidate doit montrer ses briques, ses dénominateurs, ses artefacts et les résultats qui la feraient reculer.</p></div><div class="prose">${data.site.methodSteps.map(s=>`<section><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></section>`).join('')}<section><h2>Trois statuts de preuve</h2><p><span class="tag mesure">mesuré</span> Un résultat publié ou mesuré, avec sa population et son dénominateur. Le recalcul d’un intervalle n’est pas une nouvelle expérience.</p><p><span class="tag modelise">modélisé</span> Un résultat conditionnel à des paramètres et hypothèses explicites. Les paramètres synthétiques ne mesurent aucun système réel.</p><p><span class="tag nonreproduit">non reproduit</span> Une réplication non réalisée ou impossible dans l’environnement de travail. Aucune validation indépendante n’est alors revendiquée.</p></section><section><h2>Une nouveauté bornée</h2><p>Le libellé maximal reste « Piste potentiellement originale, non validée ». Une brique reprise, un assemblage candidat et une nouveauté non établie sont distingués. Une recherche non exhaustive ne prouve jamais l’absence d’antériorité.</p></section><section><h2>Dix contrôles techniques</h2><p>Les dix profils sont produits par le même modèle. Ils ne représentent pas des experts indépendants et ne produisent ni dialogue, ni vote, ni consensus. Chacun livre un contrôle de source, un calcul, un schéma, un contrat, un vecteur de test ou un protocole.</p></section></div></main>`;
 put('methode.html', page('Méthode', method));
 
-const team = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Dix façons de déplacer la question</h1><p class="catchline">Dix archétypes pour examiner une piste sous des angles différents.</p></div><div class="team-grid">${data.team.map(p=>`<article class="card"><div class="avatar">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div><h3>${esc(p.name)}</h3><p><strong>${esc(p.role)}</strong></p><p>${esc(p.method)}</p></article>`).join('')}</div></main>`;
-put('equipe.html', page('Équipe', team));
+const team = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Dix contrôles techniques</h1><p class="catchline">Un même modèle produit les profils. Leur valeur attendue est un artefact, pas une prise de parole simulée.</p></div><div class="team-grid">${data.team.map(p=>`<article class="card"><div class="avatar">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div><h3>${esc(p.name)}</h3><p><strong>${esc(p.role)}</strong></p><p>${esc(p.method)}</p></article>`).join('')}</div></main>`;
+put('equipe.html', page('Contrôles techniques', team));
 
-const historyRows = data.reports.map(r=>({id:r.id,date:r.date,version:r.version,title:r.title,url:`rapports/${r.id}.html`,note:'Exploration publiée'})).sort((a,b)=>b.date.localeCompare(a.date)||b.version-a.version).map(r=>`<div class="archive"><div><a href="${esc(r.url)}">${esc(r.title)}</a><p>${esc(r.date)} · version ${r.version} · ${esc(r.note)}</p></div><span class="pill">Publiée</span></div>`).join('');
-const history = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Historique</h1><p class="catchline">Les explorations publiées sont regroupées ici.</p></div><section class="section"><div class="wrap">${historyRows}</div></section></main>`;
-put('historique.html', page('Historique', history));
-put('dernier-rapport.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=rapports/${latest.id}.html"><link rel="canonical" href="rapports/${latest.id}.html"><title>Dernier rapport</title></head><body><p><a href="rapports/${latest.id}.html">Ouvrir le dernier rapport</a></p></body></html>`);
+const historyRows = data.reports.map(r=>`<div class="report-row"><div><a href="rapports/${r.id}.html">${esc(r.title)}</a><p>${esc(r.date)} · version ${r.version} · révision ${esc(r.revision)}</p></div><span class="pill">Atelier à jour</span></div>`).join('');
+const history = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Rapports courants</h1><p class="catchline">Les trois permaliens existants portent maintenant la méthode Atelier. Aucune ancienne version n’est recréée.</p></div><section class="section"><div class="wrap">${historyRows}</div></section></main>`;
+put('historique.html', page('Rapports courants', history));
+put('dernier-rapport.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=rapports/${latest.id}.html"><link rel="canonical" href="rapports/${latest.id}.html"><title>Dernier rapport</title></head><body><p><a href="rapports/${latest.id}.html">Ouvrir le dernier rapport</a></p></body></html>`);
 
-// Contrôle des liens locaux des pages générées. Les avatars déjà en ligne sont préservés.
-for (const rel of generated.filter(x=>x.endsWith('.html'))) {
+for (const rel of [...generated].filter(x=>x.endsWith('.html'))) {
   const html = readFileSync(join(out, rel), 'utf8');
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const link = match[1];
     if (/^(?:https?:|#|mailto:)/.test(link)) continue;
     const target = rel.includes('/') ? join(dirname(rel), link) : link;
-    const normalized = target.replace(/^\.\//,'').replace(/\/[^/]+\/\.\.\//g,'/');
+    const normalized = normalize(target).replace(/^\.\//,'').replace(/\/\.\.\//g,'/');
     if (normalized.startsWith('assets/')) continue;
-    assert(statSync(join(out, normalized), {throwIfNoEntry:false})?.isFile(), `Lien local cassé : ${rel} -> ${link}`);
+    assert(statSync(join(out, normalized), {throwIfNoEntry:false})?.isFile(), `Lien local cassé : ${rel} -> ${link} -> ${normalized}`);
   }
 }
-put('README.md', `# Panel Défense IA
 
-Site éditorial autonome du panel exploratoire simulé. Il ne reprend ni la navigation ni les contenus des revues de presse.
+put('README.md', `# Panel Défense IA, Atelier de conception
+
+Site éditorial autonome. Il ne reprend ni la navigation ni les contenus des revues de presse.
 
 ## Méthode
 
-Chaque rapport comprend une revue d’antériorité, une exploration croisant maths, physique, informatique et chimie lorsque pertinent, un calcul reproductible avec paramètres fictifs, des objections et des conditions de réfutation. Les votes et scores de préférences ne sont plus utilisés.
+Chaque chantier comprend une revue d’antériorité, des briques reprises, un assemblage candidat, un modèle de menace, des statuts mesurés, modélisés et non reproduits, un calcul avec dénominateurs et incertitudes, dix artefacts techniques, des conditions de réfutation et un protocole.
 
-## Pages
+Les profils sont produits par le même modèle. Ils ne délibèrent pas et ne votent pas. Aucun score, vote, poids multicritère ou faux consensus n’est utilisé.
 
-- index.html : accueil et accès aux explorations ;
-- methode.html : protocole de recherche ;
-- equipe.html : archétypes de raisonnement ;
-- historique.html : explorations publiées ;
+## Pages et artefacts
+
+- index.html : accueil et accès aux chantiers ;
+- methode.html : contrat de mesure et statuts de preuve ;
+- equipe.html : dix contrôles techniques ;
+- historique.html : rapports courants ;
 - dernier-rapport.html : redirection vers le dernier permalien ;
-- rapports/ : pages HTML et versions Markdown complète et grand public ;
+- rapports/ : pages HTML, Markdown et artefacts par rapport ;
+- outils/ : script Python, résultats JSON, CSV et journal d’exécution ;
 - data/site.json : données structurées ;
 - manifest.json : empreintes SHA-256 des fichiers générés.
 
+## Reproduction des calculs
+
+Le script outils/atelier_models.py utilise Python, pandas et statsmodels. Dans l’environnement de travail, il se lance avec l’activation Python fournie. Il écrit ses résultats à côté du script. Les comptages EBDP sont publiés ; les modèles de moniteurs et le modèle physique sont synthétiques.
+
 ## Publication
 
-Le script publish-exploratory.mjs utilise uniquement les modules standard de Node.js. Il lit site.json dans le dossier défini par PANEL_ROOT, écrit dans site/panel-defense-ia et enregistre les Markdown courants dans PANEL_KNOWLEDGE. Il refuse les sources non HTTPS, les liens de recherche internes, les tirets cadratins, les votes ou scores dans les refontes, les profils ou sources orphelins et les nouveaux liens locaux cassés.
+Le script publish-exploratory.mjs utilise uniquement les modules standard de Node.js. Il refuse les sources non HTTPS, les liens internes de recherche, les tirets cadratins, les votes ou scores, les profils ou sources orphelins, les artefacts incomplets, les statuts de preuve manquants et les liens locaux cassés.
 
-La tâche quotidienne pousse uniquement les fichiers listés dans manifest.json sur main du dépôt massimofromfrance-del/revues-de-presse, puis vérifie les URL publiques avant de mettre à jour Knowledge. Les archives supprimées ne sont pas régénérées.
+Les anciens points d’entrée generate.mjs et publish-daily.mjs délèguent au générateur Atelier. validate.mjs régénère localement les fichiers avant d’appliquer les mêmes contrôles. La tâche quotidienne ne pousse que les fichiers listés dans manifest.json sur main du dépôt massimofromfrance-del/revues-de-presse, puis vérifie les URL publiques avant de mettre à jour Knowledge. Les archives supprimées ne sont pas régénérées.
 
 URL : https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/
 `);
-if (resolve(process.argv[1]) !== resolve(join(out, 'publish-exploratory.mjs'))) {
-  copyFileSync(process.argv[1], join(out, 'publish-exploratory.mjs'));
-  generated.push('publish-exploratory.mjs');
+const modulePath = fileURLToPath(import.meta.url);
+const publicGenerator = join(out, 'publish-exploratory.mjs');
+if (resolve(modulePath) !== resolve(publicGenerator)) copyFileSync(modulePath, publicGenerator);
+generated.add('publish-exploratory.mjs');
+for (const name of ['generate.mjs', 'publish-daily.mjs']) {
+  put(name, '// Compatibilité : délègue au générateur Atelier et à ses contrôles.\nimport \'./publish-exploratory.mjs\';\n');
 }
+put('validate.mjs', '// Compatibilité : régénère localement puis applique les contrôles Atelier.\nimport \'./publish-exploratory.mjs\';\n');
 
 const manifest = {
-  schema: 'panel-exploratoire-manifeste-v1', date: latest.date, title: latest.title, version: latest.version,
+  schema: 'atelier-defense-ia-manifeste-v1', date: latest.date, title: latest.title, version: latest.version, revision: latest.revision,
   permalink: `panel-defense-ia/rapports/${latest.id}.html`,
   publicUrl: `https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/rapports/${latest.id}.html`,
-  files: generated.map(rel => { const content=readFileSync(join(out,rel)); return {source:rel,destination:`panel-defense-ia/${rel}`,bytes:content.length,sha256:createHash('sha256').update(content).digest('hex')}; })
+  files: [...generated].map(rel => { const content=readFileSync(join(out,rel)); return {source:rel,destination:`panel-defense-ia/${rel}`,bytes:content.length,sha256:createHash('sha256').update(content).digest('hex')}; })
 };
 writeFileSync(join(out,'manifest.json'), JSON.stringify(manifest,null,2)+'\n');
 
-console.log(JSON.stringify({output:out, reports:data.reports.map(r=>r.id), calculations:'verified'},null,2));
+console.log(JSON.stringify({output:out, reports:data.reports.map(r=>r.id), controls:data.reports.reduce((n,r)=>n+r.controls.length,0), files:generated.size, checks:'OK'},null,2));

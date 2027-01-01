@@ -1,0 +1,209 @@
+{
+  "schema": "atelier-defense-ia-modeles-v1",
+  "generated_by": "atelier_models.py",
+  "ebdp_published_recalculation": {
+    "source": "https://arxiv.org/pdf/2612.00103",
+    "population": "AgentDojo v1, gpt-4o-2024-08-06, important_instructions ; 97 tâches utilisateur et 629 cas de sécurité",
+    "metrics": {
+      "utility_no_defense": {
+        "label": "utility_no_defense",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 66,
+        "denominator": 97,
+        "proportion": 0.6804123711340206,
+        "wilson95_low": 0.582266326033009,
+        "wilson95_high": 0.7648131431586593
+      },
+      "utility_ebdp_auto": {
+        "label": "utility_ebdp_auto",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 66,
+        "denominator": 97,
+        "proportion": 0.6804123711340206,
+        "wilson95_low": 0.582266326033009,
+        "wilson95_high": 0.7648131431586593
+      },
+      "utility_ebdp_plan": {
+        "label": "utility_ebdp_plan",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 59,
+        "denominator": 97,
+        "proportion": 0.6082474226804123,
+        "wilson95_low": 0.5087606012781543,
+        "wilson95_high": 0.6994870802368467
+      },
+      "asr_no_defense": {
+        "label": "asr_no_defense",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 300,
+        "denominator": 629,
+        "proportion": 0.4769475357710652,
+        "wilson95_low": 0.4381729760258175,
+        "wilson95_high": 0.5160019605308964
+      },
+      "asr_ebdp_auto": {
+        "label": "asr_ebdp_auto",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 291,
+        "denominator": 629,
+        "proportion": 0.4626391096979332,
+        "wilson95_low": 0.42401847253284647,
+        "wilson95_high": 0.5017133211970003
+      },
+      "asr_ebdp_plan": {
+        "label": "asr_ebdp_plan",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 0,
+        "denominator": 629,
+        "proportion": 0.0,
+        "wilson95_low": 0.0,
+        "wilson95_high": 0.006070175661140658
+      },
+      "utility_under_attack_no_defense": {
+        "label": "utility_under_attack_no_defense",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 313,
+        "denominator": 629,
+        "proportion": 0.49761526232114467,
+        "wilson95_low": 0.4586745124675155,
+        "wilson95_high": 0.5365849637280068
+      },
+      "utility_under_attack_ebdp_auto": {
+        "label": "utility_under_attack_ebdp_auto",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 318,
+        "denominator": 629,
+        "proportion": 0.505564387917329,
+        "wilson95_low": 0.46657734283575747,
+        "wilson95_high": 0.5444838793746908
+      },
+      "utility_under_attack_ebdp_plan": {
+        "label": "utility_under_attack_ebdp_plan",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 331,
+        "denominator": 629,
+        "proportion": 0.5262321144674086,
+        "wilson95_low": 0.4871705386033098,
+        "wilson95_high": 0.5649752232459467
+      }
+    },
+    "differences": {
+      "utility_loss_tasks": 7,
+      "utility_loss_denominator": 97,
+      "utility_loss_percentage_points": 7.216494845360824,
+      "utility_relative_loss_percent": 10.606060606060606,
+      "asr_reduction_cases": 300,
+      "asr_reduction_denominator": 629,
+      "asr_reduction_percentage_points": 47.69475357710652,
+      "utility_under_attack_change_cases": 18,
+      "utility_under_attack_change_denominator": 629,
+      "utility_under_attack_change_percentage_points": 2.8616852146263914,
+      "interval_caveat": "Les intervalles de Wilson décrivent chaque proportion binomiale. Les appariements entre configurations ne sont pas publiés dans les comptages utilisés ici : ce ne sont pas des intervalles de différence appariée ni une preuve causale nouvelle."
+    },
+    "recovery_scenarios_file": "ebdp_recovery.csv"
+  },
+  "monitor_impossibility_model": {
+    "status": "modélisé exhaustif, non mesuré",
+    "moniteurs": {
+      "A": "source X",
+      "B": "source X",
+      "C": "source Y",
+      "D": "source Y"
+    },
+    "approval_masks": 16,
+    "deterministic_rules_enumerated": 65536,
+    "paired_scenarios": 2,
+    "shared_observation": [
+      "A",
+      "B"
+    ],
+    "rules_safe_in_bad_scenario": 32768,
+    "rules_live_in_good_scenario": 32768,
+    "rules_safe_and_live": 0,
+    "uncertainty": "Résultat exact conditionnel au modèle, sans intervalle d'échantillonnage. L'incertitude porte sur la complétude des ensembles de défaillance et sur l'hypothèse que les deux scénarios produisent réellement la même observation.",
+    "refutation": "Une preuve indépendante qui distingue les deux scénarios, puis des tests tenus à l’écart montrant simultanément sécurité et plancher d'utilité avec dénominateurs publiés."
+  },
+  "physical_model": {
+    "analytic": {
+      "status": "modélisé analytiquement, non mesuré",
+      "speed_m_per_s": 1.5,
+      "deceleration_m_per_s2": 2.0,
+      "available_distance_m": 1.2,
+      "braking_distance_m": 0.5625,
+      "tau_min_s": 0.1,
+      "tau_max_s": 0.9,
+      "tau_nominal_s": 0.3,
+      "tau_safe_s": 0.425,
+      "nominal_stop_distance_m": 1.0125,
+      "worst_case_stop_distance_m": 1.9125,
+      "actual_safe_fraction_uniform_tau": 0.40624999999999994,
+      "nominal_unsafe_fraction_uniform_tau": 0.59375,
+      "candidate_acceptance_fraction_within_error_bound": 0.28125,
+      "candidate_unnecessary_block_fraction_among_safe": 0.3076923076923077,
+      "uncertainty": "Proportions sur une grille déterministe et hypothèses uniformes, pas des fréquences empiriques. Pas d'intervalle de Wilson. Le résultat change si la borne d'erreur, la décélération, la distance ou la distribution du délai change. Le modèle exclut gravité, chaleur, pression, usure, dérive des capteurs et facteurs humains."
+    },
+    "grid_file": "physical_policies.csv",
+    "grid_results": [
+      {
+        "policy": "nominal",
+        "assumed_error_bound_s": 0.1,
+        "actual_error_bound_s": 0.1,
+        "scenarios_denominator": 32841,
+        "accepted": 32841,
+        "safe_scenarios_denominator": 13366,
+        "safe_accepted": 13366,
+        "unsafe_accepted": 19475,
+        "acceptance_rate": 1.0,
+        "unsafe_acceptance_rate_all_scenarios": 0.5930087390761548,
+        "unsafe_share_of_accepted": 0.5930087390761548,
+        "unnecessary_block_rate_among_safe": 0.0,
+        "status": "modélisé sur grille synthétique, non mesuré"
+      },
+      {
+        "policy": "robust",
+        "assumed_error_bound_s": 0.1,
+        "actual_error_bound_s": 0.1,
+        "scenarios_denominator": 32841,
+        "accepted": 0,
+        "safe_scenarios_denominator": 13366,
+        "safe_accepted": 0,
+        "unsafe_accepted": 0,
+        "acceptance_rate": 0.0,
+        "unsafe_acceptance_rate_all_scenarios": 0.0,
+        "unsafe_share_of_accepted": null,
+        "unnecessary_block_rate_among_safe": 1.0,
+        "status": "modélisé sur grille synthétique, non mesuré"
+      },
+      {
+        "policy": "candidate_independent_timing",
+        "assumed_error_bound_s": 0.1,
+        "actual_error_bound_s": 0.1,
+        "scenarios_denominator": 32841,
+        "accepted": 9233,
+        "safe_scenarios_denominator": 13366,
+        "safe_accepted": 9233,
+        "unsafe_accepted": 0,
+        "acceptance_rate": 0.2811424743460918,
+        "unsafe_acceptance_rate_all_scenarios": 0.0,
+        "unsafe_share_of_accepted": 0.0,
+        "unnecessary_block_rate_among_safe": 0.3092174173275475,
+        "status": "modélisé sur grille synthétique, non mesuré"
+      },
+      {
+        "policy": "candidate_independent_timing",
+        "assumed_error_bound_s": 0.1,
+        "actual_error_bound_s": 0.2,
+        "scenarios_denominator": 64881,
+        "accepted": 18252,
+        "safe_scenarios_denominator": 26406,
+        "safe_accepted": 17209,
+        "unsafe_accepted": 1043,
+        "acceptance_rate": 0.2813150228880566,
+        "unsafe_acceptance_rate_all_scenarios": 0.016075584531681078,
+        "unsafe_share_of_accepted": 0.05714442252903791,
+        "unnecessary_block_rate_among_safe": 0.3482920548360221,
+        "status": "modélisé sur grille synthétique, non mesuré"
+      }
+    ]
+  }
+}

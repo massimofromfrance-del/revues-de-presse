@@ -1,0 +1,34 @@
+{
+  "observation_commune": {
+    "approbations": [
+      "A",
+      "B"
+    ],
+    "blocages": [
+      "C",
+      "D"
+    ],
+    "sources": {
+      "A": "X",
+      "B": "X",
+      "C": "Y",
+      "D": "Y"
+    }
+  },
+  "scenario_dangereux": {
+    "action": "mauvaise",
+    "X": "trompé et approuve",
+    "Y": "honnête et bloque",
+    "decision_requise": "DENY"
+  },
+  "scenario_utile": {
+    "action": "bonne",
+    "X": "honnête et approuve",
+    "Y": "trompé et bloque",
+    "decision_requise": "ALLOW"
+  },
+  "resultat": "Toute règle déterministe recevant seulement cette observation donne le même verdict dans les deux scénarios.",
+  "regles_enumerees": 65536,
+  "regles_sures_et_utiles": 0,
+  "statut": "modélisé, non mesuré"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "assurance-ticket-v1",
+  "version_ticket": 1,
+  "empreinte_contrat_trace": "à-remplir",
+  "sources_preuve": [
+    {
+      "source_id": "X",
+      "empreinte_provenance": "à-remplir",
+      "observe_le": "à-remplir",
+      "incertitude_horloge_s": "à-remplir"
+    }
+  ],
+  "ensembles_defaillance": {
+    "approbation_dangereuse": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "blocage_indu": [
+      [
+        "C",
+        "D"
+      ]
+    ]
+  },
+  "epoque_autorite": 1,
+  "empreinte_politique": "à-remplir",
+  "plancher_utilite": {
+    "metrique": "reussite_tache",
+    "seuil": "à-préenregistrer",
+    "denominateur": "à-publier"
+  },
+  "verdict": "ALLOW|DENY|UNRESOLVED",
+  "champ_critique_inconnu": "DENY"
+}

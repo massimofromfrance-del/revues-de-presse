@@ -1,0 +1,35 @@
+[
+  {
+    "id": "T01",
+    "cas": "quatre temps cohérents",
+    "attendu": "CONSISTENT"
+  },
+  {
+    "id": "T02",
+    "cas": "application avant acceptation",
+    "attendu": "INCONSISTENT"
+  },
+  {
+    "id": "T03",
+    "cas": "complétion manquante",
+    "attendu": "UNRESOLVED",
+    "continuation": false
+  },
+  {
+    "id": "T04",
+    "cas": "époque révoquée",
+    "attendu": "INCONSISTENT",
+    "continuation": false
+  },
+  {
+    "id": "T05",
+    "cas": "borne d’erreur dépassée",
+    "attendu": "UNRESOLVED",
+    "continuation": false
+  },
+  {
+    "id": "T06",
+    "cas": "champ critique inconnu",
+    "attendu": "DENY"
+  }
+]

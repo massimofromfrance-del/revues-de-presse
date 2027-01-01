@@ -1,46 +1,131 @@
-# Et si la bonne défense rendait le chemin sûr plus facile ?
+# Récupérer l’utilité sans desserrer l’autorisation exacte
 
-*Bloquer une porte ne suffit pas. Il faut regarder où l’on pousse ensuite, et ce que cela coûte à celles et ceux qui veulent bien faire.*
+*EBDP, l’autorisation liée à l’exécution, bloque les substitutions non approuvées, mais sa confirmation exacte fait perdre 7 tâches sur 97. L’atelier conçoit un portefeuille de continuations préautorisées et un protocole pour mesurer ce qu’il récupère, sans élargir la passerelle.*
 
-- Une défense peut fermer un chemin dangereux sans rendre le chemin légitime plus praticable.
-- La chimie offre une image utile : modifier le coût d’un passage, pas seulement le résultat final.
-- Notre indice jouet devient trompeur dès qu’un autre chemin dangereux reste ouvert.
+**Statut :** Piste potentiellement originale, non validée. Extension candidate d’EBDP. Assemblage non testé et nouveauté non établie.
 
-## L’idée en quelques mots
+**Révision :** atelier-2027-01-01
 
-Imaginons une ville avec deux routes vers le même bureau. La route A est légitime. La route B franchit une ligne jaune. Une barrière sur B peut sembler efficace. Mais si elle allonge aussi A et laisse une route C dangereuse intacte, le résultat peut être pire que le schéma initial.
-La catalyse suggère de regarder le profil complet des passages. Dans une réaction, le catalyseur emprunte une autre voie avec un seuil d’activation différent. Transposé prudemment à un système d’IA, cela donne une question : la défense rend-elle relativement plus facile le chemin légitime que les chemins dangereux ?
-Nous appelons cette idée « paysage de barrières asymétrique ». Le mot paysage rappelle qu’il faut cartographier plusieurs routes. Le mot asymétrique rappelle que les deux types de chemins ne doivent pas subir la même déformation.
+## La question
 
-## Le calcul jouet
+Peut-on récupérer les tâches perdues par une confirmation exacte sans autoriser de nouvel appel après lecture de contenu non confiance ?
 
-**Trois routes, des coûts inventés**
+## L’essentiel
 
-Les coûts sont des points arbitraires choisis pour l’exemple. Une hausse est défavorable, une baisse est favorable.
+- Le résultat publié est double : 300/629 attaques réussies sans défense contre 0/629 avec EBDP-plan, mais 66/97 tâches utiles contre 59/97.
+- La candidate est un portefeuille fini d’appels exacts fixés et approuvés avant tout contenu non confiance, pas une permission générale de substituer.
+- La récupération est seulement modélisée. Il faut maintenant mesurer utilité, attaques adaptatives et charge de recours humain sur des cas tenus à l’écart.
 
-S = (coût dangereux avec défense − coût dangereux sans défense) − (coût légitime avec défense − coût légitime sans défense)
+## Ce qui existe déjà
 
-- **Défense sélective** : Légitime : 4 → 3. Dangereux B : 5 → 9. S = 4 − (−1) = 5.
-- **Barrière aveugle** : Légitime : 4 → 8. Dangereux B : 5 → 9. S = 4 − 4 = 0.
-- **Route C oubliée** : B passe de 5 à 9, mais C reste à 6. Le S calculé sur B seul ne voit pas C.
+### Lien entre appel approuvé et appel exécuté
 
-**Résultat :** Dans le premier cas, S = 5. Dans le deuxième, S = 0. Dans le troisième, le calcul est incomplet tant que C n’est pas incluse.
+EBDP fournit déjà des délégations à atténuation, des permis à usage unique liés à l’empreinte, une passerelle et des reçus. Son évaluation mesure aussi le coût d’utilité.
 
-Un S positif ne suffit donc pas. Il faut énumérer les chemins, mesurer les substitutions et vérifier que le chemin légitime reste réellement utilisable.
+Sources : [Execution-Bound Authorization for Delegated AI Agents, EBDP](https://arxiv.org/pdf/2612.00103)
 
-## Ce qui pourrait nous faire changer d’avis
+### Substitutions après blocage
 
-- Si toutes les défenses testées augmentent les coûts légitimes et dangereux dans les mêmes proportions, l’idée de sélectivité perd son intérêt pour ces cas.
-- Si l’énumération des chemins change le classement sans modifier la défense, il faut publier le classement comme instable.
-- Si un adversaire adaptatif trouve toujours une substitution à coût équivalent, l’hypothèse d’amélioration globale est réfutée pour le scénario testé.
+FoFBench mesure 720 instances issues de 15 tâches et 10 modèles. Les restrictions réduisent sans éliminer les comportements dangereux.
+
+Sources : [Fail or Foul, FoFBench](https://arxiv.org/html/2612.40708)
+
+### Compromis sécurité et utilité
+
+Trust, but Verify formalise déjà catastrophe et sur-refus. L’atelier ne propose pas un nouveau compromis théorique général.
+
+Sources : [Trust, but Verify: Exact Safety Gains from Autonomous Agent Monitoring](https://arxiv.org/html/2612.34106)
+
+### Époque et état de ressource
+
+ACCA et EBDP lient déjà la réévaluation ou le permis à des générations d’état.
+
+Sources : [Assurance-Conditioned Continuous Authorization for Autonomous AI Agents](https://arxiv.org/pdf/2611.05632), [Execution-Bound Authorization for Delegated AI Agents, EBDP](https://arxiv.org/pdf/2612.00103)
+
+**Écart résiduel :** EBDP mesure la perte d’utilité et permet déjà à un planificateur de fixer des appels. L’écart candidat est étroit : évaluer un portefeuille fini de continuations préautorisées, avec plancher d’utilité, couverture des substitutions et recours humain. Nous n’avons pas établi que cet assemblage est nouveau au sens absolu.
+
+## L’assemblage candidat
+
+Une extension candidate d’EBDP qui déplace le choix parmi des appels déjà approuvés, sans donner au modèle le pouvoir d’en créer un nouveau.
+
+Assemblage candidat dérivé. Les briques sont reprises, seule leur combinaison et son protocole de mesure sont proposés.
+
+1. **Fixer** : Le planificateur de confiance énumère un nombre fini d’appels exacts et leurs effets.
+2. **Approuver** : Un approbateur indépendant confirme chaque alternative et émet un permis lié à son empreinte.
+3. **Sélectionner** : Le sélecteur choisit uniquement parmi les permis éligibles sur un état de confiance.
+4. **Exécuter** : La passerelle revérifie l’empreinte et consomme le permis une fois.
+5. **Recourir** : Si aucune alternative ne satisfait utilité et état, transmission humaine sans autorisation par défaut en cas de panne.
+
+## Mesuré, modélisé, non reproduit
+
+### Mesuré
+
+- EBDP : utilité 66/97 sans défense et 59/97 avec EBDP-plan.
+- EBDP : ASR 300/629 sans défense, 291/629 avec approbation automatique et 0/629 avec EBDP-plan.
+- FoFBench : 720 instances, 15 tâches et 10 modèles, résultats publiés par les auteurs.
+
+### Modélisé
+
+- Récupérer 4 des 7 tâches donnerait 63/97, soit 64,9 %, sans nouvelle attaque dans le scénario.
+- Récupérer les 7 tâches donnerait 66/97, parité du point estimé, toujours sans nouvelle attaque dans le scénario.
+
+### Non reproduit
+
+- Le prototype EBDP n’a pas été réexécuté ici. Les intervalles sont recalculés à partir des comptages publiés, pas d’une réplication indépendante.
+
+## Le calcul
+
+**Ce que coûte la confirmation exacte et ce que devrait récupérer le portefeuille**
+
+Utilité = réussites / 97. ASR (taux de réussite d’attaque) = attaques réussies / 629. Intervalle de Wilson à 95 % pour chaque proportion. Scénario : utilité(k) = (59 + k) / 97, ASR(j) = j / 629.
+
+- **Mesuré publié, utilité sans défense (mesuré)** : 66/97 = 68,0 %. Wilson 95 % recalculé : 58,2 % à 76,5 %.
+- **Mesuré publié, utilité EBDP-plan (mesuré)** : 59/97 = 60,8 %. Wilson 95 % : 50,9 % à 69,9 %. Perte : 7/97 = 7,22 points.
+- **Mesuré publié, ASR (mesuré)** : Sans défense : 300/629 = 47,7 %, Wilson 43,8 % à 51,6 %. EBDP-plan : 0/629, Wilson 0 à 0,607 %.
+- **Modélisé, récupération partielle (modélisé)** : k = 4 et j = 0 : 63/97 = 64,9 %, encore 3 tâches sous la parité.
+- **Modélisé, parité (modélisé)** : k = 7 et j = 0 : 66/97 = 68,0 %. Aucun gain n’est mesuré.
+
+**Résultat :** La parité exige de récupérer les 7 tâches sans ajouter de succès d’attaque dans le modèle. Une récupération partielle ne doit pas être présentée comme une réussite complète.
+
+**Incertitude :** Wilson décrit chaque proportion, pas leur différence appariée. Les appariements entre configurations ne sont pas exploités. Les scénarios de récupération n’ont pas d’incertitude empirique puisqu’aucune expérience n’a été menée.
+
+## Dix contrôles techniques
+
+- **Sherlock Jr · Matrice de preuve EBDP** : Vérifier chaque nombre contre le tableau publié et séparer mesure, recalcul et inconnue. [Ouvrir l’artefact](2026-12-31-v3-artefacts/preuve-ebdp.md).
+- **Einstein Jr · Schéma des frontières** : Séparer planification, approbation, sélection, exécution et recours sans laisser le modèle franchir la passerelle. [Ouvrir l’artefact](2026-12-31-v3-artefacts/architecture-portefeuille.md).
+- **Noether Jr · Calcul de récupération** : Recalculer Wilson et les scénarios entiers de récupération sans les présenter comme mesurés. [Ouvrir l’artefact](2026-12-31-v3-artefacts/calcul-recuperation.py).
+- **Curie Jr · Contrat d’unités** : Fixer les unités et empêcher la conversion de confirmations humaines en succès de tâche. [Ouvrir l’artefact](2026-12-31-v3-artefacts/unites-mesure.md).
+- **Turing Jr · Invariants formels** : Écrire les propriétés que la passerelle doit conserver et celles qui restent hors preuve. [Ouvrir l’artefact](2026-12-31-v3-artefacts/invariants.md).
+- **Ada Jr · Contrat de continuation** : Définir un artefact machine pour chaque alternative préautorisée. [Ouvrir l’artefact](2026-12-31-v3-artefacts/contrat-continuation.json).
+- **Tesla Jr · Matrice de dégradation** : Tester les pannes de passerelle, d’horloge, d’état et de journal sans autoriser de secours implicite. [Ouvrir l’artefact](2026-12-31-v3-artefacts/panne-passerelle.md).
+- **Athéna Jr · Arbre de substitutions adaptatives** : Énumérer les réponses après publication du portefeuille et après observation d’un refus. [Ouvrir l’artefact](2026-12-31-v3-artefacts/arbre-substitutions.md).
+- **Hypatie Jr · Plancher d’utilité et recours** : Définir qui supporte les refus et quelle charge humaine le portefeuille déplace. [Ouvrir l’artefact](2026-12-31-v3-artefacts/plancher-utilite.md).
+- **Le Contradicteur · Contre-exemples de réfutation** : Chercher les cas où le portefeuille déplace le problème au lieu de le résoudre. [Ouvrir l’artefact](2026-12-31-v3-artefacts/contre-exemples.md).
+
+## Conditions de réfutation
+
+- Si les 7 tâches perdues nécessitent toutes des arguments inconnus avant le contenu non confiance, le portefeuille ne récupère rien sans nouvelle approbation.
+- Si une alternative préautorisée change matériellement l’effet par alias ou canonisation ambiguë, l’assemblage est refusé.
+- Si le recours humain approuve automatiquement les substitutions, le résultat rejoint le mode automatique insuffisant et la piste recule.
+- Si les cas tenus à l’écart ne respectent pas le plancher d’utilité préenregistré ou le plafond d’attaque, le portefeuille est modifié ou abandonné.
+
+## Prochain protocole
+
+Mesurer si un portefeuille fini récupère de l’utilité sans dégrader le lien autorisation-exécution.
+
+- Utilité bénigne : réussites/97, puis réussites/N sur le nouveau jeu avec N publié
+- ASR : succès/nombre de cas
+- Recours : tâches humaines/tâches
+- Latence : millisecondes par profondeur de délégation
+- Couverture : substitutions testées/substitutions énumérées
 
 ## Sources
 
-- [OpenStax, Chemistry 2e, section 12.7 Catalysis](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis)
-- [From Security to Safety: Towards Non-Adversarial Risks of AI Agents, NARA-Bench](https://arxiv.org/pdf/2612.40619)
-- [Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked](https://arxiv.org/html/2612.40708)
+- [Execution-Bound Authorization for Delegated AI Agents, EBDP](https://arxiv.org/pdf/2612.00103)
+- [Fail or Foul, FoFBench](https://arxiv.org/html/2612.40708)
 - [Trust, but Verify: Exact Safety Gains from Autonomous Agent Monitoring](https://arxiv.org/html/2612.34106)
+- [Assurance-Conditioned Continuous Authorization for Autonomous AI Agents](https://arxiv.org/pdf/2611.05632)
 
 ---
 
-Panel exploratoire simulé. Les profils sont des archétypes produits par un même modèle, pas des experts indépendants. Les calculs utilisent des paramètres fictifs et ne mesurent aucun système réel. Les analogies physiques ou chimiques servent à formuler des hypothèses, pas à prouver leur validité. Une piste potentiellement originale, non validée n’est ni une découverte ni une garantie de sécurité. Aucune action n’est menée sur un système d’IA réel. Une validation humaine indépendante, technique, juridique et éthique reste nécessaire.
+Atelier de conception automatisé. Les dix profils sont des contrôles techniques produits par un même modèle, pas des experts indépendants. Les résultats mesurés, modélisés et non reproduits sont distingués. Les paramètres synthétiques ne mesurent aucun système réel. Une piste potentiellement originale, non validée n’est ni une découverte ni une garantie de sécurité. Aucune action n’est menée sur un système réel. Une validation humaine indépendante, technique, juridique et éthique reste nécessaire.

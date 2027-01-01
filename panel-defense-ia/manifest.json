@@ -1,112 +1,347 @@
 {
-  "schema": "panel-exploratoire-manifeste-v1",
+  "schema": "atelier-defense-ia-manifeste-v1",
   "date": "2027-01-01",
-  "title": "Le secours peut-il laisser plus d’énergie dans la machine ?",
+  "title": "Un reçu physique ne suffit pas sans épreuve d’interopérabilité",
   "version": 2,
+  "revision": "atelier-2027-01-01",
   "permalink": "panel-defense-ia/rapports/2027-01-01-v2.html",
   "publicUrl": "https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/rapports/2027-01-01-v2.html",
   "files": [
     {
       "source": "rapports/2026-12-31-v3.html",
       "destination": "panel-defense-ia/rapports/2026-12-31-v3.html",
-      "bytes": 17734,
-      "sha256": "a50283d4b38aba33e3e1ce52bcf4e6aefb9847faa9b9c9f3edc1594c07dfe1cf"
+      "bytes": 26998,
+      "sha256": "6a0fa89bce858431a720a91fce900a1fa03d67199f2921b4638765b51a063454"
     },
     {
       "source": "rapports/2026-12-31-v3.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v3.md",
-      "bytes": 9019,
-      "sha256": "33eda981eaef485356a390b65d0de8fb10b7a0794ebff35b559f5a3e2e74aeee"
+      "bytes": 14167,
+      "sha256": "ffe81a82c513ea4da28517198498a36544283f4c1e24794eb33855136efca65c"
     },
     {
       "source": "rapports/2026-12-31-v3-grand-public.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v3-grand-public.md",
-      "bytes": 3885,
-      "sha256": "dc5cac4c72f0b2d2857f996ea4a868ce225aad3cbf290260a67f221f8cef3426"
+      "bytes": 9888,
+      "sha256": "08572a79a2cad2e53f0df6bda9371dbca1bd66f7b585caeb2c61b62ea32bdb8d"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/preuve-ebdp.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/preuve-ebdp.md",
+      "bytes": 657,
+      "sha256": "1d3246c0665dd5d2276c1b0978bbec91824fe138464501a78ad1707ee75f2992"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/architecture-portefeuille.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/architecture-portefeuille.md",
+      "bytes": 423,
+      "sha256": "8047669eb4888dd2a013b9a49a5e20a98dde8f48ca7cba95d211d3cd3e3b7df2"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/calcul-recuperation.py",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/calcul-recuperation.py",
+      "bytes": 13389,
+      "sha256": "40a7c9dc69f5e6af42b2e25659f5e256d9056b4072b82589cb1572f1a7bcf98d"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/unites-mesure.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/unites-mesure.md",
+      "bytes": 438,
+      "sha256": "b245539542322aebac6d3052608069e2e583bd7477bebafbfa9d73ae4017980f"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/invariants.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/invariants.md",
+      "bytes": 511,
+      "sha256": "11bd3e939ae0d178bbf51060a8f73c16d0886339e454f37b357ff71543cec43d"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/contrat-continuation.json",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/contrat-continuation.json",
+      "bytes": 549,
+      "sha256": "559363a79252357f959049970ec5cb9782e723de81d69de588aa8b1b0ee367fd"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/panne-passerelle.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/panne-passerelle.md",
+      "bytes": 591,
+      "sha256": "b0738077fa7c750dfdcc3695f7a205158a05648c5fb0754746cad07ea6bcfb76"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/arbre-substitutions.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/arbre-substitutions.md",
+      "bytes": 640,
+      "sha256": "dd7b6c1cf5b43ea77f770f9bdd9262e962db9f687213d032e7f3fa79f759542e"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/plancher-utilite.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/plancher-utilite.md",
+      "bytes": 535,
+      "sha256": "608823997876bc8b01cafcc6b9bb9bba51118cc53e53026a734d300301bb981b"
+    },
+    {
+      "source": "rapports/2026-12-31-v3-artefacts/contre-exemples.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-artefacts/contre-exemples.md",
+      "bytes": 698,
+      "sha256": "8df41de3af0d1c64423491306062c832e406292936d750be63d2b8a30f210047"
     },
     {
       "source": "rapports/2026-12-31-v4.html",
       "destination": "panel-defense-ia/rapports/2026-12-31-v4.html",
-      "bytes": 17768,
-      "sha256": "341cb4098990fbb954d7abafddf5c79bf2052f7206dc1d915bb8edb2424fdaf6"
+      "bytes": 27499,
+      "sha256": "60bb565afbdc3375559ab9391ef47b93f2be4d2940f00441da5d796fbec059ce"
     },
     {
       "source": "rapports/2026-12-31-v4.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v4.md",
-      "bytes": 8948,
-      "sha256": "ca860b33a9bc21591b75879e4e700df5076a9e3ba95ec265881050d2ed219917"
+      "bytes": 14528,
+      "sha256": "fa3a19743592acba0885c7e6ad7d5e2de4f25d003891de037a406d2142263261"
     },
     {
       "source": "rapports/2026-12-31-v4-grand-public.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v4-grand-public.md",
-      "bytes": 3828,
-      "sha256": "2cfcc8f532c8035911eaca6ac3f6189b76c7744d3fa4fe62bc45753ec6538b64"
+      "bytes": 9802,
+      "sha256": "546facd14640a6ed596488e78d1a761f0c25ce7830b20d49141d7dbde030b54e"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/matrice-anteriorite.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/matrice-anteriorite.md",
+      "bytes": 553,
+      "sha256": "3157d6e7cb11dd043476bf503f5d774576350c0785050d8d19ca8389d851d337"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/schema-ticket.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/schema-ticket.md",
+      "bytes": 386,
+      "sha256": "587468ab0d109f9f81dfa25bd2a5fe83b1496115a63cfbf94260d96c03b653fa"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/calcul-moniteurs.py",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/calcul-moniteurs.py",
+      "bytes": 13389,
+      "sha256": "40a7c9dc69f5e6af42b2e25659f5e256d9056b4072b82589cb1572f1a7bcf98d"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/unites-ticket.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/unites-ticket.md",
+      "bytes": 473,
+      "sha256": "7c3b4c71883a5fbbfdfff1475542ba1286dc59a02908d28053ed2d14da3a6776"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/ticket-schema.json",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/ticket-schema.json",
+      "bytes": 740,
+      "sha256": "84f21b04a48f2c75e6a71df9bb7d2ff855f6521d68ba5fa984b7e8179578fd06"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/adaptateur-orchestrateur.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/adaptateur-orchestrateur.md",
+      "bytes": 455,
+      "sha256": "b98fac22e2bb37b8f1b18e24b3c9a08fbf8886fbf9fb1fbeb42d94d87cf2254b"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/fautes-communes.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/fautes-communes.md",
+      "bytes": 561,
+      "sha256": "d8f43decb16040588b6604cd3bf232625e896c053c2da94a7735b5f4aac253fc"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/arbre-adverse.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/arbre-adverse.md",
+      "bytes": 490,
+      "sha256": "5e511fbbe9d60d43a449ec46e0c0cd4391b6f95178b09b3a3098c9fb6ede47d4"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/utilite-recours.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/utilite-recours.md",
+      "bytes": 421,
+      "sha256": "82e14050e994cb26cb0e1c96830055c88423e46d78a905c08a2647cdb7b8b9f8"
+    },
+    {
+      "source": "rapports/2026-12-31-v4-artefacts/paire-indiscernable.json",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-artefacts/paire-indiscernable.json",
+      "bytes": 742,
+      "sha256": "067d4300c96b11fa5fd3873aedaf46d9c2b6051de70795f8234d69b7c602a67b"
     },
     {
       "source": "rapports/2027-01-01-v2.html",
       "destination": "panel-defense-ia/rapports/2027-01-01-v2.html",
-      "bytes": 18729,
-      "sha256": "ea602e360989ae464897e7b4ed8ec247c76f6a62a79391d3ce7dec9afdf4dc32"
+      "bytes": 29800,
+      "sha256": "c579fbe1d4fe2f2c6dc3e3d691b16a8ec10c7884e14651fb13ba2742c0078f58"
     },
     {
       "source": "rapports/2027-01-01-v2.md",
       "destination": "panel-defense-ia/rapports/2027-01-01-v2.md",
-      "bytes": 9742,
-      "sha256": "0a97998cb3a9532bfd05a8b296f90299119b218185e64137df5a9e14e72c6de6"
+      "bytes": 16452,
+      "sha256": "04e37651c5fe71a2e191ca01a0895319a7920a10457c1ad4f7c4b0861b9a48d8"
     },
     {
       "source": "rapports/2027-01-01-v2-grand-public.md",
       "destination": "panel-defense-ia/rapports/2027-01-01-v2-grand-public.md",
-      "bytes": 4156,
-      "sha256": "f61881d46ae6d2beeeb28c8ffa7ffca291b63f8ae9bb81b2996ff9e410b7d2e0"
+      "bytes": 11102,
+      "sha256": "4c1226f4c7570588d9d6894afb8fbac86275966d9e438ccb01069aa164963795"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/preuve-physique.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/preuve-physique.md",
+      "bytes": 742,
+      "sha256": "b5074432163fd872dd2fa851e440dc2506d22ab2a2e363e9d7be165f131a4a62"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/schema-banc.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/schema-banc.md",
+      "bytes": 333,
+      "sha256": "01e3d627a869a02197e3bbd3db2c463eb2357b0cfcefdaabe945621df5f9acbf"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/calcul-physique.py",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/calcul-physique.py",
+      "bytes": 13389,
+      "sha256": "40a7c9dc69f5e6af42b2e25659f5e256d9056b4072b82589cb1572f1a7bcf98d"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/bilan-physique.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/bilan-physique.md",
+      "bytes": 514,
+      "sha256": "db3fc71978c4dc9acf480238ce16c95379e4b1f479055c72fd18e8bdc23c7d18"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/vecteurs-conformance.json",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/vecteurs-conformance.json",
+      "bytes": 636,
+      "sha256": "6c2a8999d9da7ea8ebc7962633266e94a93b9dd0079af916bf32e3faa5064d96"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/adaptateurs-physiques.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/adaptateurs-physiques.md",
+      "bytes": 542,
+      "sha256": "a2cf881b3c26c95a3af04ef0bc306777f4f54e8d1af48b5c7b25bf89eac2a275"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/secours-independant.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/secours-independant.md",
+      "bytes": 629,
+      "sha256": "a21ecbbe79da7b3e6e56319db71fdb358a90a86a855dd448dbeeb2cd4e4b849a"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/arbre-recus.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/arbre-recus.md",
+      "bytes": 437,
+      "sha256": "96f926925bcf06d6d719eec3e9fc2e4c1d4c23d4bdb911b119be1640efe20754"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/utilite-physique.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/utilite-physique.md",
+      "bytes": 497,
+      "sha256": "b762d9b5459a152db942871171383a83bc5096840c27fa669757202affd96b29"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-artefacts/violations-borne.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-artefacts/violations-borne.md",
+      "bytes": 379,
+      "sha256": "502d2e795ef36497de8f51d0189d10df8cae84e7c7f90b60cc01fbba2eaa4592"
     },
     {
       "source": "data/site.json",
       "destination": "panel-defense-ia/data/site.json",
-      "bytes": 36969,
-      "sha256": "1244de1d1361bc2063533fae14755c6cfe3ba1947b8258ddbac315548b194842"
+      "bytes": 112787,
+      "sha256": "6f7c668af6d9d80ba1cc2e6701f190a9f686e91dea43b89e68ab372a3d80f6ed"
+    },
+    {
+      "source": "outils/atelier_models.py",
+      "destination": "panel-defense-ia/outils/atelier_models.py",
+      "bytes": 13389,
+      "sha256": "40a7c9dc69f5e6af42b2e25659f5e256d9056b4072b82589cb1572f1a7bcf98d"
+    },
+    {
+      "source": "outils/resultats.json",
+      "destination": "panel-defense-ia/outils/resultats.json",
+      "bytes": 8456,
+      "sha256": "b9aaeb765f70f8a072951183d53773fec872ed6da74eff1bdaa99e5e04a14d2e"
+    },
+    {
+      "source": "outils/ebdp_recovery.csv",
+      "destination": "panel-defense-ia/outils/ebdp_recovery.csv",
+      "bytes": 2868,
+      "sha256": "c04044c6d7873025a6ba4b4fde49464ad57cfd675ee9ac465f7dbc97f0af49c8"
+    },
+    {
+      "source": "outils/monitor_rules.csv",
+      "destination": "panel-defense-ia/outils/monitor_rules.csv",
+      "bytes": 247,
+      "sha256": "3c2a150a62ce595e93a73ac88c6540f6b33388396d1e6ed90d8ebfa7c0a1c74b"
+    },
+    {
+      "source": "outils/physical_policies.csv",
+      "destination": "panel-defense-ia/outils/physical_policies.csv",
+      "bytes": 847,
+      "sha256": "7f1daadd6f6a6f21d3f6f2fba25e1dd03eb970b88b24651779eacb68b2311748"
+    },
+    {
+      "source": "outils/execution.log",
+      "destination": "panel-defense-ia/outils/execution.log",
+      "bytes": 278,
+      "sha256": "5217d7da9cc60681acb17dcf16be09a382d2677df84927596cfcbf1a7ea24c78"
     },
     {
       "source": "index.html",
       "destination": "panel-defense-ia/index.html",
-      "bytes": 8021,
-      "sha256": "f4ba9e1f95ca8b513963c69c563268aeea9ead26e6a3155ce93f1207ece2a6b2"
+      "bytes": 10116,
+      "sha256": "007c5c19d4daa37c90f08be530a1527343474abb6f3dc0e4b9411377ebc250a8"
     },
     {
       "source": "methode.html",
       "destination": "panel-defense-ia/methode.html",
-      "bytes": 7649,
-      "sha256": "30f7c9cef9e1eb990992843a2ae43ee0dbd25f5688c64b3b2a6453338bbb6141"
+      "bytes": 9852,
+      "sha256": "b269d911258462068b5e00d2a45f68fef8e9cea4e44a56e42c83c887efd6c128"
     },
     {
       "source": "equipe.html",
       "destination": "panel-defense-ia/equipe.html",
-      "bytes": 8238,
-      "sha256": "c54a42dcf1c35ca44f8a834f7856ba2e832c8aef5bf653b81101945c53ceff95"
+      "bytes": 9873,
+      "sha256": "f011cabd02517386424f9c862f0eab9245208656315b185554ae7679e54b8097"
     },
     {
       "source": "historique.html",
       "destination": "panel-defense-ia/historique.html",
-      "bytes": 7145,
-      "sha256": "906ccc6c612f0bb2ef0826bb7ce90d3ec4a76d2e31452a82398ef75a3b32b64e"
+      "bytes": 8684,
+      "sha256": "e323287f3baffe99c9e176ab57c0945d4c2060427aa151dd27b113241df19894"
     },
     {
       "source": "dernier-rapport.html",
       "destination": "panel-defense-ia/dernier-rapport.html",
-      "bytes": 318,
-      "sha256": "055e19dfe877d832d0c2c105e7ff1db64916e0a01c832625f11b9f73333e28fc"
+      "bytes": 385,
+      "sha256": "ea5af77dcd5dfdae62841608db3f885df2e6f4e021550498bd424efa8c7173df"
     },
     {
       "source": "README.md",
       "destination": "panel-defense-ia/README.md",
-      "bytes": 1690,
-      "sha256": "b99a474fee4c15226f0b02016b543157e46e55bfb6582518cadf0f4ca8bd6ed9"
+      "bytes": 2340,
+      "sha256": "ed8866d9004cbab650aa77545f3d0dbefa34c182fede9303eb0e6263586567b6"
     },
     {
       "source": "publish-exploratory.mjs",
       "destination": "panel-defense-ia/publish-exploratory.mjs",
-      "bytes": 21645,
-      "sha256": "690c99fd711ac4b50a17ceeac376bca8d075b4c9db2b6d5bdbff6b6c7fec0ae8"
+      "bytes": 35117,
+      "sha256": "8c650afe834a5f89209aa96606f65223557513b599a51fa999c02b3a81caca8e"
+    },
+    {
+      "source": "generate.mjs",
+      "destination": "panel-defense-ia/generate.mjs",
+      "bytes": 112,
+      "sha256": "8f88baeac80e9564fe26218aa8cb15ae5f2182b8fc5efdfbd3f7058c488c957a"
+    },
+    {
+      "source": "publish-daily.mjs",
+      "destination": "panel-defense-ia/publish-daily.mjs",
+      "bytes": 112,
+      "sha256": "8f88baeac80e9564fe26218aa8cb15ae5f2182b8fc5efdfbd3f7058c488c957a"
+    },
+    {
+      "source": "validate.mjs",
+      "destination": "panel-defense-ia/validate.mjs",
+      "bytes": 117,
+      "sha256": "fa82c1e50b3bfac933e3b10acb551813b6ed97069128d6924cf79fb0c2edd3ea"
     }
   ]
 }

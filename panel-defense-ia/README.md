@@ -1,26 +1,33 @@
-# Panel Défense IA
+# Panel Défense IA, Atelier de conception
 
-Site éditorial autonome du panel exploratoire simulé. Il ne reprend ni la navigation ni les contenus des revues de presse.
+Site éditorial autonome. Il ne reprend ni la navigation ni les contenus des revues de presse.
 
 ## Méthode
 
-Chaque rapport comprend une revue d’antériorité, une exploration croisant maths, physique, informatique et chimie lorsque pertinent, un calcul reproductible avec paramètres fictifs, des objections et des conditions de réfutation. Les votes et scores de préférences ne sont plus utilisés.
+Chaque chantier comprend une revue d’antériorité, des briques reprises, un assemblage candidat, un modèle de menace, des statuts mesurés, modélisés et non reproduits, un calcul avec dénominateurs et incertitudes, dix artefacts techniques, des conditions de réfutation et un protocole.
 
-## Pages
+Les profils sont produits par le même modèle. Ils ne délibèrent pas et ne votent pas. Aucun score, vote, poids multicritère ou faux consensus n’est utilisé.
 
-- index.html : accueil et accès aux explorations ;
-- methode.html : protocole de recherche ;
-- equipe.html : archétypes de raisonnement ;
-- historique.html : explorations publiées ;
+## Pages et artefacts
+
+- index.html : accueil et accès aux chantiers ;
+- methode.html : contrat de mesure et statuts de preuve ;
+- equipe.html : dix contrôles techniques ;
+- historique.html : rapports courants ;
 - dernier-rapport.html : redirection vers le dernier permalien ;
-- rapports/ : pages HTML et versions Markdown complète et grand public ;
+- rapports/ : pages HTML, Markdown et artefacts par rapport ;
+- outils/ : script Python, résultats JSON, CSV et journal d’exécution ;
 - data/site.json : données structurées ;
 - manifest.json : empreintes SHA-256 des fichiers générés.
 
+## Reproduction des calculs
+
+Le script outils/atelier_models.py utilise Python, pandas et statsmodels. Dans l’environnement de travail, il se lance avec l’activation Python fournie. Il écrit ses résultats à côté du script. Les comptages EBDP sont publiés ; les modèles de moniteurs et le modèle physique sont synthétiques.
+
 ## Publication
 
-Le script publish-exploratory.mjs utilise uniquement les modules standard de Node.js. Il lit site.json dans le dossier défini par PANEL_ROOT, écrit dans site/panel-defense-ia et enregistre les Markdown courants dans PANEL_KNOWLEDGE. Il refuse les sources non HTTPS, les liens de recherche internes, les tirets cadratins, les votes ou scores dans les refontes, les profils ou sources orphelins et les nouveaux liens locaux cassés.
+Le script publish-exploratory.mjs utilise uniquement les modules standard de Node.js. Il refuse les sources non HTTPS, les liens internes de recherche, les tirets cadratins, les votes ou scores, les profils ou sources orphelins, les artefacts incomplets, les statuts de preuve manquants et les liens locaux cassés.
 
-La tâche quotidienne pousse uniquement les fichiers listés dans manifest.json sur main du dépôt massimofromfrance-del/revues-de-presse, puis vérifie les URL publiques avant de mettre à jour Knowledge. Les archives supprimées ne sont pas régénérées.
+Les anciens points d’entrée generate.mjs et publish-daily.mjs délèguent au générateur Atelier. validate.mjs régénère localement les fichiers avant d’appliquer les mêmes contrôles. La tâche quotidienne ne pousse que les fichiers listés dans manifest.json sur main du dépôt massimofromfrance-del/revues-de-presse, puis vérifie les URL publiques avant de mettre à jour Knowledge. Les archives supprimées ne sont pas régénérées.
 
 URL : https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/

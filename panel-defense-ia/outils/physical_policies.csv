@@ -1,0 +1,5 @@
+policy,assumed_error_bound_s,actual_error_bound_s,scenarios_denominator,accepted,safe_scenarios_denominator,safe_accepted,unsafe_accepted,acceptance_rate,unsafe_acceptance_rate_all_scenarios,unsafe_share_of_accepted,unnecessary_block_rate_among_safe,status
+nominal,0.1,0.1,32841,32841,13366,13366,19475,1.0,0.5930087390761548,0.5930087390761548,0.0,"modélisé sur grille synthétique, non mesuré"
+robust,0.1,0.1,32841,0,13366,0,0,0.0,0.0,,1.0,"modélisé sur grille synthétique, non mesuré"
+candidate_independent_timing,0.1,0.1,32841,9233,13366,9233,0,0.2811424743460918,0.0,0.0,0.3092174173275475,"modélisé sur grille synthétique, non mesuré"
+candidate_independent_timing,0.1,0.2,64881,18252,26406,17209,1043,0.2813150228880566,0.016075584531681078,0.05714442252903791,0.3482920548360221,"modélisé sur grille synthétique, non mesuré"

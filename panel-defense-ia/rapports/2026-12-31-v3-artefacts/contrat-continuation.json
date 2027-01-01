@@ -1,0 +1,20 @@
+{
+  "schema": "continuation-preautorisee-v1",
+  "tache_id": "exemple-synthetique",
+  "alternatives": [
+    {
+      "alternative_id": "A1",
+      "empreinte_appel_canonique": "à-remplir-par-l-implementation",
+      "detenteur": "executant-2",
+      "empreinte_politique": "à-remplir",
+      "epoque_autorite": 1,
+      "version_etat_ressource": "à-remplir",
+      "usage_unique": true
+    }
+  ],
+  "entrees_selection": [
+    "etat-de-confiance-uniquement"
+  ],
+  "si_aucune_alternative_eligible": "RECOURS_HUMAIN",
+  "ouverture_si_panne": false
+}
