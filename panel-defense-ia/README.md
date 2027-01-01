@@ -4,25 +4,32 @@ Site éditorial autonome du panel simulé Défense IA. Il ne reprend ni la navig
 
 ## Pages
 
-- `index.html` : objectif, deux horizons de risque et méthode.
+- `index.html` : présentation de l’édition courante et accès au rapport.
 - `equipe.html` : dix profils simulés, avatars SVG et rôles.
-- `dernier-rapport.html` : résumé initial, délibérations à deux vitesses, révisions, vote, synthèse et recommandations.
+- `dernier-rapport.html` : redirection vers le dernier permalien.
 - `historique.html` : archives datées.
-- `rapports/AAAA-MM-JJ.html` : permalien de chaque rapport.
-- `rapport-AAAA-MM-JJ-v2.md` : dossier complet archivé.
-- `grand-public-AAAA-MM-JJ-v2.md` : version courte archivée.
+- `rapports/AAAA-MM-JJ.html` : rapport quotidien autonome, avec raisonnements experts repliables.
+- `rapports/rapport-AAAA-MM-JJ.md` : dossier complet archivé.
+- `rapports/grand-public-AAAA-MM-JJ.md` : version courte archivée.
+- `data/site.json` : profils, sources et rapports structurés.
 
-## Mettre à jour
+## Publication quotidienne automatique
 
-1. Modifier `data/site.json`, qui contient les profils, les sources et les rapports structurés.
-2. Ajouter les versions Markdown complète et grand public à la racine du dossier.
-3. Exécuter `node generate.mjs dist` pour régénérer les pages dans le dossier de contrôle. Le générateur refuse d’écraser le dossier source.
-4. Exécuter `node validate.mjs dist` pour contrôler les données, les doubles niveaux de lecture, les fiches techniques, les copies Markdown, les liens et l’ordre du rapport.
-5. Relire les faits, les citations, les votes et le rapport minoritaire, puis copier manuellement le contenu validé de `dist/` vers la racine avant publication.
+Le script `publish-daily.mjs` utilise uniquement les modules standard de Node.js :
 
-Le générateur utilise uniquement les modules standard de Node.js. Le site publié ne nécessite ni JavaScript, ni police externe, ni framework.
+```bash
+node publish-daily.mjs <dossier-sources> <dossier-sortie> AAAA-MM-JJ
+```
 
-## Règles éditoriales v2
+Le dossier source doit contenir `site.json`, `rapport-AAAA-MM-JJ.md`, `grand-public-AAAA-MM-JJ.md` et `panel-defense-ia-AAAA-MM-JJ.html`.
+
+Le script refuse la publication si un fichier ou un champ obligatoire manque, si les trois tours sont incomplets, si les poids ne totalisent pas 100 %, si un score ne correspond pas à son calcul, si une source n’est pas en HTTPS, si un lien interne de recherche subsiste ou si un nouveau lien local est cassé. Il produit aussi `manifest.json` avec les empreintes SHA-256 et les destinations GitHub.
+
+La tâche planifiée quotidienne exécute ce contrôle, pousse les fichiers validés sur `main` avec `github_app.push_files`, vérifie le permalien public, puis seulement met à jour le statut de publication dans Knowledge. En cas d’échec, elle conserve le statut local non publié et signale l’erreur sans poser de question.
+
+Le workflow GitHub Pages du dépôt parent déploie le sous-dossier `panel-defense-ia/` après chaque push sur `main`.
+
+## Règles éditoriales
 
 - Ouvrir par un guide de lecture et « L’essentiel en deux minutes ».
 - Donner à chaque intervention une phrase « En clair », puis un « Raisonnement d’expert » repliable.
@@ -30,13 +37,10 @@ Le générateur utilise uniquement les modules standard de Node.js. Le site publ
 - Présenter les échanges comme une reconstitution simulée, jamais comme des agents indépendants.
 - Ajouter « Jr » aux noms connus, sauf au Contradicteur.
 - Séparer les risques actuels documentés des scénarios de super IA hypothétique.
-- Faire précéder la synthèse par les positions, contradictions, révisions et votes.
-- Ne jamais présenter les scores de priorité comme des probabilités ou des mesures d’efficacité.
+- Ne jamais présenter les scores comme des probabilités ou des mesures d’efficacité.
 - Conserver les votes minoritaires, le rapport minoritaire, les inconnues et les risques résiduels.
-- Fournir un glossaire d’au moins huit termes et faire valider les recommandations par des experts humains indépendants.
+- Fournir un glossaire et rappeler que la validation par des experts humains indépendants reste indispensable.
 
-## Publication
-
-Le workflow GitHub Pages du dépôt parent publie le sous-dossier `panel-defense-ia/`. La génération et la validation sont locales. La publication reste une étape distincte et explicitement validée ; la publication automatique des futurs rapports n’est pas configurée.
+Le rapport quotidien autonome utilise du JavaScript local pour afficher les sections repliables. Il ne charge ni police, ni framework, ni ressource externe. Les versions Markdown restent lisibles sans JavaScript.
 
 URL du site : https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/

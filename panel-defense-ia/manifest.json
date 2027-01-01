@@ -1,0 +1,62 @@
+{
+  "date": "2027-01-01",
+  "title": "Évaluer les enchaînements avant de croire aux barrières isolées",
+  "version": 1,
+  "permalink": "panel-defense-ia/rapports/2027-01-01.html",
+  "publicUrl": "https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/rapports/2027-01-01.html",
+  "weightsTotal": 100,
+  "interventionCount": 30,
+  "recommendationCount": 6,
+  "scores": {
+    "R2": 4.4,
+    "R1": 4.35,
+    "R3": 4,
+    "R4": 3.5,
+    "R5": 3.35,
+    "R6": 2.15
+  },
+  "files": [
+    {
+      "source": "index.html",
+      "destination": "panel-defense-ia/index.html",
+      "bytes": 3423,
+      "sha256": "d9accf59c9515e5c9f95b55f3663fd43eff4298af3a0ee68462170d35a59f5b0"
+    },
+    {
+      "source": "historique.html",
+      "destination": "panel-defense-ia/historique.html",
+      "bytes": 2901,
+      "sha256": "c995196d6f460648d6dacb19fd33ebb4ca0c5af8715ca3abc314c0c6d4345a8b"
+    },
+    {
+      "source": "dernier-rapport.html",
+      "destination": "panel-defense-ia/dernier-rapport.html",
+      "bytes": 421,
+      "sha256": "3228099d3da3470f1e44f40c45cfe10b598d8594a1b6d1f405c4d6f920734ea8"
+    },
+    {
+      "source": "rapports/2027-01-01.html",
+      "destination": "panel-defense-ia/rapports/2027-01-01.html",
+      "bytes": 135167,
+      "sha256": "ab96882f98946ec10b0fe93e6283a82b4028f8cb95c9273f0631056fbe0f1045"
+    },
+    {
+      "source": "rapports/rapport-2027-01-01.md",
+      "destination": "panel-defense-ia/rapports/rapport-2027-01-01.md",
+      "bytes": 44403,
+      "sha256": "c4b291457d5a8bb9eed360b11a8838b5f64865ef3299345857a0b652d44860d6"
+    },
+    {
+      "source": "rapports/grand-public-2027-01-01.md",
+      "destination": "panel-defense-ia/rapports/grand-public-2027-01-01.md",
+      "bytes": 3972,
+      "sha256": "45aacd256ad1187a1157c2cbf923f9d4ad3561345b19c5cb087965a7af623f7f"
+    },
+    {
+      "source": "data/site.json",
+      "destination": "panel-defense-ia/data/site.json",
+      "bytes": 189099,
+      "sha256": "6630de2c74c2d6ab77bfd75bd4b7cce2560766685b5b137ecd2d1303dc0bd516"
+    }
+  ]
+}
