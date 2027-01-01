@@ -91,17 +91,12 @@ put('methode.html', page('Méthode', method));
 const team = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Dix façons de déplacer la question</h1><p class="catchline">Dix archétypes pour examiner une piste sous des angles différents.</p></div><div class="team-grid">${data.team.map(p=>`<article class="card"><div class="avatar">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div><h3>${esc(p.name)}</h3><p><strong>${esc(p.role)}</strong></p><p>${esc(p.method)}</p></article>`).join('')}</div></main>`;
 put('equipe.html', page('Équipe', team));
 
-const archiveRows = [...data.reports.map(r=>({id:r.id,date:r.date,version:r.version,title:r.title,url:`rapports/${r.id}.html`,note:'Refonte exploratoire'})), ...data.archives].sort((a,b)=>b.date.localeCompare(a.date)||b.version-a.version).map(r=>`<div class="archive"><div><a href="${esc(r.url)}">${esc(r.title)}</a><p>${esc(r.date)} · version ${r.version} · ${esc(r.note)}</p></div><span class="pill">${r.note==='Original conservé'?'Original':'Refonte'}</span></div>`).join('');
-const history = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Historique</h1><p class="catchline">Les refontes ajoutent une nouvelle version. Les éditions initiales restent consultables.</p></div><section class="section"><div class="wrap">${archiveRows}</div></section></main>`;
+const historyRows = data.reports.map(r=>({id:r.id,date:r.date,version:r.version,title:r.title,url:`rapports/${r.id}.html`,note:'Exploration publiée'})).sort((a,b)=>b.date.localeCompare(a.date)||b.version-a.version).map(r=>`<div class="archive"><div><a href="${esc(r.url)}">${esc(r.title)}</a><p>${esc(r.date)} · version ${r.version} · ${esc(r.note)}</p></div><span class="pill">Publiée</span></div>`).join('');
+const history = `<main class="wrap"><div class="report-head"><span class="badge">${esc(data.site.badge)}</span><h1>Historique</h1><p class="catchline">Les explorations publiées sont regroupées ici.</p></div><section class="section"><div class="wrap">${historyRows}</div></section></main>`;
 put('historique.html', page('Historique', history));
 put('dernier-rapport.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=rapports/${latest.id}.html"><link rel="canonical" href="rapports/${latest.id}.html"><title>Dernier rapport</title></head><body><p><a href="rapports/${latest.id}.html">Ouvrir le dernier rapport</a></p></body></html>`);
 
-mkdirSync(join(out, 'archives'), {recursive:true});
-copyFileSync(join(knowledge, 'rapport-2026-12-31.md'), join(out, 'archives', 'rapport-2026-12-31.md'));
-generated.push('archives/rapport-2026-12-31.md');
-
-// Contrôle des liens locaux des pages générées. Les anciennes pages et les avatars déjà en ligne sont préservés.
-const knownRemote = new Set(['rapports/2026-12-31.html','rapports/2027-01-01.html']);
+// Contrôle des liens locaux des pages générées. Les avatars déjà en ligne sont préservés.
 for (const rel of generated.filter(x=>x.endsWith('.html'))) {
   const html = readFileSync(join(out, rel), 'utf8');
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -109,7 +104,7 @@ for (const rel of generated.filter(x=>x.endsWith('.html'))) {
     if (/^(?:https?:|#|mailto:)/.test(link)) continue;
     const target = rel.includes('/') ? join(dirname(rel), link) : link;
     const normalized = target.replace(/^\.\//,'').replace(/\/[^/]+\/\.\.\//g,'/');
-    if (knownRemote.has(normalized) || normalized.startsWith('assets/')) continue;
+    if (normalized.startsWith('assets/')) continue;
     assert(statSync(join(out, normalized), {throwIfNoEntry:false})?.isFile(), `Lien local cassé : ${rel} -> ${link}`);
   }
 }
@@ -126,7 +121,7 @@ Chaque rapport comprend une revue d’antériorité, une exploration croisant ma
 - index.html : accueil et accès aux explorations ;
 - methode.html : protocole de recherche ;
 - equipe.html : archétypes de raisonnement ;
-- historique.html : refontes et éditions initiales préservées ;
+- historique.html : explorations publiées ;
 - dernier-rapport.html : redirection vers le dernier permalien ;
 - rapports/ : pages HTML et versions Markdown complète et grand public ;
 - data/site.json : données structurées ;
@@ -134,9 +129,9 @@ Chaque rapport comprend une revue d’antériorité, une exploration croisant ma
 
 ## Publication
 
-Le script publish-exploratory.mjs utilise uniquement les modules standard de Node.js. Il lit site.json dans le dossier défini par PANEL_ROOT, écrit dans site/panel-defense-ia et archive les Markdown dans PANEL_KNOWLEDGE. Il refuse les sources non HTTPS, les liens de recherche internes, les tirets cadratins, les votes ou scores dans les refontes, les profils ou sources orphelins et les nouveaux liens locaux cassés.
+Le script publish-exploratory.mjs utilise uniquement les modules standard de Node.js. Il lit site.json dans le dossier défini par PANEL_ROOT, écrit dans site/panel-defense-ia et enregistre les Markdown courants dans PANEL_KNOWLEDGE. Il refuse les sources non HTTPS, les liens de recherche internes, les tirets cadratins, les votes ou scores dans les refontes, les profils ou sources orphelins et les nouveaux liens locaux cassés.
 
-La tâche quotidienne pousse uniquement les fichiers listés dans manifest.json sur main du dépôt massimofromfrance-del/revues-de-presse, puis vérifie les URL publiques avant de mettre à jour Knowledge. Les anciennes pages HTML ne sont pas réécrites.
+La tâche quotidienne pousse uniquement les fichiers listés dans manifest.json sur main du dépôt massimofromfrance-del/revues-de-presse, puis vérifie les URL publiques avant de mettre à jour Knowledge. Les archives supprimées ne sont pas régénérées.
 
 URL : https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/
 `);

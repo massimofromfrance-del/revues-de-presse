@@ -704,31 +704,5 @@
       ],
       "nextStep": "Choisir un simulateur sans danger, définir les états dégradés avant les essais, mesurer l’énergie et les délais, puis faire reproduire le protocole par une équipe indépendante."
     }
-  ],
-  "archives": [
-    {
-      "id": "2026-12-31-v1",
-      "date": "2026-12-31",
-      "version": 1,
-      "title": "Solutions de sécurité IA",
-      "url": "archives/rapport-2026-12-31.md",
-      "note": "Original conservé"
-    },
-    {
-      "id": "2026-12-31-v2",
-      "date": "2026-12-31",
-      "version": 2,
-      "title": "Reprendre le contrôle sans croire aux solutions miracles",
-      "url": "rapports/2026-12-31.html",
-      "note": "Original conservé"
-    },
-    {
-      "id": "2027-01-01-v1",
-      "date": "2027-01-01",
-      "version": 1,
-      "title": "Évaluer les enchaînements avant de croire aux barrières isolées",
-      "url": "rapports/2027-01-01.html",
-      "note": "Original conservé"
-    }
   ]
 }
