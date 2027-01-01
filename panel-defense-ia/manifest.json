@@ -1,7 +1,7 @@
 {
   "schema": "atelier-defense-ia-manifeste-v1",
   "date": "2027-01-01",
-  "title": "Un reçu physique ne suffit pas sans épreuve d’interopérabilité",
+  "title": "Un reçu de robot doit être compris de la même façon par tous",
   "version": 2,
   "revision": "atelier-2027-01-01",
   "permalink": "panel-defense-ia/rapports/2027-01-01-v2.html",
@@ -10,20 +10,20 @@
     {
       "source": "rapports/2026-12-31-v3.html",
       "destination": "panel-defense-ia/rapports/2026-12-31-v3.html",
-      "bytes": 26998,
-      "sha256": "6a0fa89bce858431a720a91fce900a1fa03d67199f2921b4638765b51a063454"
+      "bytes": 31086,
+      "sha256": "879fc729d521521f1aadcdca84e353f179801be94346a7b18033a3249af05355"
     },
     {
       "source": "rapports/2026-12-31-v3.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v3.md",
-      "bytes": 14167,
-      "sha256": "ffe81a82c513ea4da28517198498a36544283f4c1e24794eb33855136efca65c"
+      "bytes": 15669,
+      "sha256": "35922201898cebc65fd5379158ff5d370a40150bc266fe0235d70eae6426c0c6"
     },
     {
       "source": "rapports/2026-12-31-v3-grand-public.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v3-grand-public.md",
-      "bytes": 9888,
-      "sha256": "08572a79a2cad2e53f0df6bda9371dbca1bd66f7b585caeb2c61b62ea32bdb8d"
+      "bytes": 11390,
+      "sha256": "19b13f83befa29b863a1170cf85c27a7f7da30bee7eeac1ec9978aa700dc7ed3"
     },
     {
       "source": "rapports/2026-12-31-v3-artefacts/preuve-ebdp.md",
@@ -88,20 +88,20 @@
     {
       "source": "rapports/2026-12-31-v4.html",
       "destination": "panel-defense-ia/rapports/2026-12-31-v4.html",
-      "bytes": 27499,
-      "sha256": "60bb565afbdc3375559ab9391ef47b93f2be4d2940f00441da5d796fbec059ce"
+      "bytes": 32105,
+      "sha256": "6a8df4b918a92953d0ab554cd53220361ccf293cd71c0e077915ac9724cdebdf"
     },
     {
       "source": "rapports/2026-12-31-v4.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v4.md",
-      "bytes": 14528,
-      "sha256": "fa3a19743592acba0885c7e6ad7d5e2de4f25d003891de037a406d2142263261"
+      "bytes": 16541,
+      "sha256": "c32878b07432e911c7ac3ee183a866428bd85993365e0015220b4e5dc77ab017"
     },
     {
       "source": "rapports/2026-12-31-v4-grand-public.md",
       "destination": "panel-defense-ia/rapports/2026-12-31-v4-grand-public.md",
-      "bytes": 9802,
-      "sha256": "546facd14640a6ed596488e78d1a761f0c25ce7830b20d49141d7dbde030b54e"
+      "bytes": 11815,
+      "sha256": "987771426139fd7772272c5a7a7aeae575022fce48a0bd5719d0c64e895da75d"
     },
     {
       "source": "rapports/2026-12-31-v4-artefacts/matrice-anteriorite.md",
@@ -166,20 +166,20 @@
     {
       "source": "rapports/2027-01-01-v2.html",
       "destination": "panel-defense-ia/rapports/2027-01-01-v2.html",
-      "bytes": 29800,
-      "sha256": "c579fbe1d4fe2f2c6dc3e3d691b16a8ec10c7884e14651fb13ba2742c0078f58"
+      "bytes": 34065,
+      "sha256": "bbe23548bc15ccff9cf042e154aad56a6b3aa059362a2c104c2494ec4c171de8"
     },
     {
       "source": "rapports/2027-01-01-v2.md",
       "destination": "panel-defense-ia/rapports/2027-01-01-v2.md",
-      "bytes": 16452,
-      "sha256": "04e37651c5fe71a2e191ca01a0895319a7920a10457c1ad4f7c4b0861b9a48d8"
+      "bytes": 18133,
+      "sha256": "8e9f352b52ae33c6332e22d75145c2502a68d44c355acb66672259f78d1d3f96"
     },
     {
       "source": "rapports/2027-01-01-v2-grand-public.md",
       "destination": "panel-defense-ia/rapports/2027-01-01-v2-grand-public.md",
-      "bytes": 11102,
-      "sha256": "4c1226f4c7570588d9d6894afb8fbac86275966d9e438ccb01069aa164963795"
+      "bytes": 12783,
+      "sha256": "c26da20fd6517f2f32df3f85713e53aecc83026fd8af9de9cca25a4c3e5cc745"
     },
     {
       "source": "rapports/2027-01-01-v2-artefacts/preuve-physique.md",
@@ -244,8 +244,8 @@
     {
       "source": "data/site.json",
       "destination": "panel-defense-ia/data/site.json",
-      "bytes": 112787,
-      "sha256": "6f7c668af6d9d80ba1cc2e6701f190a9f686e91dea43b89e68ab372a3d80f6ed"
+      "bytes": 119123,
+      "sha256": "cd8ca2b79297c9bb81877343f23a791aaface2670207ef4b988b2671fe2e68ca"
     },
     {
       "source": "outils/atelier_models.py",
@@ -286,26 +286,26 @@
     {
       "source": "index.html",
       "destination": "panel-defense-ia/index.html",
-      "bytes": 10116,
-      "sha256": "007c5c19d4daa37c90f08be530a1527343474abb6f3dc0e4b9411377ebc250a8"
+      "bytes": 12381,
+      "sha256": "0dcaa29714eb88c2b151552ce8e5513244931e9065fd77a14cabc157f5d73af9"
     },
     {
       "source": "methode.html",
       "destination": "panel-defense-ia/methode.html",
-      "bytes": 9852,
-      "sha256": "b269d911258462068b5e00d2a45f68fef8e9cea4e44a56e42c83c887efd6c128"
+      "bytes": 11872,
+      "sha256": "69676d0cce08f6c3f737ade5f954155ef40f012b6bb040fe6e9f991b11c0f908"
     },
     {
       "source": "equipe.html",
       "destination": "panel-defense-ia/equipe.html",
-      "bytes": 9873,
-      "sha256": "f011cabd02517386424f9c862f0eab9245208656315b185554ae7679e54b8097"
+      "bytes": 11882,
+      "sha256": "005b037cddb4ca7ae263c398bb8c9430b82bd4699b83028553719eb08b9e234a"
     },
     {
       "source": "historique.html",
       "destination": "panel-defense-ia/historique.html",
-      "bytes": 8684,
-      "sha256": "e323287f3baffe99c9e176ab57c0945d4c2060427aa151dd27b113241df19894"
+      "bytes": 10700,
+      "sha256": "e95c825b85e0a53f60a9210a688bf8a3a763ba104a238a40d5b3449fec5b10f3"
     },
     {
       "source": "dernier-rapport.html",
@@ -316,14 +316,14 @@
     {
       "source": "README.md",
       "destination": "panel-defense-ia/README.md",
-      "bytes": 2340,
-      "sha256": "ed8866d9004cbab650aa77545f3d0dbefa34c182fede9303eb0e6263586567b6"
+      "bytes": 2597,
+      "sha256": "271ee244d38a1c91dbfc89d4f90ec01877ff0d8c0d8a1d85deb91bda63616cd5"
     },
     {
       "source": "publish-exploratory.mjs",
       "destination": "panel-defense-ia/publish-exploratory.mjs",
-      "bytes": 35117,
-      "sha256": "8c650afe834a5f89209aa96606f65223557513b599a51fa999c02b3a81caca8e"
+      "bytes": 39488,
+      "sha256": "2cdd1efd219e26f053c0d5a7bed83b18224f992144cd93b9fd56429331eb9231"
     },
     {
       "source": "generate.mjs",

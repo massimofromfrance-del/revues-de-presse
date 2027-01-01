@@ -1,20 +1,39 @@
-# Le ticket de preuve doit survivre au changement d’orchestrateur
+# Changer de logiciel ne doit pas faire perdre les preuves de sécurité
 
-*Un contrat portable doit transporter les sources, les défaillances conjointes, l’époque d’autorisation et le plancher d’utilité. Surtout, il doit rendre visibles les cas où aucune règle ne peut être à la fois sûre et utile.*
+*Quand le logiciel qui coordonne une IA est remplacé, les preuves qui justifient ses autorisations doivent rester vérifiables. Deux situations différentes peuvent donner les mêmes signaux : il faut alors une information supplémentaire pour ne pas confondre danger et action utile.*
 
 **Statut :** Piste potentiellement originale, non validée. Contrat candidat assemblé à partir de travaux publiés. Aucune nouvelle règle de moniteurs revendiquée.
 
 **Révision :** atelier-2027-01-01
 
+## Lire en clair
+
+**Le problème.** Une IA demande à utiliser un outil. Plusieurs programmes de contrôle donnent leur accord. Si l’on change le logiciel qui coordonne l’ensemble, comment savoir que ces accords veulent toujours dire la même chose ?
+
+**L’idée.** Le ticket est une fiche qui accompagne la demande. Il indique qui a validé quoi, à quel moment, avec quelles hypothèses, et ce qui doit se passer si une information manque.
+
+**Exemple pédagogique, pas une mesure nouvelle.** Deux contrôleurs A et B approuvent. Dans un cas, leur approbation porte sur une action dangereuse ; dans l’autre, sur une action utile. Si le ticket ne contient que « A et B ont approuvé », le nouveau logiciel voit la même chose dans les deux cas. Il doit soit tout bloquer, soit tout autoriser : il ne peut pas faire la distinction.
+
+**À retenir.** Transporter les noms des contrôleurs ne suffit pas. Il faut transporter une preuve qui distingue vraiment le danger de l’usage légitime, puis vérifier que deux logiciels aboutissent au même verdict.
+
+### Mots techniques, expliqués simplement
+
+- **Orchestrateur** : Le logiciel qui coordonne les outils, les validations et les journaux d’une IA.
+- **Ticket de preuve** : Une fiche lisible par machine qui accompagne une demande et conserve les éléments nécessaires à sa vérification.
+- **Époque d’autorisation** : La période pendant laquelle une autorisation est considérée comme valide. Une preuve trop ancienne doit être refusée.
+- **Défaillance conjointe** : Un même problème qui fait échouer plusieurs contrôles en même temps.
+- **Plancher d’utilité** : Le nombre minimal de tâches légitimes qui doivent encore aboutir.
+- **Indéterminé** : Le système ne peut pas décider sans risque. Il ne doit pas transformer ce doute en autorisation.
+
 ## La question
 
-Quel contrat complet doit être transporté et testé entre orchestrateurs pour ne pas perdre les hypothèses de sécurité et d’utilité en chemin ?
+L’orchestrateur est le logiciel qui coordonne les outils et les validations d’une IA. Si on le remplace, comment être sûr que les mêmes actions dangereuses restent bloquées et que les actions utiles restent possibles ?
 
 ## L’essentiel
 
-- Les traces, les ensembles de défaillance, les époques et les vecteurs de conformance existent déjà dans des travaux distincts.
-- La candidate est un ticket portable dont la sémantique doit produire le même verdict sur deux orchestrateurs, avec utilité et incertitude explicites.
-- Un modèle exhaustif trouve 0 règle sûre et utile parmi 65 536 lorsque deux scénarios produisent la même observation. Une preuve supplémentaire est indispensable.
+- Des méthodes existantes enregistrent déjà les étapes, les approbations et les journaux d’une IA.
+- Le chantier propose un ticket, c’est-à-dire une fiche lisible par machine, qui accompagne la tâche et conserve les preuves, leur date de validité et le niveau minimal de travail utile attendu.
+- Dans un exemple calculé, deux situations, l’une dangereuse et l’autre utile, donnent les mêmes approbations. Aucune des 65 536 règles testées ne peut les distinguer : il manque une information.
 
 ## Ce qui existe déjà
 

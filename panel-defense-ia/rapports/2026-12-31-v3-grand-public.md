@@ -1,20 +1,38 @@
-# Récupérer l’utilité sans desserrer l’autorisation exacte
+# Une protection trop stricte ne doit pas bloquer tout le travail utile
 
-*EBDP, l’autorisation liée à l’exécution, bloque les substitutions non approuvées, mais sa confirmation exacte fait perdre 7 tâches sur 97. L’atelier conçoit un portefeuille de continuations préautorisées et un protocole pour mesurer ce qu’il récupère, sans élargir la passerelle.*
+*Une défense a bloqué toutes les attaques testées, mais aussi 7 tâches utiles sur 97. L’idée : prévoir à l’avance quelques solutions de rechange approuvées, sans laisser l’IA en inventer de nouvelles.*
 
 **Statut :** Piste potentiellement originale, non validée. Extension candidate d’EBDP. Assemblage non testé et nouveauté non établie.
 
 **Révision :** atelier-2027-01-01
 
+## Lire en clair
+
+**Le problème.** Un agent doit réserver une salle. L’appel exact à l’outil a été approuvé. Si le service propose un horaire légèrement différent, une confirmation trop stricte refuse la suite, alors qu’une alternative pourrait avoir été approuvée à l’avance.
+
+**L’idée.** Au lieu de laisser l’agent improviser, on prépare une petite liste d’actions de rechange. Chaque action est précise et approuvée à l’avance. L’agent peut seulement choisir dans cette liste.
+
+**Exemple pédagogique, pas une mesure nouvelle.** Trois façons de réserver une salle sont validées avant la tâche. Si la première devient indisponible, l’agent peut choisir l’une des deux autres. Il ne peut pas réserver un autre bâtiment ni modifier les droits.
+
+**À retenir.** La question n’est pas seulement « est-ce que cela bloque les attaques ? », mais aussi « est-ce que les tâches légitimes aboutissent encore ? ».
+
+### Mots techniques, expliqués simplement
+
+- **EBDP** : Un système qui lie chaque autorisation à un appel précis d’un outil, pour empêcher son remplacement par un autre appel.
+- **Continuation préautorisée** : Une action de rechange définie et approuvée à l’avance.
+- **Passerelle** : Le point de contrôle qui vérifie l’action avant son exécution.
+- **ASR** : La part des attaques qui réussissent malgré la défense. Plus elle est basse, mieux c’est.
+- **Utilité** : La part des tâches légitimes qui aboutissent.
+
 ## La question
 
-Peut-on récupérer les tâches perdues par une confirmation exacte sans autoriser de nouvel appel après lecture de contenu non confiance ?
+Une IA se voit refuser une action parce qu’elle n’est pas exactement celle qui avait été approuvée. Peut-on lui permettre de choisir parmi quelques solutions déjà validées, sans ouvrir la porte à de nouvelles actions ?
 
 ## L’essentiel
 
-- Le résultat publié est double : 300/629 attaques réussies sans défense contre 0/629 avec EBDP-plan, mais 66/97 tâches utiles contre 59/97.
-- La candidate est un portefeuille fini d’appels exacts fixés et approuvés avant tout contenu non confiance, pas une permission générale de substituer.
-- La récupération est seulement modélisée. Il faut maintenant mesurer utilité, attaques adaptatives et charge de recours humain sur des cas tenus à l’écart.
+- Dans l’étude reprise, la protection réduit les attaques réussies de 300 sur 629 à 0 sur 629. En contrepartie, les tâches réussies passent de 66 sur 97 à 59 sur 97.
+- Le chantier propose une liste fermée de solutions de rechange, choisies et approuvées avant que l’IA ne lise des contenus non fiables.
+- Le gain est seulement calculé dans un scénario. Il reste à tester sur de nouveaux cas, avec les attaques et le temps de validation humaine.
 
 ## Ce qui existe déjà
 

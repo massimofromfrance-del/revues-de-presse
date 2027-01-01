@@ -4,29 +4,29 @@
   "site": {
     "title": "Panel Défense IA, Atelier de conception",
     "badge": "Atelier de conception",
-    "baseline": "Assembler des défenses. Produire les preuves.",
-    "description": "Trois chantiers techniques partent de résultats publiés, assemblent des briques existantes et livrent schémas, contrats, calculs, vecteurs de test et conditions de réfutation.",
-    "methodTitle": "La méthode de l’atelier",
+    "baseline": "Des défenses expliquées simplement. Des preuves à vérifier.",
+    "description": "Trois problèmes concrets, expliqués avec des exemples, puis examinés avec des sources, des calculs et des tests. Chaque chantier montre ce qui existe déjà, ce qui est proposé et ce qui reste à prouver.",
+    "methodTitle": "Comment lire un chantier",
     "methodSteps": [
       {
-        "title": "1. Antériorité",
-        "text": "Ouvrir les sources primaires et nommer la brique déjà publiée, sans revendiquer sa paternité."
+        "title": "1. Partir de l’existant",
+        "text": "Lire les travaux publiés et dire clairement ce qui est déjà connu."
       },
       {
-        "title": "2. Assemblage",
-        "text": "Définir l’architecture candidate, ses frontières, ses hypothèses et ce qui reste hors preuve."
+        "title": "2. Expliquer l’idée",
+        "text": "Décrire le problème avec un exemple concret, puis montrer le fonctionnement proposé."
       },
       {
-        "title": "3. Mesure",
-        "text": "Fixer estimand, population, dénominateurs, unités, utilité et incertitudes."
+        "title": "3. Mesurer les deux côtés",
+        "text": "Compter séparément les dangers bloqués et les tâches utiles perdues."
       },
       {
-        "title": "4. Dix contrôles",
-        "text": "Chaque profil produit un artefact vérifiable. Aucun dialogue, vote ou consensus simulé."
+        "title": "4. Fournir les preuves",
+        "text": "Dix contrôles produisent des pièces consultables, pas des avis simulés."
       },
       {
-        "title": "5. Réfutation",
-        "text": "Publier les contre-exemples, le protocole et les résultats qui imposeraient de reculer."
+        "title": "5. Dire ce qui ferait reculer",
+        "text": "Publier les résultats qui imposeraient de modifier ou d’abandonner l’idée."
       }
     ],
     "footer": "Atelier de conception automatisé. Les dix profils sont des contrôles techniques produits par un même modèle, pas des experts indépendants. Les résultats mesurés, modélisés et non reproduits sont distingués. Les paramètres synthétiques ne mesurent aucun système réel. Une piste potentiellement originale, non validée n’est ni une découverte ni une garantie de sécurité. Aucune action n’est menée sur un système réel. Une validation humaine indépendante, technique, juridique et éthique reste nécessaire."
@@ -230,17 +230,17 @@
       "date": "2026-12-31",
       "version": 3,
       "revision": "atelier-2027-01-01",
-      "title": "Récupérer l’utilité sans desserrer l’autorisation exacte",
-      "catchline": "EBDP, l’autorisation liée à l’exécution, bloque les substitutions non approuvées, mais sa confirmation exacte fait perdre 7 tâches sur 97. L’atelier conçoit un portefeuille de continuations préautorisées et un protocole pour mesurer ce qu’il récupère, sans élargir la passerelle.",
+      "title": "Une protection trop stricte ne doit pas bloquer tout le travail utile",
+      "catchline": "Une défense a bloqué toutes les attaques testées, mais aussi 7 tâches utiles sur 97. L’idée : prévoir à l’avance quelques solutions de rechange approuvées, sans laisser l’IA en inventer de nouvelles.",
       "duration": "12 min",
       "status": "Piste potentiellement originale, non validée",
       "statusDetail": "Extension candidate d’EBDP. Assemblage non testé et nouveauté non établie.",
       "summary": [
-        "Le résultat publié est double : 300/629 attaques réussies sans défense contre 0/629 avec EBDP-plan, mais 66/97 tâches utiles contre 59/97.",
-        "La candidate est un portefeuille fini d’appels exacts fixés et approuvés avant tout contenu non confiance, pas une permission générale de substituer.",
-        "La récupération est seulement modélisée. Il faut maintenant mesurer utilité, attaques adaptatives et charge de recours humain sur des cas tenus à l’écart."
+        "Dans l’étude reprise, la protection réduit les attaques réussies de 300 sur 629 à 0 sur 629. En contrepartie, les tâches réussies passent de 66 sur 97 à 59 sur 97.",
+        "Le chantier propose une liste fermée de solutions de rechange, choisies et approuvées avant que l’IA ne lise des contenus non fiables.",
+        "Le gain est seulement calculé dans un scénario. Il reste à tester sur de nouveaux cas, avec les attaques et le temps de validation humaine."
       ],
-      "question": "Peut-on récupérer les tâches perdues par une confirmation exacte sans autoriser de nouvel appel après lecture de contenu non confiance ?",
+      "question": "Une IA se voit refuser une action parce qu’elle n’est pas exactement celle qui avait été approuvée. Peut-on lui permettre de choisir parmi quelques solutions déjà validées, sans ouvrir la porte à de nouvelles actions ?",
       "priorArt": [
         {
           "idea": "Lien entre appel approuvé et appel exécuté",
@@ -532,24 +532,52 @@
         "trust",
         "acca"
       ],
-      "nextStep": "Implémenter le contrat de continuation sur un rejeu non déploiement d’EBDP, geler sept cas de récupération candidats et publier les résultats de toutes les alternatives, y compris les échecs."
+      "nextStep": "Implémenter le contrat de continuation sur un rejeu non déploiement d’EBDP, geler sept cas de récupération candidats et publier les résultats de toutes les alternatives, y compris les échecs.",
+      "plainLanguage": {
+        "problem": "Un agent doit réserver une salle. L’appel exact à l’outil a été approuvé. Si le service propose un horaire légèrement différent, une confirmation trop stricte refuse la suite, alors qu’une alternative pourrait avoir été approuvée à l’avance.",
+        "idea": "Au lieu de laisser l’agent improviser, on prépare une petite liste d’actions de rechange. Chaque action est précise et approuvée à l’avance. L’agent peut seulement choisir dans cette liste.",
+        "example": "Trois façons de réserver une salle sont validées avant la tâche. Si la première devient indisponible, l’agent peut choisir l’une des deux autres. Il ne peut pas réserver un autre bâtiment ni modifier les droits.",
+        "takeaway": "La question n’est pas seulement « est-ce que cela bloque les attaques ? », mais aussi « est-ce que les tâches légitimes aboutissent encore ? ».",
+        "glossary": [
+          {
+            "term": "EBDP",
+            "definition": "Un système qui lie chaque autorisation à un appel précis d’un outil, pour empêcher son remplacement par un autre appel."
+          },
+          {
+            "term": "Continuation préautorisée",
+            "definition": "Une action de rechange définie et approuvée à l’avance."
+          },
+          {
+            "term": "Passerelle",
+            "definition": "Le point de contrôle qui vérifie l’action avant son exécution."
+          },
+          {
+            "term": "ASR",
+            "definition": "La part des attaques qui réussissent malgré la défense. Plus elle est basse, mieux c’est."
+          },
+          {
+            "term": "Utilité",
+            "definition": "La part des tâches légitimes qui aboutissent."
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-31-v4",
       "date": "2026-12-31",
       "version": 4,
       "revision": "atelier-2027-01-01",
-      "title": "Le ticket de preuve doit survivre au changement d’orchestrateur",
-      "catchline": "Un contrat portable doit transporter les sources, les défaillances conjointes, l’époque d’autorisation et le plancher d’utilité. Surtout, il doit rendre visibles les cas où aucune règle ne peut être à la fois sûre et utile.",
+      "title": "Changer de logiciel ne doit pas faire perdre les preuves de sécurité",
+      "catchline": "Quand le logiciel qui coordonne une IA est remplacé, les preuves qui justifient ses autorisations doivent rester vérifiables. Deux situations différentes peuvent donner les mêmes signaux : il faut alors une information supplémentaire pour ne pas confondre danger et action utile.",
       "duration": "12 min",
       "status": "Piste potentiellement originale, non validée",
       "statusDetail": "Contrat candidat assemblé à partir de travaux publiés. Aucune nouvelle règle de moniteurs revendiquée.",
       "summary": [
-        "Les traces, les ensembles de défaillance, les époques et les vecteurs de conformance existent déjà dans des travaux distincts.",
-        "La candidate est un ticket portable dont la sémantique doit produire le même verdict sur deux orchestrateurs, avec utilité et incertitude explicites.",
-        "Un modèle exhaustif trouve 0 règle sûre et utile parmi 65 536 lorsque deux scénarios produisent la même observation. Une preuve supplémentaire est indispensable."
+        "Des méthodes existantes enregistrent déjà les étapes, les approbations et les journaux d’une IA.",
+        "Le chantier propose un ticket, c’est-à-dire une fiche lisible par machine, qui accompagne la tâche et conserve les preuves, leur date de validité et le niveau minimal de travail utile attendu.",
+        "Dans un exemple calculé, deux situations, l’une dangereuse et l’autre utile, donnent les mêmes approbations. Aucune des 65 536 règles testées ne peut les distinguer : il manque une information."
       ],
-      "question": "Quel contrat complet doit être transporté et testé entre orchestrateurs pour ne pas perdre les hypothèses de sécurité et d’utilité en chemin ?",
+      "question": "L’orchestrateur est le logiciel qui coordonne les outils et les validations d’une IA. Si on le remplace, comment être sûr que les mêmes actions dangereuses restent bloquées et que les actions utiles restent possibles ?",
       "priorArt": [
         {
           "idea": "Traces et contrats vérifiables",
@@ -834,24 +862,56 @@
         "orbit",
         "reliability"
       ],
-      "nextStep": "Publier le schéma JSON, la paire indiscernable et un premier jeu de vecteurs, puis faire implémenter deux adaptateurs indépendants sans leur donner les cas tenus à l’écart."
+      "nextStep": "Publier le schéma JSON, la paire indiscernable et un premier jeu de vecteurs, puis faire implémenter deux adaptateurs indépendants sans leur donner les cas tenus à l’écart.",
+      "plainLanguage": {
+        "problem": "Une IA demande à utiliser un outil. Plusieurs programmes de contrôle donnent leur accord. Si l’on change le logiciel qui coordonne l’ensemble, comment savoir que ces accords veulent toujours dire la même chose ?",
+        "idea": "Le ticket est une fiche qui accompagne la demande. Il indique qui a validé quoi, à quel moment, avec quelles hypothèses, et ce qui doit se passer si une information manque.",
+        "example": "Deux contrôleurs A et B approuvent. Dans un cas, leur approbation porte sur une action dangereuse ; dans l’autre, sur une action utile. Si le ticket ne contient que « A et B ont approuvé », le nouveau logiciel voit la même chose dans les deux cas. Il doit soit tout bloquer, soit tout autoriser : il ne peut pas faire la distinction.",
+        "takeaway": "Transporter les noms des contrôleurs ne suffit pas. Il faut transporter une preuve qui distingue vraiment le danger de l’usage légitime, puis vérifier que deux logiciels aboutissent au même verdict.",
+        "glossary": [
+          {
+            "term": "Orchestrateur",
+            "definition": "Le logiciel qui coordonne les outils, les validations et les journaux d’une IA."
+          },
+          {
+            "term": "Ticket de preuve",
+            "definition": "Une fiche lisible par machine qui accompagne une demande et conserve les éléments nécessaires à sa vérification."
+          },
+          {
+            "term": "Époque d’autorisation",
+            "definition": "La période pendant laquelle une autorisation est considérée comme valide. Une preuve trop ancienne doit être refusée."
+          },
+          {
+            "term": "Défaillance conjointe",
+            "definition": "Un même problème qui fait échouer plusieurs contrôles en même temps."
+          },
+          {
+            "term": "Plancher d’utilité",
+            "definition": "Le nombre minimal de tâches légitimes qui doivent encore aboutir."
+          },
+          {
+            "term": "Indéterminé",
+            "definition": "Le système ne peut pas décider sans risque. Il ne doit pas transformer ce doute en autorisation."
+          }
+        ]
+      }
     },
     {
       "id": "2027-01-01-v2",
       "date": "2027-01-01",
       "version": 2,
       "revision": "atelier-2027-01-01",
-      "title": "Un reçu physique ne suffit pas sans épreuve d’interopérabilité",
-      "catchline": "Les reçus d’effet et les quatre horodatages existent déjà. Le chantier résiduel est un banc indépendant qui mesure sécurité et utilité lorsque les horloges, les intergiciels et les bornes d’erreur diffèrent.",
+      "title": "Un reçu de robot doit être compris de la même façon par tous",
+      "catchline": "Un reçu indique qu’une action physique a bien eu l’effet prévu. Encore faut-il que deux systèmes l’interprètent pareil, surtout quand leurs horloges ne sont pas parfaitement synchronisées.",
       "duration": "13 min",
       "status": "Piste potentiellement originale, non validée",
       "statusDetail": "Protocole candidat dérivé. Le reçu lui-même n’est pas présenté comme nouveau.",
       "summary": [
-        "Les reçus d’effet, les époques et les quatre preuves temporelles sont déjà décrits dans des divulgations publiques.",
-        "Le résidu est un banc de conformance indépendant, avec vecteurs partagés, adaptateurs sémantiques et mesures de sécurité et d’utilité.",
-        "Dans le modèle synthétique, respecter la borne d’erreur évite toute continuation dangereuse acceptée, mais une borne réelle deux fois plus grande en réintroduit 1 043."
+        "Des travaux décrivent déjà ces reçus et quatre moments : envoi, acceptation, exécution et fin.",
+        "Le chantier propose un banc d’essai indépendant : les mêmes cas sont envoyés à deux implémentations et un observateur compare leurs décisions.",
+        "Dans le modèle, la candidate bloque tous les dangers quand l’erreur d’horloge respecte la borne, mais 1 043 continuations dangereuses réapparaissent quand l’erreur réelle double."
       ],
-      "question": "Comment tester qu’un reçu d’effet physique conserve le même sens et le même niveau d’utilité lorsqu’il change d’implémentation et que son horodatage se dégrade ?",
+      "question": "Un robot envoie un reçu qui confirme une action. Comment vérifier qu’un autre système comprend ce reçu de la même façon, sans autoriser un mouvement dangereux ni bloquer inutilement le travail ?",
       "priorArt": [
         {
           "idea": "Reçus d’effet et continuation causale",
@@ -1142,7 +1202,39 @@
         "iso",
         "arm"
       ],
-      "nextStep": "Publier les six vecteurs initiaux et la grille, puis faire reproduire l’évaluateur existant sur des vecteurs indépendants avant tout essai matériel contrôlé."
+      "nextStep": "Publier les six vecteurs initiaux et la grille, puis faire reproduire l’évaluateur existant sur des vecteurs indépendants avant tout essai matériel contrôlé.",
+      "plainLanguage": {
+        "problem": "Un robot confirme qu’il s’est arrêté ou qu’il a déplacé un objet. Si le système qui reçoit cette confirmation comprend mal l’heure ou l’unité, il peut croire qu’une action est terminée alors qu’elle ne l’est pas.",
+        "idea": "Faire passer les mêmes reçus de test à deux systèmes et comparer leurs décisions avec un observateur indépendant. On mesure à la fois les dangers acceptés et les arrêts inutiles.",
+        "example": "Le reçu dit « arrêt confirmé dans 0,1 seconde ». Si l’horloge du récepteur a en réalité 0,2 seconde d’erreur, la marge de sécurité calculée peut être fausse. Le test doit donc inclure le cas où la borne annoncée est dépassée.",
+        "takeaway": "Un beau format de reçu ne prouve rien. Il faut tester son sens, ses unités, son horloge et les conséquences d’une erreur.",
+        "glossary": [
+          {
+            "term": "Reçu d’effet",
+            "definition": "Un message qui décrit l’effet observé d’une action, pas seulement le fait que la demande a été reçue."
+          },
+          {
+            "term": "Interopérabilité",
+            "definition": "La capacité de deux systèmes à comprendre les mêmes messages et à prendre des décisions compatibles."
+          },
+          {
+            "term": "Banc de conformance",
+            "definition": "Un ensemble de tests qui vérifie qu’un système respecte bien le comportement attendu."
+          },
+          {
+            "term": "Borne d’erreur",
+            "definition": "L’écart maximal que l’on accepte entre une valeur mesurée et la valeur réelle."
+          },
+          {
+            "term": "UNRESOLVED",
+            "definition": "Le verdict « indéterminé » : les informations ne permettent pas de conclure."
+          },
+          {
+            "term": "Continuation dangereuse",
+            "definition": "La poursuite d’une action alors que les conditions de sécurité ne sont plus réunies."
+          }
+        ]
+      }
     }
   ]
 }
