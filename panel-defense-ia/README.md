@@ -1,46 +1,26 @@
 # Panel Défense IA
 
-Site éditorial autonome du panel simulé Défense IA. Il ne reprend ni la navigation ni les contenus des revues de presse.
+Site éditorial autonome du panel exploratoire simulé. Il ne reprend ni la navigation ni les contenus des revues de presse.
+
+## Méthode
+
+Chaque rapport comprend une revue d’antériorité, une exploration croisant maths, physique, informatique et chimie lorsque pertinent, un calcul reproductible avec paramètres fictifs, des objections et des conditions de réfutation. Les votes et scores de préférences ne sont plus utilisés.
 
 ## Pages
 
-- `index.html` : présentation de l’édition courante et accès au rapport.
-- `equipe.html` : dix profils simulés, avatars SVG et rôles.
-- `dernier-rapport.html` : redirection vers le dernier permalien.
-- `historique.html` : archives datées.
-- `rapports/AAAA-MM-JJ.html` : rapport quotidien autonome, avec raisonnements experts repliables.
-- `rapports/rapport-AAAA-MM-JJ.md` : dossier complet archivé.
-- `rapports/grand-public-AAAA-MM-JJ.md` : version courte archivée.
-- `data/site.json` : profils, sources et rapports structurés.
+- index.html : accueil et accès aux explorations ;
+- methode.html : protocole de recherche ;
+- equipe.html : archétypes de raisonnement ;
+- historique.html : refontes et éditions initiales préservées ;
+- dernier-rapport.html : redirection vers le dernier permalien ;
+- rapports/ : pages HTML et versions Markdown complète et grand public ;
+- data/site.json : données structurées ;
+- manifest.json : empreintes SHA-256 des fichiers générés.
 
-## Publication quotidienne automatique
+## Publication
 
-Le script `publish-daily.mjs` utilise uniquement les modules standard de Node.js :
+Le script publish-exploratory.mjs utilise uniquement les modules standard de Node.js. Il lit site.json dans le dossier défini par PANEL_ROOT, écrit dans site/panel-defense-ia et archive les Markdown dans PANEL_KNOWLEDGE. Il refuse les sources non HTTPS, les liens de recherche internes, les tirets cadratins, les votes ou scores dans les refontes, les profils ou sources orphelins et les nouveaux liens locaux cassés.
 
-```bash
-node publish-daily.mjs <dossier-sources> <dossier-sortie> AAAA-MM-JJ
-```
+La tâche quotidienne pousse uniquement les fichiers listés dans manifest.json sur main du dépôt massimofromfrance-del/revues-de-presse, puis vérifie les URL publiques avant de mettre à jour Knowledge. Les anciennes pages HTML ne sont pas réécrites.
 
-Le dossier source doit contenir `site.json`, `rapport-AAAA-MM-JJ.md`, `grand-public-AAAA-MM-JJ.md` et `panel-defense-ia-AAAA-MM-JJ.html`.
-
-Le script refuse la publication si un fichier ou un champ obligatoire manque, si les trois tours sont incomplets, si les poids ne totalisent pas 100 %, si un score ne correspond pas à son calcul, si une source n’est pas en HTTPS, si un lien interne de recherche subsiste ou si un nouveau lien local est cassé. Il produit aussi `manifest.json` avec les empreintes SHA-256 et les destinations GitHub.
-
-La tâche planifiée quotidienne exécute ce contrôle, pousse les fichiers validés sur `main` avec `github_app.push_files`, vérifie le permalien public, puis seulement met à jour le statut de publication dans Knowledge. En cas d’échec, elle conserve le statut local non publié et signale l’erreur sans poser de question.
-
-Le workflow GitHub Pages du dépôt parent déploie le sous-dossier `panel-defense-ia/` après chaque push sur `main`.
-
-## Règles éditoriales
-
-- Ouvrir par un guide de lecture et « L’essentiel en deux minutes ».
-- Donner à chaque intervention une phrase « En clair », puis un « Raisonnement d’expert » repliable.
-- Documenter pour chaque recommandation le mécanisme, la menace, l’hypothèse critique, le mode d’échec, l’adaptation adverse, l’épreuve falsifiable, les contreparties et le risque résiduel.
-- Présenter les échanges comme une reconstitution simulée, jamais comme des agents indépendants.
-- Ajouter « Jr » aux noms connus, sauf au Contradicteur.
-- Séparer les risques actuels documentés des scénarios de super IA hypothétique.
-- Ne jamais présenter les scores comme des probabilités ou des mesures d’efficacité.
-- Conserver les votes minoritaires, le rapport minoritaire, les inconnues et les risques résiduels.
-- Fournir un glossaire et rappeler que la validation par des experts humains indépendants reste indispensable.
-
-Le rapport quotidien autonome utilise du JavaScript local pour afficher les sections repliables. Il ne charge ni police, ni framework, ni ressource externe. Les versions Markdown restent lisibles sans JavaScript.
-
-URL du site : https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/
+URL : https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/

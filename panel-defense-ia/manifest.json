@@ -1,62 +1,118 @@
 {
+  "schema": "panel-exploratoire-manifeste-v1",
   "date": "2027-01-01",
-  "title": "Évaluer les enchaînements avant de croire aux barrières isolées",
-  "version": 1,
-  "permalink": "panel-defense-ia/rapports/2027-01-01.html",
-  "publicUrl": "https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/rapports/2027-01-01.html",
-  "weightsTotal": 100,
-  "interventionCount": 30,
-  "recommendationCount": 6,
-  "scores": {
-    "R2": 4.4,
-    "R1": 4.35,
-    "R3": 4,
-    "R4": 3.5,
-    "R5": 3.35,
-    "R6": 2.15
-  },
+  "title": "Le secours peut-il laisser plus d’énergie dans la machine ?",
+  "version": 2,
+  "permalink": "panel-defense-ia/rapports/2027-01-01-v2.html",
+  "publicUrl": "https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/rapports/2027-01-01-v2.html",
   "files": [
     {
-      "source": "index.html",
-      "destination": "panel-defense-ia/index.html",
-      "bytes": 3423,
-      "sha256": "d9accf59c9515e5c9f95b55f3663fd43eff4298af3a0ee68462170d35a59f5b0"
+      "source": "rapports/2026-12-31-v3.html",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3.html",
+      "bytes": 17734,
+      "sha256": "a50283d4b38aba33e3e1ce52bcf4e6aefb9847faa9b9c9f3edc1594c07dfe1cf"
     },
     {
-      "source": "historique.html",
-      "destination": "panel-defense-ia/historique.html",
-      "bytes": 2901,
-      "sha256": "c995196d6f460648d6dacb19fd33ebb4ca0c5af8715ca3abc314c0c6d4345a8b"
+      "source": "rapports/2026-12-31-v3.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3.md",
+      "bytes": 9019,
+      "sha256": "33eda981eaef485356a390b65d0de8fb10b7a0794ebff35b559f5a3e2e74aeee"
     },
     {
-      "source": "dernier-rapport.html",
-      "destination": "panel-defense-ia/dernier-rapport.html",
-      "bytes": 421,
-      "sha256": "3228099d3da3470f1e44f40c45cfe10b598d8594a1b6d1f405c4d6f920734ea8"
+      "source": "rapports/2026-12-31-v3-grand-public.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v3-grand-public.md",
+      "bytes": 3885,
+      "sha256": "dc5cac4c72f0b2d2857f996ea4a868ce225aad3cbf290260a67f221f8cef3426"
     },
     {
-      "source": "rapports/2027-01-01.html",
-      "destination": "panel-defense-ia/rapports/2027-01-01.html",
-      "bytes": 135167,
-      "sha256": "ab96882f98946ec10b0fe93e6283a82b4028f8cb95c9273f0631056fbe0f1045"
+      "source": "rapports/2026-12-31-v4.html",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4.html",
+      "bytes": 17768,
+      "sha256": "341cb4098990fbb954d7abafddf5c79bf2052f7206dc1d915bb8edb2424fdaf6"
     },
     {
-      "source": "rapports/rapport-2027-01-01.md",
-      "destination": "panel-defense-ia/rapports/rapport-2027-01-01.md",
-      "bytes": 44403,
-      "sha256": "c4b291457d5a8bb9eed360b11a8838b5f64865ef3299345857a0b652d44860d6"
+      "source": "rapports/2026-12-31-v4.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4.md",
+      "bytes": 8948,
+      "sha256": "ca860b33a9bc21591b75879e4e700df5076a9e3ba95ec265881050d2ed219917"
     },
     {
-      "source": "rapports/grand-public-2027-01-01.md",
-      "destination": "panel-defense-ia/rapports/grand-public-2027-01-01.md",
-      "bytes": 3972,
-      "sha256": "45aacd256ad1187a1157c2cbf923f9d4ad3561345b19c5cb087965a7af623f7f"
+      "source": "rapports/2026-12-31-v4-grand-public.md",
+      "destination": "panel-defense-ia/rapports/2026-12-31-v4-grand-public.md",
+      "bytes": 3828,
+      "sha256": "2cfcc8f532c8035911eaca6ac3f6189b76c7744d3fa4fe62bc45753ec6538b64"
+    },
+    {
+      "source": "rapports/2027-01-01-v2.html",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2.html",
+      "bytes": 18729,
+      "sha256": "ea602e360989ae464897e7b4ed8ec247c76f6a62a79391d3ce7dec9afdf4dc32"
+    },
+    {
+      "source": "rapports/2027-01-01-v2.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2.md",
+      "bytes": 9742,
+      "sha256": "0a97998cb3a9532bfd05a8b296f90299119b218185e64137df5a9e14e72c6de6"
+    },
+    {
+      "source": "rapports/2027-01-01-v2-grand-public.md",
+      "destination": "panel-defense-ia/rapports/2027-01-01-v2-grand-public.md",
+      "bytes": 4156,
+      "sha256": "f61881d46ae6d2beeeb28c8ffa7ffca291b63f8ae9bb81b2996ff9e410b7d2e0"
     },
     {
       "source": "data/site.json",
       "destination": "panel-defense-ia/data/site.json",
-      "bytes": 189099,
-      "sha256": "6630de2c74c2d6ab77bfd75bd4b7cce2560766685b5b137ecd2d1303dc0bd516"
+      "bytes": 37700,
+      "sha256": "1321acc72eb68bbce06651ec8d90a5f55404ea975729fe2556c4e8af87ad4660"
+    },
+    {
+      "source": "index.html",
+      "destination": "panel-defense-ia/index.html",
+      "bytes": 8021,
+      "sha256": "f4ba9e1f95ca8b513963c69c563268aeea9ead26e6a3155ce93f1207ece2a6b2"
+    },
+    {
+      "source": "methode.html",
+      "destination": "panel-defense-ia/methode.html",
+      "bytes": 7649,
+      "sha256": "30f7c9cef9e1eb990992843a2ae43ee0dbd25f5688c64b3b2a6453338bbb6141"
+    },
+    {
+      "source": "equipe.html",
+      "destination": "panel-defense-ia/equipe.html",
+      "bytes": 8238,
+      "sha256": "c54a42dcf1c35ca44f8a834f7856ba2e832c8aef5bf653b81101945c53ceff95"
+    },
+    {
+      "source": "historique.html",
+      "destination": "panel-defense-ia/historique.html",
+      "bytes": 7828,
+      "sha256": "bd9161995b7f3c027a7f128a375551cda2963fa7f79b0c6274af505678411618"
+    },
+    {
+      "source": "dernier-rapport.html",
+      "destination": "panel-defense-ia/dernier-rapport.html",
+      "bytes": 318,
+      "sha256": "055e19dfe877d832d0c2c105e7ff1db64916e0a01c832625f11b9f73333e28fc"
+    },
+    {
+      "source": "archives/rapport-2026-12-31.md",
+      "destination": "panel-defense-ia/archives/rapport-2026-12-31.md",
+      "bytes": 17242,
+      "sha256": "e242140882734b2a77b2c5f97ba260de599805b2e121168b573190e39804f2f8"
+    },
+    {
+      "source": "README.md",
+      "destination": "panel-defense-ia/README.md",
+      "bytes": 1697,
+      "sha256": "66444dd79089a7f872f3bf96828efc41c35d6342e5fa0cc050827554ff9a94fa"
+    },
+    {
+      "source": "publish-exploratory.mjs",
+      "destination": "panel-defense-ia/publish-exploratory.mjs",
+      "bytes": 22108,
+      "sha256": "8cc9968c38d981fdac3322d29b8864af276faf6841df799384156dd543be2f4c"
     }
   ]
 }
