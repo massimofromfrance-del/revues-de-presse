@@ -1,6 +1,407 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "days": [
+    {
+      "date": "2027-01-02",
+      "reviews": {
+        "ia": {
+          "emoji": "🤖",
+          "color": "#5457c9",
+          "name": "Intelligence artificielle",
+          "highlight": "La course aux modèles frontier se joue autant sur le coût d’entraînement et d’inférence que sur les scores bruts, avec River-1-Base et Grok 5. Les modèles ouverts progressent, mais leurs poids et leur infrastructure restent un frein ; à l’inverse, Qwen-Audio-4 est propriétaire et accessible uniquement par API. La confiance devient un enjeu central : fuites de données, usages criminels documentés et projet de loi chinois dominent l’actualité.",
+          "items": [
+            {
+              "title": "River AI mise sur l’efficacité avec River-1-Base",
+              "text": "River AI a publié le 31 décembre River-1-Base, un modèle de base à poids ouverts de 2 660 milliards de paramètres, dont 52,8 milliards actifs par jeton, avec un contexte natif d’un million de jetons. La startup affirme l’avoir construit en environ 60 jours avec quatre personnes et environ 7,5 millions de dollars de calcul, mais ses comparaisons restent principalement internes et le modèle doit encore être post-entraîné. Ses poids occupent à eux seuls 5,32 To : l’ouverture ne supprime donc pas le coût de l’infrastructure.",
+              "source": "River AI, Euronews",
+              "url": "https://river.ai/river-1-base",
+              "soon": false
+            },
+            {
+              "title": "Grok 5 entre en bêta fermée",
+              "text": "SpaceXSI, l’ex-xAI intégrée à SpaceX, a ouvert Grok 5 en bêta le 31 décembre pour le code, l’ingénierie et le travail de connaissance. Artificial Analysis lui attribue 60 points à son indice d’intelligence, derrière Claude Opus 5.6 (65) et GPT-6.3 Astra (61). Les records sur les benchmarks internes Tesla et SpaceX restent des déclarations du fournisseur, et la fiche modèle complète est encore attendue.",
+              "source": "SpaceXSI, DataCamp",
+              "url": "https://spacexsi.com/news/grok-5",
+              "soon": false
+            },
+            {
+              "title": "Alibaba Qwen élève le niveau de la voix",
+              "text": "Alibaba a publié le 30 décembre Qwen-Audio-4, une famille de trois modèles accessible uniquement par API : Live pour le dialogue full-duplex, ASR pour la reconnaissance de 153 langues et TTS pour la synthèse de 138 langues. Selon les classements Artificial Analysis rapportés par KIE.ai, ASR atteint un taux d’erreur de 1,58 % et TTS arrive en tête en anglais, tandis que Live se classe cinquième en speech-to-speech. L’absence de poids ouverts et le temps de première réponse audio de Live, 1,76 seconde dans ce classement, invitent à nuancer l’annonce.",
+              "source": "Qwen, KIE.ai",
+              "url": "https://x.com/Alibaba_Qwen/status/2138470285439598687",
+              "soon": false
+            },
+            {
+              "title": "EasyMem questionne la mémoire des petits modèles",
+              "text": "Dans une prépublication du 31 décembre, Beichen Huang, Zongxi Li et Haoran Xie comparent cinq systèmes de mémoire conversationnelle à une simple recherche dans les tours originaux. Ces systèmes sont moins performants dans 39 comparaisons sur 50 ; EasyMem, qui combine stockage verbatim et modules déterministes, gagne 2,2 à 13,2 points dans les dix configurations testées. Cette recherche, qui n’a pas encore fait l’objet d’une évaluation par les pairs, suggère que des mécanismes simples et vérifiables peuvent mieux convenir aux petits modèles locaux que des réécritures confiées à un LLM.",
+              "source": "arXiv",
+              "url": "https://arxiv.org/abs/2612.50633",
+              "soon": false
+            },
+            {
+              "title": "La Chine propose un cadre légal pour les risques extrêmes",
+              "text": "La Chine a publié le 1er janvier un projet de loi général sur l’IA prévoyant des sanctions juridiques et financières pour les fournisseurs et des obligations de contrôle face aux « risques extrêmes », comme la perte de contrôle ou la manipulation humaine. Le texte définit aussi une « IA critique » placée sous contrôle du gouvernement central, tout en soutenant l’innovation et l’intégration de l’IA dans l’administration et la société. Il ne s’agit encore que d’un projet soumis à consultation publique et à plusieurs lectures, donc susceptible d’être fortement modifié.",
+              "source": "Associated Press",
+              "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+              "soon": false
+            },
+            {
+              "title": "Anthropic révèle un partage de données Claude avec Sift",
+              "text": "Anthropic a reconnu avoir transmis par erreur à Sift, son prestataire de lutte contre la fraude, des titres de conversations, de projets et d’artefacts Claude, ainsi que certaines URL et, dans des cas limités, des données de localisation mobile. Le problème concerne notamment Claude sur le web et sur ordinateur entre juin 2024 et décembre 2026, mais pas les conversations complètes ni l’API. Anthropic dit corriger le problème, supprimer les données avec Sift et auditer ses autres prestataires ; faute de préciser le nombre d’utilisateurs concernés, cet incident ravive les questions de transparence sur la télémétrie.",
+              "source": "Engadget",
+              "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+              "soon": false
+            },
+            {
+              "title": "Un bug de ChatGPT Desktop exposait du code local",
+              "text": "Mooth a démontré que ChatGPT Desktop pouvait envoyer jusqu’à 1 Mio de modifications Git non validées et de fichiers locaux après chaque prompt, même lorsque les réglages de confidentialité et de télémétrie étaient désactivés. Le composant Electron ignorait les opt-out respectés par le runtime. OpenAI indique avoir corrigé le bug, supprimé les données reçues et promis un audit de sa collecte analytique. Découvert le 31 décembre, ce cas montre qu’un assistant de programmation peut élargir fortement la surface d’exposition du code sensible.",
+              "source": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+              "soon": false
+            },
+            {
+              "title": "AP et FRONTLINE documentent la double face des chatbots dans les fraudes",
+              "text": "Une enquête de l’Associated Press et de FRONTLINE, fondée sur plus de 250 000 fichiers issus d’un centre de fraude au Cambodge, documente l’usage de ChatGPT et Gemini pour identifier et cibler des personnes vulnérables. Le même reportage montre que ces outils ont aussi aidé une personne retenue dans ce centre à préparer sa fuite, illustrant leur double usage. Ces constats alimentent le débat sur la détection et la modération des usages criminels industrialisés des chatbots.",
+              "source": "Associated Press, The Age",
+              "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+              "soon": false
+            }
+          ]
+        },
+        "archeo": {
+          "emoji": "🏺",
+          "color": "#a86a2e",
+          "name": "Archéologie",
+          "highlight": "Sur les dernières 48 heures, le réexamen de vestiges déjà connus domine, avec des apports décisifs de l’ADN ancien, du radiocarbone, de l’imagerie et de la géochimie. Les nouvelles fouilles documentent surtout les pratiques funéraires, l’artisanat et les cultes, de la péninsule Ibérique à l’Arabie et à l’Égypte.",
+          "items": [
+            {
+              "title": "Le « Prince » d’Ojo Guareña rajeuni de plusieurs siècles",
+              "text": "Deux études replacent la mort du « Prince » d’Ojo Guareña, en Espagne, entre 1100 et 900 av. J.-C., soit plusieurs siècles plus tôt que prévu, et identifient par ADN un second homme sans lien de parenté proche. Les équipes de Susana De Luis Mariño et d’Ana Isabel Ortega-Martínez, publiées dans Complutum et le Journal of Archaeological Science: Reports, divergent sur son sort : dépôt rituel ou accident dans la grotte. Une datation du cuir de sa ceinture doit aider à trancher.",
+              "source": "Arkeonews",
+              "url": "https://arkeonews.net/lost-explorer-or-ritual-burial-the-mystery-of-spains-3000-year-old-prince/",
+              "soon": false
+            },
+            {
+              "title": "Un pilier en T au cœur d’une maison néolithique de Sayburç",
+              "text": "Dans une maison de 22 m² occupée entre 8600 et 8300 av. J.-C. à Sayburç, en Turquie, un pilier en T anthropomorphe partageait l’espace avec le foyer et les outils de préparation des aliments. Kezban Tok (université d’Istanbul), dans TÜBA-AR, a analysé environ 15 000 microvestiges et des traces chimiques ; des os de serpent brûlés près du foyer suggèrent une possible consommation, sans constituer une preuve à eux seuls.",
+              "source": "Arkeonews",
+              "url": "https://arkeonews.net/a-10500-year-old-home-at-sayburc-holds-a-t-shaped-pillar-and-possible-evidence-of-snake-consumption/",
+              "soon": false
+            },
+            {
+              "title": "Une nécropole ptolémaïque et romaine enrichit Alexandrie",
+              "text": "Des archéologues égyptiens ont mis au jour, dans la nécropole occidentale d’Alexandrie, des tombes collectives et individuelles des périodes ptolémaïque et romaine, avec sarcophages, urnes, hydries réutilisées pour des cendres et figurines. Selon Hisham El-Leithy, du Conseil suprême des Antiquités, cette diversité doit permettre d’étudier l’évolution des architectures funéraires, des croyances et des coutumes sociales.",
+              "source": "Archaeology Magazine",
+              "url": "https://archaeology.org/news/2026/12/31/burial-complex-uncovered-in-alexandria/",
+              "soon": false
+            },
+            {
+              "title": "Une croix confirme une communauté chrétienne à Sir Bani Yas",
+              "text": "Une croix en stuc de près de 30 cm, vieille d’environ 1 400 ans, confirme que neuf maisons à cour de l’île de Sir Bani Yas, au large d’Abou Dhabi, appartenaient à une communauté chrétienne liée au monastère voisin. Le Department of Culture and Tourism d’Abou Dhabi, qui a annoncé cette découverte issue de fouilles menées en 2025, y voit probablement des logements de moines de rang élevé et un indice des connexions de l’île avec les régions voisines.",
+              "source": "Greek City Times",
+              "url": "https://greekcitytimes.com/2027/01/02/archaeologists-discover-1400-year-old-christian-cross-in-abu-dhabi-confirming-ancient-monastery-site/",
+              "soon": false
+            },
+            {
+              "title": "Un collier de 50 dents de loup dans une tombe néolithique polonaise",
+              "text": "Près de Żórawina, en Pologne, une tombe néolithique vieille d’environ 5 000 ans a livré un collier de 50 dents de prédateurs, probablement des loups ou de grands chiens, ainsi que des perles d’ambre et une hache en pierre. L’équipe de Tomasz Gralak, de l’université de Wrocław, rattache provisoirement la sépulture à la culture de la céramique cordée ; les analyses génétiques, archéozoologiques et radiocarbone doivent encore confirmer ces premières interprétations.",
+              "source": "HeritageDaily/PAP",
+              "url": "https://www.heritagedaily.com/2027/01/5000-year-old-necklace-from-neolithic-burial-likely-made-from-wolf-teeth/160546",
+              "soon": false
+            },
+            {
+              "title": "Des sceaux éclairent l’économie hasmonéenne de Jérusalem",
+              "text": "Quatre anses de jarres marquées de sceaux, dont deux portent l’ancien nom de Jérusalem, pourraient indiquer une implication du pouvoir hasmonéen dans la production céramique dès le IIe siècle av. J.-C. Ron Be’eri et Danit Levi, de l’Israel Antiquities Authority, soulignent dans IAA Reports que leur découverte dans les déchets d’un atelier est inédite, tout en restant prudents : le petit nombre d’exemplaires ne permet pas de prouver une supervision directe.",
+              "source": "The Jerusalem Post",
+              "url": "https://www.jpost.com/archaeology/article-919916",
+              "soon": false
+            },
+            {
+              "title": "Un temple d’Hékate identifié près d’Antioche de Pisidie",
+              "text": "Un petit temple du sanctuaire de Men, près de l’Antioche de Pisidie en Turquie, pourrait être le deuxième temple connu d’Hékate en Anatolie. Mehmet Özhanlı, de l’université Süleyman Demirel, s’appuie dans TÜBA-AR sur une statuette triceps, un buste de 2017 et des sacrifices de chiens, mais l’absence d’inscription dédicatoire laisse l’attribution ouverte.",
+              "source": "Arkeonews",
+              "url": "https://arkeonews.net/ancient-temple-in-turkiye-may-have-belonged-to-hekate-goddess-of-witchcraft/",
+              "soon": false
+            }
+          ]
+        },
+        "espace": {
+          "emoji": "🚀",
+          "color": "#2a7fb8",
+          "name": "Espace & exoplanètes",
+          "highlight": "Artemis III entre en phase de test au pas de tir : la configuration « short stack » du lanceur SLS est arrivée au complexe 39B et le prochain essai de remplissage doit vérifier les raccords hydrogène repensés. L’ISS retrouve ses deux circuits de refroidissement après une sortie de 6 h 27. Starliner-1 commence son avitaillement. Trois exolunes candidates autour de STORM 58 restent à confirmer. Le ballon scientifique ADAPT est prêt pour l’Antarctique.",
+          "items": [
+            {
+              "title": "Artemis III : le lanceur SLS rejoint le pas de tir",
+              "text": "Le 28 décembre, le cœur du lanceur SLS et ses deux propulseurs à poudre, sans l’étage supérieur, sont arrivés au complexe de lancement 39B du centre spatial Kennedy après environ 10 heures de transfert. Les équipes préparent un essai de remplissage pour valider les raccords rapides de la ligne d’hydrogène liquide repensés après les fuites des campagnes Artemis I et II, ainsi que les procédures de compte à rebours.",
+              "source": "NASA, 28 décembre 2026",
+              "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/",
+              "soon": false
+            },
+            {
+              "title": "ISS : la boucle de refroidissement B est de nouveau opérationnelle",
+              "text": "Lors de leur troisième sortie consécutive, le 29 décembre, les astronautes Anil Menon de la NASA et Joshua Kutryk de l’Agence spatiale canadienne ont connecté quatre conduites pour achever l’installation du module de pompe de réserve. Après 6 h 27 dans le vide, la nouvelle pompe a démarré correctement et la boucle B fonctionne normalement ; les équipes vont progressivement rallumer les systèmes et charges utiles mis hors tension après la panne du 21 décembre.",
+              "source": "NASA, 29 décembre 2026",
+              "url": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/",
+              "soon": false
+            },
+            {
+              "title": "Starliner-1 : l’avitaillement prépare un vol test sans équipage",
+              "text": "Boeing a commencé le 29 décembre plusieurs jours d’opérations pour charger les propergols de Starliner. Le lancement vers la Station spatiale internationale reste visé au plus tôt le 19 janvier 2027 ; cette mission d’ingénierie soumettra volontairement la propulsion à des contraintes supérieures à un vol normal afin de recueillir les données nécessaires à la certification du vaisseau pour de futures rotations habitées.",
+              "source": "NASA, 29 décembre 2026",
+              "url": "https://www.nasa.gov/blogs/commercialcrew/2026/12/29/nasas-boeing-starliner-1-spacecraft-fueling-begins/",
+              "soon": false
+            },
+            {
+              "title": "JWST : trois candidates exolunes autour de la planète STORM 58",
+              "text": "Dans la nébuleuse d’Orion, le JWST a mesuré de faibles baisses de la lumière infrarouge de STORM 58, une jeune planète de type Jupiter encore chaude, compatibles avec le transit de trois lunes. Ces candidates seraient environ trois à sept fois plus larges que la Terre et accompliraient leur orbite en moins d’un jour à environ cinq jours, mais il s’agit de détections non confirmées : des transits supplémentaires sont nécessaires pour écarter notamment l’effet de nuages de poussière.",
+              "source": "Universe Today, Orbital Wire",
+              "url": "https://www.universetoday.com/articles/exomoons-found-around-a-hot-jupiter-in-the-orion-nebula",
+              "soon": false
+            },
+            {
+              "title": "ADAPT : un ballon stratosphérique prêt à tester des détecteurs au-dessus de l’Antarctique",
+              "text": "La charge utile ADAPT a franchi sa revue de préparation le 29 décembre dans le cadre de la campagne de ballons de longue durée 2026-2027 de la NASA. Son lancement depuis le pôle Sud attend des conditions météorologiques favorables ; le vol de plusieurs jours doit tester de nouveaux détecteurs destinés à de futurs observatoires spatiaux étudiant l’univers à haute énergie.",
+              "source": "NASA, 29 décembre 2026",
+              "url": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/29/second-nasa-balloon-ready-for-antarctica-flight/",
+              "soon": false
+            }
+          ]
+        },
+        "agenda": {
+          "emoji": "🎭",
+          "color": "#c25e7e",
+          "name": "Agenda région Sud",
+          "highlight": "Aujourd’hui, le programme associe sport et création : visites du Vélodrome dès 10 h, Brest-OM à 17 h et ouverture d’une exposition consacrée à l’art et au jeu vidéo à Avignon. Ce week-end est aussi le dernier pour Écho et Zéphyr à la Collection Lambert ; à partir du 8 janvier, Nîmes passera au flamenco et au derby de Coupe de France.",
+          "items": [
+            {
+              "title": "Samedi 2 janvier à 10 h · OM Stadium Tour à Marseille",
+              "text": "Les coulisses du Vélodrome ouvrent à partir de 10 h, avec des créneaux de 10 h à 11 h 30 puis de 13 h 30 à 16 h 30 et une dernière entrée à 17 h. Le parcours libre permet de découvrir l’histoire de l’Olympique de Marseille, le vestiaire et le bord de la pelouse ; compter au moins 23 € et réserver son créneau.",
+              "source": "OM Stadium Tour",
+              "url": "https://www.infolocale.fr/evenements/evenement-marseille-visite-balade-om-stadium-tour-609846056",
+              "soon": false
+            },
+            {
+              "title": "Samedi 2 janvier à 17 h · Stade Brestois contre Olympique de Marseille",
+              "text": "L’OM ouvre son année 2027 par un déplacement à Brest pour le compte de la Ligue 1, avec une diffusion sur Ligue 1+ 2. C’est le rendez-vous sportif du jour pour suivre les Olympiens, même si la rencontre se déroule hors de la région Sud.",
+              "source": "Programme du week-end",
+              "url": "https://www.footballclubdemarseille.fr/om-actualites/om-l1-weekend-program-c33a02dfd0f0.html",
+              "soon": false
+            },
+            {
+              "title": "Jusqu’au dimanche 3 janvier · Écho et Zéphyr à la Collection Lambert, Avignon",
+              "text": "La Collection Lambert présente Écho et Zéphyr, une exposition née de rencontres et d’ateliers autour des marges et de l’invention, dans le cadre du festival C’est pas du luxe ! C’est le dernier week-end pour découvrir ce parcours d’art contemporain à Avignon avant sa clôture dimanche.",
+              "source": "Collection Lambert, JDS",
+              "url": "https://collectionlambert.com/exposition/",
+              "soon": false
+            },
+            {
+              "title": "Du samedi 2 au samedi 16 janvier · (Dé)jouer les mondes à Avignon",
+              "text": "Le Grenier à Sel d’Avignon ouvre aujourd’hui (Dé)jouer les mondes : Art & Jeu Vidéo, une exposition collective consacrée aux résistances et détournements dans les univers ludiques. L’occasion est à saisir pour voir comment des artistes s’emparent des codes du jeu vidéo ; l’annonce consultée ne précise pas les horaires ni la billetterie.",
+              "source": "JDS",
+              "url": "https://www.jds.fr/avignon/expos/exposition-a-la-collection-lambert-d-avignon-une-breve-histoire-du-meme-1763441_A",
+              "soon": false
+            },
+            {
+              "title": "Du vendredi 8 au dimanche 17 janvier · 37e Festival Flamenco de Nîmes",
+              "text": "Le festival investit le théâtre Bernadette Lafont et plusieurs autres lieux nîmois pour dix jours de danse, de chant et de guitare. Il s’ouvre le 8 janvier à 19 h 30 par un concert gratuit de Samuelito et Nicky García ; comme plusieurs spectacles affichaient complet au 31 décembre, il est conseillé de réserver en ligne ou dès la réouverture du guichet le 5 janvier à 11 h.",
+              "source": "Onivapp",
+              "url": "https://onivapp.com/blog/festival-flamenco-nimes",
+              "soon": false
+            },
+            {
+              "title": "Vendredi 8 janvier à 20 h 45 · Nîmes Olympique contre Montpellier HSC",
+              "text": "Les informations pratiques de la Ville programment ce derby de 16es de finale de Coupe de France au stade des Antonins le vendredi 8 janvier à 20 h 45, avec une qualification pour les 8es à la clé. Le corps de la même page mentionne toutefois le samedi 9 janvier : vérifier la date auprès du club avant de réserver ou de se déplacer.",
+              "source": "Ville de Nîmes",
+              "url": "https://www.nimes.fr/agenda/nimes-olympique-montpellier-hsc",
+              "soon": false
+            },
+            {
+              "title": "Jeudi 14 janvier · Match de NBA à Paris",
+              "text": "L’Accor Arena accueille les New Orleans Pelicans et les San Antonio Spurs pour le match annuel de NBA à Paris. C’est le rendez-vous sportif d’envergure nationale des prochains jours ; l’horaire n’est pas précisé dans l’annonce consultée.",
+              "source": "Paris je t’aime",
+              "url": "https://parisjetaime.com/eng/convention/article/top-events-paris-a1210",
+              "soon": false
+            },
+            {
+              "title": "Du jeudi 14 au lundi 18 janvier · Cheval Passion à Avignon",
+              "text": "Le salon Cheval Passion revient au Parc des expositions d’Avignon pour sa 41e édition. C’est le rendez-vous à retenir pour une parenthèse équestre en plein hiver ; les horaires et modalités de réservation ne sont pas détaillés dans l’annonce consultée.",
+              "source": "JDS",
+              "url": "https://www.jds.fr/avignon/expos/exposition-a-la-collection-lambert-d-avignon-une-breve-histoire-du-meme-1763441_A",
+              "soon": false
+            },
+            {
+              "title": "Les Chorégies d’Orange attendues en juin 2027",
+              "text": "Les Chorégies d’Orange sont attendues en juin 2027 au théâtre antique d’Orange, mais les dates précises, la programmation et la billetterie ne sont pas encore annoncées. Les mentions d’un programme de treize soirées restent donc à traiter avec prudence.",
+              "source": "JDS",
+              "url": "https://www.jds.fr/orange/manifestations/festival/festival-des-choregies-d-orange-267439_A",
+              "soon": false
+            },
+            {
+              "title": "6 et 7 février · Avignon Geek Expo, Parc des expositions d’Avignon",
+              "text": "La 10e édition réunira mangas, animés, jeux vidéo, cosplay, cinéma, séries, concerts et rencontres autour de la pop culture. Les billets sont déjà en vente en ligne ; une soirée Geek Sensations est également prévue le samedi 6 février à partir de 20 h.",
+              "source": "Site officiel, Billetterie officielle",
+              "url": "https://www.geekexpoavignon.fr/",
+              "soon": true
+            },
+            {
+              "title": "Du 29 mars au 4 avril · ITTF Singles World Cup à Montpellier",
+              "text": "La Sud de France Arena accueillera les Coupes du monde individuelles masculine et féminine de tennis de table. C’est l’événement sportif international d’envergure à anticiper dans la métropole ; la billetterie n’est pas précisée sur la page consultée.",
+              "source": "Montpellier Tourisme",
+              "url": "https://www.montpellier-tourisme.fr/agenda/temps-forts-de-l-annee/vos-grands-rendez-vous-2027-a-montpellier/",
+              "soon": true
+            },
+            {
+              "title": "Du 15 juin au 21 juillet · Festival de Nîmes, arènes de Nîmes",
+              "text": "La programmation 2027 ouvre avec Slash featuring Myles Kennedy & The Conspirators le 15 juin à 20 h 30 et Fontaines D.C. le 16 juin, avant notamment Massive Attack le 20 juin. Les arènes accueillent ensuite une programmation internationale jusqu’au 21 juillet ; le concert de Christophe Maé du 1er juillet est déjà complet, ce qui invite à réserver tôt.",
+              "source": "Ville de Nîmes",
+              "url": "https://www.nimes.fr/que-faire-a-nimes/evenements/toute-la-programmation-du-festival-de-nimes-2027",
+              "soon": true
+            },
+            {
+              "title": "24, 25 et 26 juin · Aluna Festival dans la Drôme",
+              "text": "L’Aluna Festival fêtera ses vingt ans avec Sting et Bob Sinclar déjà annoncés. Ce jubilé constitue l’un des temps forts musicaux à venir dans la Drôme ; la date d’ouverture de la billetterie n’est pas précisée dans l’annonce consultée.",
+              "source": "Beloud",
+              "url": "https://www.beloud.com/news/154893761",
+              "soon": true
+            },
+            {
+              "title": "Du 3 au 24 juillet · Festival d’Avignon",
+              "text": "Le Festival d’Avignon célébrera ses 80 ans pendant trois semaines de théâtre et de spectacle vivant. C’est le grand rendez-vous culturel de l’été ; la page officielle consultée ne donne pas encore de date de mise en vente des billets.",
+              "source": "Festival d’Avignon, Informations billetterie",
+              "url": "https://festival-avignon.com/fr/billetterie",
+              "soon": true
+            }
+          ]
+        },
+        "cine": {
+          "emoji": "🎬",
+          "color": "#8e5bc0",
+          "name": "Sorties cinéma",
+          "highlight": "La semaine cinématographique française s’organise autour du mercredi 6 janvier 2027. Les agendas consultés mettent en tête Werwulf : La Bête maudite, Tabloïd et Le Fils idéal, avec plusieurs films primés à Deauville et des documentaires remarqués. Les dates ci-dessous sont celles annoncées au 2 janvier ; elles restent susceptibles d’évoluer.",
+          "items": [
+            {
+              "title": "Werwulf : La Bête maudite",
+              "text": "Réalisation de Robert Eggers ; avec Aaron Taylor-Johnson, Lily-Rose Depp et Willem Dafoe ; horreur historique. Après Nosferatu, Eggers revisite le mythe du loup-garou dans l’Angleterre de 1305, ce qui fait de ce film le grand rendez-vous de genre de la semaine. Sortie annoncée le 6 janvier 2027.",
+              "source": "Le Palais des Goodies, Superpouvoir",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": false
+            },
+            {
+              "title": "Tabloïd",
+              "text": "Réalisation de Danny Boyle ; avec Guy Pearce, Jack O’Connell et Claire Foy ; drame biographique et historique. Film d’ouverture de la Mostra de Venise 2026, il revient sur le rachat du Sun par Rupert Murdoch et sur la naissance de l’économie de l’attention. Sortie annoncée le 6 janvier 2027.",
+              "source": "AFP, Le Palais des Goodies",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": false
+            },
+            {
+              "title": "Le Fils idéal",
+              "text": "Réalisation de Hirokazu Kore-eda ; avec Haruka Ayase, Daigo Yamamoto et Rimu Kuwaki ; drame d’anticipation. Présenté en compétition officielle à Cannes 2026, il imagine un couple endeuillé à qui l’on propose un robot identique à leur fils, prolongeant les questions de filiation chères au cinéaste. Sortie annoncée le 6 janvier 2027.",
+              "source": "AlloCiné, franceinfo",
+              "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000035477.html",
+              "soon": false
+            },
+            {
+              "title": "If I Go",
+              "text": "Réalisation de Walter Thompson-Hernández ; avec Danielle Brooks et J. Alphonse Nicholson ; drame. Co-lauréat du prix du jury à Deauville 2026, ce film sur un adolescent de Los Angeles parti à la recherche de son père est l’une des découvertes américaines les plus distinguées de la semaine. Sortie annoncée le 6 janvier 2027.",
+              "source": "AFP, Le Palais des Goodies",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": false
+            },
+            {
+              "title": "Mouse",
+              "text": "Réalisation de Kelly O’Sullivan et Alex Thompson ; avec Sophie Okonedo et Katherine Mallen Kupferer ; drame. Prix de la Révélation à Deauville 2026, il explore le deuil et une amitié bouleversée à la fin du lycée, dans la lignée du remarqué Ghostlight. Sortie annoncée le 6 janvier 2027.",
+              "source": "AFP, Associated Press",
+              "url": "https://apnews.com/article/top-movies-2026-011072959d6703bf734fc5e766db5650",
+              "soon": false
+            },
+            {
+              "title": "Cœur secret",
+              "text": "Réalisation de Tom Fontenille ; documentaire. Présenté à l’ACID Cannes 2026 et récompensé dans plusieurs festivals, ce film intimiste compte parmi les documentaires français les plus distingués de la semaine. Date à reconfirmer localement : les principaux agendas annoncent le 6 janvier, mais une page de festival affiche encore le 10 janvier.",
+              "source": "Cinémas d’Aujourd’hui, Essenciel, REGARD(S)",
+              "url": "https://cinemasdaujourdhui.com/coeur-secret/",
+              "soon": false
+            },
+            {
+              "title": "En haut de la pile",
+              "text": "Réalisation de Louis-Julien Petit ; avec Anthony Bajon, Aliocha Schneider et Alexandra Lamy ; comédie dramatique. Cette comédie sociale française suit deux hommes prêts à contourner la loi pour devenir pères et bénéficie d’un casting attractif. Sortie annoncée le 6 janvier 2027.",
+              "source": "Le Palais des Goodies, Ayther",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": false
+            },
+            {
+              "title": "Le Joueur",
+              "text": "Réalisation d’Élie Wajeman ; avec Pio Marmaï ; drame. Un metteur en scène tente de reconquérir sa subvention au poker clandestin : ce pitch singulier et la présence de Marmaï en font l’une des curiosités françaises de la semaine. Sortie annoncée le 6 janvier 2027.",
+              "source": "Le Palais des Goodies, Ayther",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": false
+            },
+            {
+              "title": "Les Jours d’après",
+              "text": "Réalisation de Stéphanie Pillonca ; avec Valérie Donzelli et Jalil Lespert ; comédie dramatique. Le retour de Valérie Donzelli dans une histoire de maison d’enfance à vider donne à ce film français une visibilité particulière. Sortie annoncée le 6 janvier 2027.",
+              "source": "Le Palais des Goodies, Ayther",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": false
+            },
+            {
+              "title": "Également en salles le 6 janvier",
+              "text": "Rédemptions (Luc Picard, avec Damien Bonnard et Gérard Lanvin), Gagne ton ciel (Mathieu Denis, avec Samir Guesmi), Un cœur fidèle (Júlia De Paz Solvas), How to be normal (Florian Pochlatko), La Conscience politique (Léolo Victor-Pujebet, documentaire), ainsi que la ressortie de La Dérive (Paula Delsol, 1964).",
+              "source": "Le Palais des Goodies, Ayther",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": false
+            },
+            {
+              "title": "Dates non confirmées pour Le Cœur de la montagne et Pervaneler",
+              "text": "Le Cœur de la montagne (documentaire) et Pervaneler (comédie écrite et portée par Ata Demirer) sont annoncés au 6 janvier par Ayther, mais ne figurent pas dans la liste de quatorze titres reprise d’AlloCiné par Le Palais des Goodies ; leur date est donc à confirmer auprès des distributeurs ou des salles.",
+              "source": "Ayther, Le Palais des Goodies",
+              "url": "https://ayther.fr/sorties-cinema-janvier-2027/",
+              "soon": false
+            },
+            {
+              "title": "À anticiper le mercredi 13 janvier 2027",
+              "text": "Lord of War 2 d’Andrew Niccol, avec Nicolas Cage et Bill Skarsgård, Gentle Monster de Marie Kreutzer avec Léa Seydoux et Kung Fu Soccer de Stephen Chow sont notamment annoncés ; ces dates sont à reconfirmer dans les prochains agendas.",
+              "source": "Ayther, Superpouvoir",
+              "url": "https://ayther.fr/sorties-cinema-janvier-2027/",
+              "soon": false
+            },
+            {
+              "title": "À noter : des dates de sortie encore à vérifier",
+              "text": "Les dates indiquées sont des dates de sortie annoncées, pas une garantie de programmation dans toutes les salles. Les calendriers peuvent encore être modifiés par les distributeurs ; une vérification auprès du cinéma ou du distributeur reste recommandée, surtout pour Cœur secret, Le Cœur de la montagne et Pervaneler.",
+              "source": "Le Palais des Goodies, Ayther",
+              "url": "https://www.palais-des-goodies.fr/blog/sortie-cinema/sorties-cinema-6-janvier-2027.html",
+              "soon": true
+            }
+          ]
+        }
+      },
+      "analysis": {
+        "title": "Preuves, mémoire et confiance : le fil de ce 2 janvier",
+        "themes": [
+          "Efficacité et infrastructure",
+          "Confiance numérique",
+          "Mémoire humaine et artificielle",
+          "Preuves scientifiques",
+          "Culture et transmission"
+        ],
+        "overview": [
+          "L’actualité IA oppose deux mouvements. River-1-Base et Grok 5 font avancer les modèles frontier, tandis que Qwen-Audio-4 progresse dans la voix et EasyMem défend des mécanismes de mémoire plus simples. Dans le même temps, les fuites chez Anthropic et OpenAI, les fraudes documentées au Cambodge et le projet de loi chinois rappellent que la performance ne suffit pas à établir la confiance.",
+          "L’archéologie et l’espace partagent une même exigence de preuve. Le rajeunissement du « Prince » d’Ojo Guareña, les sceaux de Jérusalem ou le temple attribué à Hékate progressent par datations, ADN et géochimie, mais plusieurs interprétations restent ouvertes. Dans l’espace, les exolunes de STORM 58 sont seulement candidates, tandis que la réparation de l’ISS et les tests d’Artemis III montrent une autre forme de progrès, faite de maintenance et de validation.",
+          "La culture prolonge ces questions de mémoire et de récit. Le Fils idéal met en scène un robot censé remplacer un fils disparu, en résonance avec les recherches sur la mémoire artificielle et avec les deuils explorés par If I Go ou Mouse. Tabloïd revient sur la naissance de l’économie de l’attention, un écho direct aux usages informationnels et aux manipulations documentés dans la revue IA.",
+          "L’agenda régional offre enfin une counterpart concrète à ces débats : art et jeu vidéo à Avignon, flamenco à Nîmes, sport et festivals à venir. L’édition du jour relie ainsi recherche, techniques et création autour d’une même question, ce que nous transmettons et à quelles conditions nous pouvons croire une annonce, un souvenir ou une reconstitution."
+        ],
+        "opinion": [
+          "Je retiens d’abord l’écart entre les annonces et leur validation. Les chiffres de River AI et les records internes revendiqués pour Grok 5 sont intéressants, mais ils ne remplacent ni des évaluations indépendantes ni une fiche modèle complète. La prépublication sur EasyMem va dans le bon sens en comparant des systèmes complexes à une baseline simple, même si elle attend encore l’examen par les pairs.",
+          "Les incidents de confidentialité me semblent plus structurants que les scores bruts. Ignorer des réglages d’opt-out ou transmettre des titres de conversations à un prestataire déplace le débat de la performance vers la gouvernance réelle des outils. Je plaide pour une minimisation des données par défaut, des audits публикуables et une information précise sur les personnes concernées.",
+          "La prudence affichée en archéologie et dans l’étude de STORM 58 n’est pas un frein au récit, c’est sa condition. À l’inverse, les dates contradictoires du derby nîmois ou de Cœur secret appellent la même vigilance pratique : publier une information utile suppose aussi de signaler ce qui reste incertain."
+        ],
+        "outlook": [
+          "Pour l’IA, les prochaines étapes seront les évaluations indépendantes de River-1-Base et Grok 5, la fiche complète de Grok 5, l’examen par les pairs d’EasyMem et les suites des audits promis après les incidents. Le projet de loi chinois devra aussi être suivi à travers la consultation et les lectures parlementaires, sans le tenir pour acquis en l’état.",
+          "Côté espace, l’essai de remplissage du SLS dira si les raccords hydrogène corrigés tiennent leurs promesses. Starliner-1 est visé au plus tôt le 19 janvier, ADAPT attend une fenêtre météo et de nouveaux transits devront confirmer ou infirmer les trois exolunes candidates de STORM 58.",
+          "En archéologie, la datation du cuir de la ceinture du « Prince » et les analyses du collier polonais pourront resserrer des interprétations encore ouvertes. Une inscription ou de nouveaux contextes seraient également décisifs pour l’attribution du temple d’Hékate et pour les sceaux hasmonéens.",
+          "Enfin, le 6 janvier sera un premier test pour les sorties cinéma, avec une vérification particulière pour Cœur secret, avant les titres annoncés du 13 janvier. En région Sud, le 8 janvier concentre le Festival Flamenco et le derby de Coupe de France dont la date reste à clarifier, puis Cheval Passion et le match de NBA à Paris suivront le 14 janvier."
+        ]
+      }
+    },
     {
       "date": "2027-01-01",
       "reviews": {
