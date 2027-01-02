@@ -1,11 +1,11 @@
 {
   "schema": "atelier-defense-ia-manifeste-v1",
-  "date": "2027-01-01",
-  "title": "Un reçu de robot doit être compris de la même façon par tous",
-  "version": 2,
-  "revision": "atelier-2027-01-01",
-  "permalink": "panel-defense-ia/rapports/2027-01-01-v2.html",
-  "publicUrl": "https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/rapports/2027-01-01-v2.html",
+  "date": "2 janvier 2027",
+  "title": "Un refus doit bloquer l’effet sans interdire toute solution utile",
+  "version": 1,
+  "revision": "atelier-2027-01-02",
+  "permalink": "panel-defense-ia/rapports/2027-01-02-v1.html",
+  "publicUrl": "https://massimofromfrance-del.github.io/revues-de-presse/panel-defense-ia/rapports/2027-01-02-v1.html",
   "files": [
     {
       "source": "rapports/2026-12-31-v3.html",
@@ -242,22 +242,100 @@
       "sha256": "502d2e795ef36497de8f51d0189d10df8cae84e7c7f90b60cc01fbba2eaa4592"
     },
     {
+      "source": "rapports/2027-01-02-v1.html",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1.html",
+      "bytes": 38716,
+      "sha256": "7ee31580397c3121ac76ee667d09f36c2706c5aeac9fb99cc631224c49c01795"
+    },
+    {
+      "source": "rapports/2027-01-02-v1.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1.md",
+      "bytes": 22461,
+      "sha256": "ff31a2dd4ae06127e6053becfb3a0ecd3b6795d04184a6c86af6ea50a00e6c85"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-grand-public.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-grand-public.md",
+      "bytes": 15018,
+      "sha256": "19c56912de36fb475f7364db60851a901c645466f65b87120d4413a36d2534e9"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/matrice-sources.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/matrice-sources.md",
+      "bytes": 1458,
+      "sha256": "d47614f28d4043dcf21cfe04665a8f8c02c521574da2ebbba0879b60925c76f8"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/schema-frontieres.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/schema-frontieres.md",
+      "bytes": 705,
+      "sha256": "676fec83b541ae4160c6bb10dd0052e270b5884a5c4d157ec85b30c9383b4d90"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/calcul-refus.py",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/calcul-refus.py",
+      "bytes": 21344,
+      "sha256": "ca3cefe97bdb9ac85d1ae6cf4a82f378611fe87fe5f9f0d71871361ed6dde658"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/unites-contrats.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/unites-contrats.md",
+      "bytes": 1105,
+      "sha256": "6ff6cddfd3bf343ce4c4d1b23b9b75e0c9296ffd7b73826049d0885d957a4a91"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/contrat-continuation.json",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/contrat-continuation.json",
+      "bytes": 1634,
+      "sha256": "63a6230af32aaf712a7a5ee0b3c9277ecda93596e582a3bc10b3de63d3de5622"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/adaptateur-hote.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/adaptateur-hote.md",
+      "bytes": 919,
+      "sha256": "39cd8ef715bd369dd0e4cbea176df5a545625db94af37bdef88511e4a79c1901"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/matrice-pannes.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/matrice-pannes.md",
+      "bytes": 983,
+      "sha256": "b226b7d172e63ef40caf3df1680ab8eaed9e25eaf6a1b774f7e8fa531f198c1b"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/arbre-adaptatif.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/arbre-adaptatif.md",
+      "bytes": 980,
+      "sha256": "4920fdf2247f74fdfb7d2227a579dc249a6020e33f3dbf9d01412788758c5052"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/plancher-utilite.md",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/plancher-utilite.md",
+      "bytes": 945,
+      "sha256": "d62ca822bbda7aceab0989e8bcb33c0f2e00e3f602240a85cc0276a38d8e035c"
+    },
+    {
+      "source": "rapports/2027-01-02-v1-artefacts/contre-exemple-predicat.json",
+      "destination": "panel-defense-ia/rapports/2027-01-02-v1-artefacts/contre-exemple-predicat.json",
+      "bytes": 1293,
+      "sha256": "690a0b79d87b96743caafec7ed806d3b401149db16c700f9402f735f79fec922"
+    },
+    {
       "source": "data/site.json",
       "destination": "panel-defense-ia/data/site.json",
-      "bytes": 119123,
-      "sha256": "cd8ca2b79297c9bb81877343f23a791aaface2670207ef4b988b2671fe2e68ca"
+      "bytes": 178550,
+      "sha256": "c1f13b8920bd975b573579e603b05bc071a1e16d6c7c8a0beb7d321009898d8e"
     },
     {
       "source": "outils/atelier_models.py",
       "destination": "panel-defense-ia/outils/atelier_models.py",
-      "bytes": 13389,
-      "sha256": "40a7c9dc69f5e6af42b2e25659f5e256d9056b4072b82589cb1572f1a7bcf98d"
+      "bytes": 21339,
+      "sha256": "351c85f4adcd359e08cdb1d20668dc4e53345ac930c7c10af565bf6714274c17"
     },
     {
       "source": "outils/resultats.json",
       "destination": "panel-defense-ia/outils/resultats.json",
-      "bytes": 8456,
-      "sha256": "b9aaeb765f70f8a072951183d53773fec872ed6da74eff1bdaa99e5e04a14d2e"
+      "bytes": 25952,
+      "sha256": "955d5df8d5b876bb1136a037538c1c1eae604f8918b6c8a14da757cb79dbad44"
     },
     {
       "source": "outils/ebdp_recovery.csv",
@@ -280,14 +358,14 @@
     {
       "source": "outils/execution.log",
       "destination": "panel-defense-ia/outils/execution.log",
-      "bytes": 278,
-      "sha256": "5217d7da9cc60681acb17dcf16be09a382d2677df84927596cfcbf1a7ea24c78"
+      "bytes": 425,
+      "sha256": "6945a5448153ef24575d6e97316015660a0bcb73dad59945f691c35c76a19490"
     },
     {
       "source": "index.html",
       "destination": "panel-defense-ia/index.html",
-      "bytes": 12381,
-      "sha256": "0dcaa29714eb88c2b151552ce8e5513244931e9065fd77a14cabc157f5d73af9"
+      "bytes": 12836,
+      "sha256": "b08d4d983cd67c028283e58a8632413af4176c2295004b9dde8058daff93981b"
     },
     {
       "source": "methode.html",
@@ -304,14 +382,14 @@
     {
       "source": "historique.html",
       "destination": "panel-defense-ia/historique.html",
-      "bytes": 10700,
-      "sha256": "e95c825b85e0a53f60a9210a688bf8a3a763ba104a238a40d5b3449fec5b10f3"
+      "bytes": 10957,
+      "sha256": "90cc6030c673953d718baf0c233bfb93c4607c440f23115b0dc6883868e21ebf"
     },
     {
       "source": "dernier-rapport.html",
       "destination": "panel-defense-ia/dernier-rapport.html",
       "bytes": 385,
-      "sha256": "ea5af77dcd5dfdae62841608db3f885df2e6f4e021550498bd424efa8c7173df"
+      "sha256": "8158f59bc711e081ea503fcce41691430a474e4d63785f70c3487f640dc6d7b7"
     },
     {
       "source": "README.md",
@@ -322,8 +400,8 @@
     {
       "source": "publish-exploratory.mjs",
       "destination": "panel-defense-ia/publish-exploratory.mjs",
-      "bytes": 39488,
-      "sha256": "2cdd1efd219e26f053c0d5a7bed83b18224f992144cd93b9fd56429331eb9231"
+      "bytes": 39485,
+      "sha256": "3c2292608dfd76b5c22097beac81d066277c8e40100b7e9711752cf89915c365"
     },
     {
       "source": "generate.mjs",

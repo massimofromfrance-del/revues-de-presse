@@ -292,7 +292,7 @@ for (const name of ['atelier_models.py', 'resultats.json', 'ebdp_recovery.csv', 
   put(`outils/${name}`, readFileSync(source));
 }
 
-const latest = [...data.reports].sort((a,b)=>a.date.localeCompare(b.date)||a.version-b.version)[data.reports.length-1];
+const latest = [...data.reports].sort((a,b)=>a.id.localeCompare(b.id, 'en', {numeric:true}))[data.reports.length-1];
 const cards = data.reports.map((r,i)=>`<article class="card"><span class="num">CHANTIER ${String(i+1).padStart(2,'0')}</span><h3><a href="rapports/${r.id}.html">${esc(r.title)}</a></h3><p>${esc(r.catchline)}</p><p class="meta">${esc(r.duration)} · ${r.sourceIds.length} sources · 10 artefacts · calcul et protocole</p><p><a href="rapports/${r.id}-grand-public.md">Lire la version grand public</a></p></article>`).join('');
 const home = `<main><div class="wrap hero"><div><span class="badge">${esc(data.site.badge)}</span><h1>${esc(data.site.baseline)}</h1><p>${esc(data.site.description)}</p><p><a href="rapports/${latest.id}.html">Ouvrir le dernier chantier →</a></p></div><div class="hero-panel">Comprendre.<br><span>Exemple concret.</span><br>Preuves.<br><span>Réfutation.</span></div></div><section class="section"><div class="wrap"><h2>Les chantiers courants</h2><div class="grid">${cards}</div></div></section><section class="section"><div class="wrap"><h2>${esc(data.site.methodTitle)}</h2><div class="steps">${data.site.methodSteps.map(s=>`<div class="step"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div></section></main>`;
 put('index.html', page(data.site.baseline, home, 0, false));

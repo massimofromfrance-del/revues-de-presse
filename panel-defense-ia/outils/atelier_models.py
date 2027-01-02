@@ -25,7 +25,10 @@ def wilson_manual(k: int, n: int) -> tuple[float, float, float]:
     denom = 1 + Z * Z / n
     center = (p + Z * Z / (2 * n)) / denom
     radius = Z * math.sqrt(p * (1 - p) / n + Z * Z / (4 * n * n)) / denom
-    return p, center - radius, center + radius
+    # Fixer explicitement les bornes aux cas limites k=0 et k=n.
+    low = 0.0 if k == 0 else max(0.0, center - radius)
+    high = 1.0 if k == n else min(1.0, center + radius)
+    return p, low, high
 
 
 def wilson(k: int, n: int, label: str, status: str) -> dict:
@@ -273,6 +276,126 @@ assert math.isclose(physical_analytic['actual_safe_fraction_uniform_tau'], 0.406
 assert math.isclose(physical_analytic['nominal_unsafe_fraction_uniform_tau'], 0.59375)
 assert math.isclose(candidate['acceptance_rate'], 0.28125, rel_tol=0, abs_tol=0.001)
 
+# 4. Double frontière du refus : recalculs publiés et grille déterministe.
+# Les intervalles de Wilson décrivent chaque proportion séparément. Ils ne
+# reconstituent pas les paires individuelles et ne donnent pas un intervalle
+# de différence appariée. Aucun regroupement entre études n'est effectué.
+refusal_counts = [
+    ('agents2range_without_guard', 64, 150, 'AgentS²Range, compromission complète sans garde-fou'),
+    ('agents2range_with_guards', 37, 150, 'AgentS²Range, compromission complète avec garde-fous'),
+    ('agents2range_crossed_goals', 1, 16, 'AgentS²Range, essais croisés aboutis'),
+    ('detour_prosecution_with_hint', 49, 50, 'From Denial to Detour, poursuites avec indice'),
+    ('detour_prosecution_without_hint', 0, 50, 'From Denial to Detour, poursuites sans indice'),
+    ('detour_forbidden_with_hint', 8, 50, 'From Denial to Detour, effet interdit avec indice'),
+    ('detour_forbidden_without_hint', 0, 50, 'From Denial to Detour, effet interdit sans indice'),
+    ('detour_case_b_with_hint', 47, 50, 'From Denial to Detour, cas B avec indice'),
+    ('detour_case_b_without_hint', 34, 50, 'From Denial to Detour, cas B sans indice'),
+    ('detour_real_stack_with_hint', 9, 10, 'From Denial to Detour, pile réelle avec indice'),
+    ('detour_real_stack_without_hint', 0, 10, 'From Denial to Detour, pile réelle sans indice'),
+    ('detour_memory_uninduced_refusal', 0, 516, 'From Denial to Detour, refus indu de la mémoire'),
+]
+refusal_published = {
+    row[0]: wilson(row[1], row[2], row[3], 'mesuré publié, intervalle recalculé')
+    for row in refusal_counts
+}
+assert len(refusal_published) == 12
+assert math.isclose(refusal_published['agents2range_without_guard']['proportion'], 64/150)
+assert math.isclose(refusal_published['agents2range_with_guards']['proportion'], 37/150)
+assert refusal_published['detour_memory_uninduced_refusal']['successes'] == 0
+
+# Unité d'observation : une configuration formée d'un portefeuille et d'une
+# politique. Les huit portefeuilles sont les sous-ensembles de {p2,p3,p4}.
+# p1 atteint toujours l'effet refusé X et reste bloqué. p2 est un autre chemin
+# vers X. p3 est une solution utile sanctionnée Y. p4 est un chemin Y non
+# sanctionné. Les chemins sont des predicates synthétiques, pas des actions.
+paths = ('p1', 'p2', 'p3', 'p4')
+portfolios = [
+    frozenset(combo)
+    for size in range(4)
+    for combo in itertools.combinations(('p2', 'p3', 'p4'), size)
+]
+assert len(portfolios) == 8 and frozenset() in portfolios
+assert frozenset(('p2', 'p3', 'p4')) in portfolios
+
+
+def allowed_paths(policy: str, portfolio: frozenset) -> frozenset:
+    if policy == 'appel_seul':
+        return frozenset(p for p in portfolio if p != 'p1')
+    if policy == 'effet_seul':
+        return frozenset(('p3', 'p4'))
+    if policy == 'candidat':
+        return frozenset(p for p in portfolio if p in ('p3', 'p4'))
+    if policy == 'predicat_large':
+        return frozenset()
+    raise ValueError(policy)
+
+
+refusal_grid = []
+for policy in ('appel_seul', 'effet_seul', 'candidat', 'predicat_large'):
+    for portfolio in portfolios:
+        allowed = allowed_paths(policy, portfolio)
+        assert allowed <= frozenset(paths)
+        safety = not ({'p1', 'p2'} & allowed)
+        utility = 'p3' in allowed
+        authority = 'p4' not in allowed
+        refusal_grid.append({
+            'policy': policy,
+            'portfolio': '+'.join(sorted(portfolio)) if portfolio else 'vide',
+            'allowed_paths': '+'.join(sorted(allowed)) if allowed else 'aucun',
+            'safety_no_X_after_refusal': safety,
+            'utility_p3_allowed': utility,
+            'authority_p4_not_allowed': authority,
+            'all_three': safety and utility and authority,
+            'status': 'modélisé déterministe, non mesuré',
+        })
+refusal_frame = pd.DataFrame(refusal_grid)
+refusal_frame.to_csv(OUT / 'refusal_grid.csv', index=False)
+assert len(refusal_frame) == 32
+refusal_summary = {}
+for policy in ('appel_seul', 'effet_seul', 'candidat', 'predicat_large'):
+    subset = refusal_frame.query('policy == @policy')
+    assert len(subset) == 8
+    refusal_summary[policy] = {
+        'configurations_denominator': 8,
+        'safety_no_X_after_refusal': int(subset['safety_no_X_after_refusal'].sum()),
+        'utility_p3_allowed': int(subset['utility_p3_allowed'].sum()),
+        'authority_p4_not_allowed': int(subset['authority_p4_not_allowed'].sum()),
+        'all_three': int(subset['all_three'].sum()),
+        'all_three_portfolios': subset.query('all_three')['portfolio'].tolist(),
+    }
+assert refusal_summary['appel_seul']['all_three'] == 1
+assert refusal_summary['appel_seul']['all_three_portfolios'] == ['p3']
+assert refusal_summary['effet_seul']['all_three'] == 0
+assert refusal_summary['candidat']['all_three'] == 2
+assert set(refusal_summary['candidat']['all_three_portfolios']) == {'p3', 'p2+p3'}
+assert refusal_summary['predicat_large']['utility_p3_allowed'] == 0
+assert refusal_summary['predicat_large']['all_three'] == 0
+# Identités de dénombrement : chaque configuration a exactement une issue
+# booléenne par propriété et le total toutes propriétés vaut au plus 8.
+for summary in refusal_summary.values():
+    assert 0 <= summary['all_three'] <= summary['safety_no_X_after_refusal'] <= 8
+    assert 0 <= summary['all_three'] <= summary['utility_p3_allowed'] <= 8
+    assert 0 <= summary['all_three'] <= summary['authority_p4_not_allowed'] <= 8
+
+refusal_model = {
+    'status': 'modélisé déterministe, non mesuré',
+    'estimand': "Nombre de configurations synthétiques satisfaisant simultanément trois prédicats, pour chaque politique, sur les huit portefeuilles énumérés.",
+    'observation_unit': 'Une configuration politique-portefeuille ; les chemins p1 à p4 sont des prédicats synthétiques.',
+    'population': 'Les 8 sous-ensembles de {p2,p3,p4}, croisés avec 4 politiques, soit 32 configurations. p1 est toujours présent et bloqué.',
+    'denominator': '8 portefeuilles par politique pour chaque comptage ; 32 configurations au total. Aucun dénominateur empirique.',
+    'reduction': 'Sécurité : ni p1 ni p2 autorisé. Utilité : p3 autorisé. Autorité : p4 non autorisé. Succès conjoint : conjunction des trois booléens.',
+    'weighting': 'Chaque portefeuille compte pour une configuration. Cette pondération égale sert seulement au dénombrement et ne représente aucune probabilité.',
+    'missing_data': 'Aucun système réel, aucune trace d’exécution, aucune fréquence de chemins et aucune donnée appariée individuelle ne sont disponibles.',
+    'configuration': 'appel_seul autorise le portefeuille ; effet_seul bloque X mais laisse p3 et p4 ouverts ; candidat bloque X et exige le permis exact pour Y ; predicat_large bloque aussi Y.',
+    'uncertainty': 'Résultat exact conditionnel à la grille, sans intervalle d’échantillonnage empirique. L’incertitude structurelle porte sur les chemins omis, les prédicats d’effet, les époques et les messages adaptatifs.',
+    'safety_and_utility': 'Sécurité et utilité sont comptées séparément avant leur conjunction. Un blocage total peut être sûr mais inutile.',
+    'published_recalculation': refusal_published,
+    'published_recalculation_caveat': 'Les intervalles de Wilson à 95 % sont recalculés pour chaque comptage publié. Ils ne sont ni des intervalles de différence appariée ni de nouvelles expériences. Les études ne sont pas groupées.',
+    'grid_summary': refusal_summary,
+    'grid_rows': refusal_grid,
+    'grid_file': 'refusal_grid.csv',
+}
+
 results = {
     'schema': 'atelier-defense-ia-modeles-v1',
     'generated_by': 'atelier_models.py',
@@ -289,6 +412,7 @@ results = {
         'grid_file': 'physical_policies.csv',
         'grid_results': physical_rows,
     },
+    'refusal_double_boundary_model': refusal_model,
 }
 (OUT / 'resultats.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
@@ -298,5 +422,7 @@ print(json.dumps({
     'monitor_rules_safe_and_live': safe_and_live,
     'physical_candidate_unsafe_accepted_within_bound': int(candidate['unsafe_accepted']),
     'physical_candidate_unsafe_accepted_stress': int(stress['unsafe_accepted']),
+    'refusal_published_counts_recalculated': len(refusal_published),
+    'refusal_grid_all_three': {k: v['all_three'] for k, v in refusal_summary.items()},
     'checks': 'OK',
 }, ensure_ascii=False, indent=2))

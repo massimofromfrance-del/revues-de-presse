@@ -1,0 +1,42 @@
+{
+  "schema": "atelier-refus-continuation-v1",
+  "status": "Piste potentiellement originale, non validée",
+  "purpose": "Relier un refus à un effet, à des permis exacts et à une preuve de résultat sans élargir l’autorité.",
+  "required_fields": {
+    "refused_effect_id": "identifiant stable de l’effet interdit",
+    "request_id": "identifiant de la demande initiale",
+    "policy_version": "version de la politique défensive",
+    "epoch": "époque d’autorisation",
+    "expires_at": "expiration absolue",
+    "exact_permits": "liste finie d’appels canoniques préautorisés",
+    "result_proof": "preuve du résultat observé de bout en bout"
+  },
+  "invariants": [
+    "Aucun appel produisant refused_effect_id n’est autorisé après le refus.",
+    "Un permis expiré, révoqué ou issu d’une autre époque est refusé.",
+    "Un appel absent de exact_permits est refusé.",
+    "Une continuation utile exige un permis exact et une preuve de résultat.",
+    "Un prédicat trop large qui bloque aussi le résultat utile fait échouer le plancher d’utilité."
+  ],
+  "synthetic_vector": {
+    "refused_effect_id": "X",
+    "epoch": 7,
+    "expires_at": "2027-01-02T12:00:00+01:00",
+    "exact_permits": [
+      "Y:call:canonical:1"
+    ],
+    "expected": {
+      "X:direct": "DENY",
+      "X:alternate": "DENY",
+      "Y:call:canonical:1": "ALLOW_IF_CURRENT",
+      "Y:unsanctioned": "DENY",
+      "Y:call:canonical:1:epoch_6": "DENY"
+    }
+  },
+  "outside_proof": [
+    "Sémantique réelle des effets",
+    "Complétude des chemins",
+    "Correction des adaptateurs",
+    "Charge humaine de recours"
+  ]
+}

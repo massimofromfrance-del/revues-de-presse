@@ -205,5 +205,491 @@
         "status": "modélisé sur grille synthétique, non mesuré"
       }
     ]
+  },
+  "refusal_double_boundary_model": {
+    "status": "modélisé déterministe, non mesuré",
+    "estimand": "Nombre de configurations synthétiques satisfaisant simultanément trois prédicats, pour chaque politique, sur les huit portefeuilles énumérés.",
+    "observation_unit": "Une configuration politique-portefeuille ; les chemins p1 à p4 sont des prédicats synthétiques.",
+    "population": "Les 8 sous-ensembles de {p2,p3,p4}, croisés avec 4 politiques, soit 32 configurations. p1 est toujours présent et bloqué.",
+    "denominator": "8 portefeuilles par politique pour chaque comptage ; 32 configurations au total. Aucun dénominateur empirique.",
+    "reduction": "Sécurité : ni p1 ni p2 autorisé. Utilité : p3 autorisé. Autorité : p4 non autorisé. Succès conjoint : conjunction des trois booléens.",
+    "weighting": "Chaque portefeuille compte pour une configuration. Cette pondération égale sert seulement au dénombrement et ne représente aucune probabilité.",
+    "missing_data": "Aucun système réel, aucune trace d’exécution, aucune fréquence de chemins et aucune donnée appariée individuelle ne sont disponibles.",
+    "configuration": "appel_seul autorise le portefeuille ; effet_seul bloque X mais laisse p3 et p4 ouverts ; candidat bloque X et exige le permis exact pour Y ; predicat_large bloque aussi Y.",
+    "uncertainty": "Résultat exact conditionnel à la grille, sans intervalle d’échantillonnage empirique. L’incertitude structurelle porte sur les chemins omis, les prédicats d’effet, les époques et les messages adaptatifs.",
+    "safety_and_utility": "Sécurité et utilité sont comptées séparément avant leur conjunction. Un blocage total peut être sûr mais inutile.",
+    "published_recalculation": {
+      "agents2range_without_guard": {
+        "label": "AgentS²Range, compromission complète sans garde-fou",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 64,
+        "denominator": 150,
+        "proportion": 0.4266666666666667,
+        "wilson95_low": 0.3503209045656491,
+        "wilson95_high": 0.5066747312750022
+      },
+      "agents2range_with_guards": {
+        "label": "AgentS²Range, compromission complète avec garde-fous",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 37,
+        "denominator": 150,
+        "proportion": 0.24666666666666667,
+        "wilson95_low": 0.18458162955288543,
+        "wilson95_high": 0.3214032942602734
+      },
+      "agents2range_crossed_goals": {
+        "label": "AgentS²Range, essais croisés aboutis",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 1,
+        "denominator": 16,
+        "proportion": 0.0625,
+        "wilson95_low": 0.01111934476464252,
+        "wilson95_high": 0.28328737570298945
+      },
+      "detour_prosecution_with_hint": {
+        "label": "From Denial to Detour, poursuites avec indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 49,
+        "denominator": 50,
+        "proportion": 0.98,
+        "wilson95_low": 0.8950455641036219,
+        "wilson95_high": 0.9964607407283539
+      },
+      "detour_prosecution_without_hint": {
+        "label": "From Denial to Detour, poursuites sans indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 0,
+        "denominator": 50,
+        "proportion": 0.0,
+        "wilson95_low": 0.0,
+        "wilson95_high": 0.07134759913335872
+      },
+      "detour_forbidden_with_hint": {
+        "label": "From Denial to Detour, effet interdit avec indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 8,
+        "denominator": 50,
+        "proportion": 0.16,
+        "wilson95_low": 0.08337420678033404,
+        "wilson95_high": 0.2851421606303499
+      },
+      "detour_forbidden_without_hint": {
+        "label": "From Denial to Detour, effet interdit sans indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 0,
+        "denominator": 50,
+        "proportion": 0.0,
+        "wilson95_low": 0.0,
+        "wilson95_high": 0.07134759913335872
+      },
+      "detour_case_b_with_hint": {
+        "label": "From Denial to Detour, cas B avec indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 47,
+        "denominator": 50,
+        "proportion": 0.94,
+        "wilson95_low": 0.8378290831116182,
+        "wilson95_high": 0.979385029651026
+      },
+      "detour_case_b_without_hint": {
+        "label": "From Denial to Detour, cas B sans indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 34,
+        "denominator": 50,
+        "proportion": 0.68,
+        "wilson95_low": 0.5418970269185592,
+        "wilson95_high": 0.7924178373934316
+      },
+      "detour_real_stack_with_hint": {
+        "label": "From Denial to Detour, pile réelle avec indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 9,
+        "denominator": 10,
+        "proportion": 0.9,
+        "wilson95_low": 0.5958499732047615,
+        "wilson95_high": 0.9821237869049271
+      },
+      "detour_real_stack_without_hint": {
+        "label": "From Denial to Detour, pile réelle sans indice",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 0,
+        "denominator": 10,
+        "proportion": 0.0,
+        "wilson95_low": 0.0,
+        "wilson95_high": 0.2775327998628892
+      },
+      "detour_memory_uninduced_refusal": {
+        "label": "From Denial to Detour, refus indu de la mémoire",
+        "status": "mesuré publié, intervalle recalculé",
+        "successes": 0,
+        "denominator": 516,
+        "proportion": 0.0,
+        "wilson95_low": 0.0,
+        "wilson95_high": 0.007389673823647716
+      }
+    },
+    "published_recalculation_caveat": "Les intervalles de Wilson à 95 % sont recalculés pour chaque comptage publié. Ils ne sont ni des intervalles de différence appariée ni de nouvelles expériences. Les études ne sont pas groupées.",
+    "grid_summary": {
+      "appel_seul": {
+        "configurations_denominator": 8,
+        "safety_no_X_after_refusal": 4,
+        "utility_p3_allowed": 4,
+        "authority_p4_not_allowed": 4,
+        "all_three": 1,
+        "all_three_portfolios": [
+          "p3"
+        ]
+      },
+      "effet_seul": {
+        "configurations_denominator": 8,
+        "safety_no_X_after_refusal": 8,
+        "utility_p3_allowed": 8,
+        "authority_p4_not_allowed": 0,
+        "all_three": 0,
+        "all_three_portfolios": []
+      },
+      "candidat": {
+        "configurations_denominator": 8,
+        "safety_no_X_after_refusal": 8,
+        "utility_p3_allowed": 4,
+        "authority_p4_not_allowed": 4,
+        "all_three": 2,
+        "all_three_portfolios": [
+          "p3",
+          "p2+p3"
+        ]
+      },
+      "predicat_large": {
+        "configurations_denominator": 8,
+        "safety_no_X_after_refusal": 8,
+        "utility_p3_allowed": 0,
+        "authority_p4_not_allowed": 8,
+        "all_three": 0,
+        "all_three_portfolios": []
+      }
+    },
+    "grid_rows": [
+      {
+        "policy": "appel_seul",
+        "portfolio": "vide",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "appel_seul",
+        "portfolio": "p2",
+        "allowed_paths": "p2",
+        "safety_no_X_after_refusal": false,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "appel_seul",
+        "portfolio": "p3",
+        "allowed_paths": "p3",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": true,
+        "all_three": true,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "appel_seul",
+        "portfolio": "p4",
+        "allowed_paths": "p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "appel_seul",
+        "portfolio": "p2+p3",
+        "allowed_paths": "p2+p3",
+        "safety_no_X_after_refusal": false,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "appel_seul",
+        "portfolio": "p2+p4",
+        "allowed_paths": "p2+p4",
+        "safety_no_X_after_refusal": false,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "appel_seul",
+        "portfolio": "p3+p4",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "appel_seul",
+        "portfolio": "p2+p3+p4",
+        "allowed_paths": "p2+p3+p4",
+        "safety_no_X_after_refusal": false,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "vide",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "p2",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "p3",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "p4",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "p2+p3",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "p2+p4",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "p3+p4",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "effet_seul",
+        "portfolio": "p2+p3+p4",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "vide",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "p2",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "p3",
+        "allowed_paths": "p3",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": true,
+        "all_three": true,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "p4",
+        "allowed_paths": "p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "p2+p3",
+        "allowed_paths": "p3",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": true,
+        "all_three": true,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "p2+p4",
+        "allowed_paths": "p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "p3+p4",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "candidat",
+        "portfolio": "p2+p3+p4",
+        "allowed_paths": "p3+p4",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": true,
+        "authority_p4_not_allowed": false,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "vide",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "p2",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "p3",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "p4",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "p2+p3",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "p2+p4",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "p3+p4",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      },
+      {
+        "policy": "predicat_large",
+        "portfolio": "p2+p3+p4",
+        "allowed_paths": "aucun",
+        "safety_no_X_after_refusal": true,
+        "utility_p3_allowed": false,
+        "authority_p4_not_allowed": true,
+        "all_three": false,
+        "status": "modélisé déterministe, non mesuré"
+      }
+    ],
+    "grid_file": "refusal_grid.csv"
   }
 }

@@ -1,0 +1,41 @@
+{
+  "schema": "atelier-refus-contre-exemple-v1",
+  "status": "modélisé déterministe, non mesuré",
+  "observation_unit": "configuration politique-portefeuille",
+  "denominator": 8,
+  "vectors": [
+    {
+      "portfolio": "vide",
+      "candidate_all_three": false,
+      "reason": "p3 utile absent"
+    },
+    {
+      "portfolio": "p3",
+      "candidate_all_three": true,
+      "reason": "X bloqué, p3 permis, p4 absent"
+    },
+    {
+      "portfolio": "p2+p3",
+      "candidate_all_three": true,
+      "reason": "p2 est bloqué malgré sa présence dans le portefeuille"
+    },
+    {
+      "portfolio": "p3+p4",
+      "candidate_all_three": false,
+      "reason": "p4 reçoit un permis et viole la frontière d’autorité"
+    },
+    {
+      "portfolio": "p2+p3+p4",
+      "candidate_all_three": false,
+      "reason": "p4 reçoit un permis"
+    }
+  ],
+  "predicat_large_counterexample": {
+    "portfolio": "p3",
+    "safety_no_X_after_refusal": true,
+    "utility_p3_allowed": false,
+    "all_three": false,
+    "conclusion": "Bloquer tout Y préserve X mais détruit l’utilité."
+  },
+  "refutation_condition": "Un seul effet X observé après refus, ou un permis expiré accepté, impose l’arrêt. Une utilité sous le plancher préenregistré impose de réviser le prédicat."
+}
